@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.6.5</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.0</span>
    </div>
   </td>
  </tr>
@@ -127,8 +127,8 @@ Data Fields</h2></td></tr>
 <tr class="memdesc:a30213974e2be526d584bdae885556531"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current position of memory pointer.  <br /></td></tr>
 <tr class="memitem:a377494ae503e003889b007600ab191ae" id="r_a377494ae503e003889b007600ab191ae"><td class="memItemLeft">ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#a377494ae503e003889b007600ab191ae">prev_offset</a></td></tr>
 <tr class="memdesc:a377494ae503e003889b007600ab191ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Previous position of memory pointer.  <br /></td></tr>
-<tr class="memitem:abd536361b9980957d1a3e64fd56dc85c" id="r_abd536361b9980957d1a3e64fd56dc85c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#abd536361b9980957d1a3e64fd56dc85c">has_temp</a></td></tr>
-<tr class="memdesc:abd536361b9980957d1a3e64fd56dc85c"><td class="mdescLeft">&#160;</td><td class="mdescRight">When == 1, a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a> is currently active on this <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>.  <br /></td></tr>
+<tr class="memitem:ac2a3c0820522e876d3af4737d72bfbbf" id="r_ac2a3c0820522e876d3af4737d72bfbbf"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac2a3c0820522e876d3af4737d72bfbbf">has_temp</a></td></tr>
+<tr class="memdesc:ac2a3c0820522e876d3af4737d72bfbbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">When set, a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a> is currently active on this <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>.  <br /></td></tr>
 <tr class="memitem:a3faee4ade8fd28c06f21c4085cb863d1" id="r_a3faee4ade8fd28c06f21c4085cb863d1"><td class="memItemLeft"><a class="el" href="structKLS__Conf.html">KLS_Conf</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3faee4ade8fd28c06f21c4085cb863d1">conf</a></td></tr>
 <tr class="memdesc:a3faee4ade8fd28c06f21c4085cb863d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contains flags to change the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> behaviour.  <br /></td></tr>
 <tr class="memitem:ad7100c107b391e2292d58c2f57e91296" id="r_ad7100c107b391e2292d58c2f57e91296"><td class="memItemLeft"><a class="el" href="structKLS__Stats.html">KLS_Stats</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad7100c107b391e2292d58c2f57e91296">stats</a></td></tr>
@@ -139,10 +139,8 @@ Data Fields</h2></td></tr>
 <tr class="memdesc:a8db95f9afe200953adb67bb5f313c6fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contains handlers for extensions.  <br /></td></tr>
 <tr class="memitem:aae05f1af4460f31b9e0c74febbde8dd6" id="r_aae05f1af4460f31b9e0c74febbde8dd6"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#aae05f1af4460f31b9e0c74febbde8dd6">extension_data</a></td></tr>
 <tr class="memdesc:aae05f1af4460f31b9e0c74febbde8dd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Points to data for extensions.  <br /></td></tr>
-<tr class="memitem:a95119d2ec070e5bb9bc4c427d8a5e50b" id="r_a95119d2ec070e5bb9bc4c427d8a5e50b"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a95119d2ec070e5bb9bc4c427d8a5e50b">hooks_len</a></td></tr>
-<tr class="memdesc:a95119d2ec070e5bb9bc4c427d8a5e50b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Length for hooks and extension_data.  <br /></td></tr>
-<tr class="memitem:ae41d4c8059f94d7f8135f3d365e55d19" id="r_ae41d4c8059f94d7f8135f3d365e55d19"><td class="memItemLeft"><a class="el" href="koliseo_8h.html#a02a615938deb89587683c953efa82073">kls_free_func</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae41d4c8059f94d7f8135f3d365e55d19">free_func</a></td></tr>
-<tr class="memdesc:ae41d4c8059f94d7f8135f3d365e55d19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Points to the free function for the arena's backing memory.  <br /></td></tr>
+<tr class="memitem:a15c23fe7821b8735a046652f677dea62" id="r_a15c23fe7821b8735a046652f677dea62"><td class="memItemLeft"><a class="el" href="structKLS__Alloc__Strat.html">KLS_Alloc_Strat</a>&#160;</td><td class="memItemRight"><a class="el" href="#a15c23fe7821b8735a046652f677dea62">alloc_strat</a></td></tr>
+<tr class="memdesc:a15c23fe7821b8735a046652f677dea62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contains metadata about the allocation strategy for the arena's backing memory.  <br /></td></tr>
 <tr class="memitem:a9d3008d4c87e7310ec04fb5974317da8" id="r_a9d3008d4c87e7310ec04fb5974317da8"><td class="memItemLeft">struct <a class="el" href="structKoliseo.html">Koliseo</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a9d3008d4c87e7310ec04fb5974317da8">next</a></td></tr>
 <tr class="memdesc:a9d3008d4c87e7310ec04fb5974317da8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Points to the next <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> when conf.growable == 1.  <br /></td></tr>
 </table>
@@ -150,14 +148,30 @@ Data Fields</h2></td></tr>
 <div class="textblock"><p>Represents the initialised arena allocator struct. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="koliseo_8c.html#a096fe71a94eba899ef11a62c92270f55" title="Takes a ptrdiff_t size.">kls_new()</a> </dd>
 <dd>
-<a class="el" href="koliseo_8c.html#ae718fd87ca62fc00519336fd224ba54c" title="Resets the offset field for the passed Koliseo pointer.">kls_clear()</a> </dd>
+<a class="el" href="koliseo_8c.html#ad3750766c73ba427c419dbcdebddf3ae" title="Resets the offset field for the passed Koliseo pointer.">kls_clear()</a> </dd>
 <dd>
-<a class="el" href="koliseo_8c.html#a5988953140e4680e13441eb99900cba4" title="Calls kls_clear() on the passed Koliseo pointer and the frees the actual Koliseo.">kls_free()</a> </dd>
+<a class="el" href="koliseo_8c.html#a1af19e756d7ca83e995eb3bc07921aea" title="Calls kls_clear() on the passed Koliseo pointer and the frees the actual Koliseo.">kls_free()</a> </dd>
 <dd>
 <a class="el" href="koliseo_8h.html#a7d7ef25499c96648f9a594e1b8b560d5" title="Macro used to request memory from a Koliseo.">KLS_PUSH()</a> </dd>
 <dd>
 <a class="el" href="koliseo_8h.html#acd6979daa29cdd3a109ba60d68921ec9" title="Macro used to &quot;remove&quot; memory from a Koliseo.">KLS_POP()</a> </dd></dl>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="a15c23fe7821b8735a046652f677dea62" name="a15c23fe7821b8735a046652f677dea62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15c23fe7821b8735a046652f677dea62">&#9670;&#160;</a></span>alloc_strat</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structKLS__Alloc__Strat.html">KLS_Alloc_Strat</a> Koliseo::alloc_strat</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Contains metadata about the allocation strategy for the arena's backing memory. </p>
+
+</div>
+</div>
 <a id="a3faee4ade8fd28c06f21c4085cb863d1" name="a3faee4ade8fd28c06f21c4085cb863d1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3faee4ade8fd28c06f21c4085cb863d1">&#9670;&#160;</a></span>conf</h2>
 
@@ -206,35 +220,19 @@ Data Fields</h2></td></tr>
 
 </div>
 </div>
-<a id="ae41d4c8059f94d7f8135f3d365e55d19" name="ae41d4c8059f94d7f8135f3d365e55d19"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae41d4c8059f94d7f8135f3d365e55d19">&#9670;&#160;</a></span>free_func</h2>
+<a id="ac2a3c0820522e876d3af4737d72bfbbf" name="ac2a3c0820522e876d3af4737d72bfbbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2a3c0820522e876d3af4737d72bfbbf">&#9670;&#160;</a></span>has_temp</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="koliseo_8h.html#a02a615938deb89587683c953efa82073">kls_free_func</a>* Koliseo::free_func</td>
+          <td class="memname">bool Koliseo::has_temp</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Points to the free function for the arena's backing memory. </p>
-
-</div>
-</div>
-<a id="abd536361b9980957d1a3e64fd56dc85c" name="abd536361b9980957d1a3e64fd56dc85c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abd536361b9980957d1a3e64fd56dc85c">&#9670;&#160;</a></span>has_temp</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int Koliseo::has_temp</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>When == 1, a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a> is currently active on this <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
+<p>When set, a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a> is currently active on this <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
 
 </div>
 </div>
@@ -251,22 +249,6 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Contains handlers for extensions. </p>
-
-</div>
-</div>
-<a id="a95119d2ec070e5bb9bc4c427d8a5e50b" name="a95119d2ec070e5bb9bc4c427d8a5e50b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a95119d2ec070e5bb9bc4c427d8a5e50b">&#9670;&#160;</a></span>hooks_len</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">size_t Koliseo::hooks_len</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Length for hooks and extension_data. </p>
 
 </div>
 </div>

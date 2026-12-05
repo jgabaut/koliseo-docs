@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.6.5</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.0</span>
    </div>
   </td>
  </tr>
@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('kls__region_8h
 <div class="textblock"><code>#include &lt;time.h&gt;</code><br />
 <code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &lt;assert.h&gt;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="koliseo_8h_source.html">koliseo.h</a>&quot;</code><br />
 </div>
 <p><a href="kls__region_8h_source.html">Go to the source code of this file.</a></p>
@@ -142,10 +143,10 @@ Macros</h2></td></tr>
 <tr class="memitem:aec33f3f68112a42dab2406e0f001a432" id="r_aec33f3f68112a42dab2406e0f001a432"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aec33f3f68112a42dab2406e0f001a432">KLS_REGION_MAX_DESC_SIZE</a>&#160;&#160;&#160;20</td></tr>
 <tr class="memdesc:aec33f3f68112a42dab2406e0f001a432"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines max size for <a class="el" href="structKLS__Region.html" title="Represents an allocated memory region in a Koliseo.">KLS_Region</a>'s desc field.  <br /></td></tr>
 <tr class="memitem:a079eb2ec80f3bfd49d063642905b2e20" id="r_a079eb2ec80f3bfd49d063642905b2e20"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a079eb2ec80f3bfd49d063642905b2e20">KLS_DEFAULT_HOOKS</a></td></tr>
-<tr class="memitem:a5c1b24294af461daee75801ee06a5180" id="r_a5c1b24294af461daee75801ee06a5180"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5c1b24294af461daee75801ee06a5180">KLS_PUSH_ARR_NAMED</a>(kls,  type,  count,  name,  desc)</td></tr>
-<tr class="memitem:ab304c61a64f19eef58873354aa40ea93" id="r_ab304c61a64f19eef58873354aa40ea93"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab304c61a64f19eef58873354aa40ea93">KLS_PUSH_ARR_TYPED</a>(kls,  type,  count,  region_type,  name,  desc)</td></tr>
-<tr class="memitem:a3281b59062c69e91f3eb896bde3f326c" id="r_a3281b59062c69e91f3eb896bde3f326c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3281b59062c69e91f3eb896bde3f326c">KLS_PUSH_ARR_T_NAMED</a>(kls_temp,  type,  count,  name,  desc)</td></tr>
-<tr class="memitem:a2ff7f9174966948623a97cdfb5342448" id="r_a2ff7f9174966948623a97cdfb5342448"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2ff7f9174966948623a97cdfb5342448">KLS_PUSH_ARR_T_TYPED</a>(kls_temp,  type,  count,  region_type,  name,  desc)</td></tr>
+<tr class="memitem:ab0667d96892156b7f18f499ef5851f1f" id="r_ab0667d96892156b7f18f499ef5851f1f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab0667d96892156b7f18f499ef5851f1f">KLS_PUSH_ARR_NAMED_WITH_ERR</a>(kls,  type,  count,  name,  desc,  errbuf)</td></tr>
+<tr class="memitem:a15886587a89d35fedcc6f1821d1e7110" id="r_a15886587a89d35fedcc6f1821d1e7110"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a15886587a89d35fedcc6f1821d1e7110">KLS_PUSH_ARR_TYPED_WITH_ERR</a>(kls,  type,  count,  region_type,  name,  desc,  errbuf)</td></tr>
+<tr class="memitem:a00f1e81b5b7833dff809cbe698b61e67" id="r_a00f1e81b5b7833dff809cbe698b61e67"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a00f1e81b5b7833dff809cbe698b61e67">KLS_PUSH_ARR_T_NAMED_WITH_ERR</a>(kls_temp,  type,  count,  name,  desc,  errbuf)</td></tr>
+<tr class="memitem:ab72fd7bc7627c6815aeef6cf791ecaa3" id="r_ab72fd7bc7627c6815aeef6cf791ecaa3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab72fd7bc7627c6815aeef6cf791ecaa3">KLS_PUSH_ARR_T_TYPED_WITH_ERR</a>(kls_temp,  type,  count,  region_type,  name,  desc,  errbuf)</td></tr>
 <tr class="memitem:a6816a581d71a06bc6910776e8bc0f902" id="r_a6816a581d71a06bc6910776e8bc0f902"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6816a581d71a06bc6910776e8bc0f902">KLS_RL_GETLIST</a>()</td></tr>
 <tr class="memitem:a76fc3be6c56c18905a12c9266539f71f" id="r_a76fc3be6c56c18905a12c9266539f71f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a76fc3be6c56c18905a12c9266539f71f">KLS_RL_FREELIST</a>(kls_list)</td></tr>
 <tr class="memitem:ae55a3184e21f5f1914f3f3d03cbc0bae" id="r_ae55a3184e21f5f1914f3f3d03cbc0bae"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae55a3184e21f5f1914f3f3d03cbc0bae">kls_showList</a>(list)</td></tr>
@@ -190,22 +191,22 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:aea38a511968453180dcc1b7922734081" id="r_aea38a511968453180dcc1b7922734081"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#aea38a511968453180dcc1b7922734081">kls_reglist_backend_string</a> (<a class="el" href="#a79c0b39a7a2d9a530f9f08208c5de36e">KLS_RegList_Alloc_Backend</a> kls_be)</td></tr>
 <tr class="memdesc:aea38a511968453180dcc1b7922734081"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the string corresponding to passed kls_be.  <br /></td></tr>
-<tr class="memitem:a83131a2760c2bf9012b693d20379c8c1" id="r_a83131a2760c2bf9012b693d20379c8c1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a83131a2760c2bf9012b693d20379c8c1">KLS_autoregion_on_new</a> (struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls)</td></tr>
+<tr class="memitem:a96c5f19721d206e5df45a9a31686ce89" id="r_a96c5f19721d206e5df45a9a31686ce89"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a96c5f19721d206e5df45a9a31686ce89">KLS_autoregion_on_new</a> (struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls)</td></tr>
 <tr class="memitem:a5cdee1ca472b917121ad736e37f86b16" id="r_a5cdee1ca472b917121ad736e37f86b16"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5cdee1ca472b917121ad736e37f86b16">KLS_autoregion_on_free</a> (struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls)</td></tr>
-<tr class="memitem:add906f0f523f1c9ace820c7a20c7a220" id="r_add906f0f523f1c9ace820c7a20c7a220"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#add906f0f523f1c9ace820c7a20c7a220">KLS_autoregion_on_push</a> (struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t padding, const char *caller, void *user)</td></tr>
-<tr class="memitem:a07c17db4eac34a07a4f52cbb281ec3a7" id="r_a07c17db4eac34a07a4f52cbb281ec3a7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a07c17db4eac34a07a4f52cbb281ec3a7">KLS_autoregion_on_repush_last</a> (struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t padding, const char *caller, void *user)</td></tr>
-<tr class="memitem:adecc22ba04dc3810275595d79ad8c437" id="r_adecc22ba04dc3810275595d79ad8c437"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adecc22ba04dc3810275595d79ad8c437">KLS_autoregion_on_temp_start</a> (struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls)</td></tr>
-<tr class="memitem:accdf861c7d16ef125e739fe43b36d0d6" id="r_accdf861c7d16ef125e739fe43b36d0d6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#accdf861c7d16ef125e739fe43b36d0d6">KLS_autoregion_on_temp_free</a> (struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls)</td></tr>
-<tr class="memitem:a8a3a06ae4335144c46a4932880ed91b9" id="r_a8a3a06ae4335144c46a4932880ed91b9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8a3a06ae4335144c46a4932880ed91b9">KLS_autoregion_on_temp_push</a> (struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls, ptrdiff_t padding, const char *caller, void *user)</td></tr>
-<tr class="memitem:a9b91336b15a2ca8a431734ebc51f508f" id="r_a9b91336b15a2ca8a431734ebc51f508f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9b91336b15a2ca8a431734ebc51f508f">KLS_autoregion_on_temp_repush_last</a> (struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls, ptrdiff_t padding, const char *caller, void *user)</td></tr>
-<tr class="memitem:a8a56a095544ba23506c3c4a7695fa499" id="r_a8a56a095544ba23506c3c4a7695fa499"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a8a56a095544ba23506c3c4a7695fa499">kls_push_zero_named</a> (<a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, char *name, char *desc)</td></tr>
-<tr class="memdesc:a8a56a095544ba23506c3c4a7695fa499"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> pointer, and ptrdiff_t values for size, align and count.  <br /></td></tr>
-<tr class="memitem:aecac99c9a817c069a1430e1b5078e0e0" id="r_aecac99c9a817c069a1430e1b5078e0e0"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#aecac99c9a817c069a1430e1b5078e0e0">kls_push_zero_typed</a> (<a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, int type, char *name, char *desc)</td></tr>
-<tr class="memdesc:aecac99c9a817c069a1430e1b5078e0e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> pointer, a <a class="el" href="#aac5013719d2f05aa932ccf924db41e89" title="Represents a type index for Regions.">KLS_Region_Type</a> index, and ptrdiff_t values for size, align and count.  <br /></td></tr>
-<tr class="memitem:a93db67ec1375feecaec2ee2bcdfde0c1" id="r_a93db67ec1375feecaec2ee2bcdfde0c1"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a93db67ec1375feecaec2ee2bcdfde0c1">kls_temp_push_zero_named</a> (<a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, char *name, char *desc)</td></tr>
-<tr class="memdesc:a93db67ec1375feecaec2ee2bcdfde0c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, and ptrdiff_t values for size, align and count.  <br /></td></tr>
-<tr class="memitem:abe62ac2d9084e7e56dd495d65a128465" id="r_abe62ac2d9084e7e56dd495d65a128465"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#abe62ac2d9084e7e56dd495d65a128465">kls_temp_push_zero_typed</a> (<a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, int type, char *name, char *desc)</td></tr>
-<tr class="memdesc:abe62ac2d9084e7e56dd495d65a128465"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, a <a class="el" href="#aac5013719d2f05aa932ccf924db41e89" title="Represents a type index for Regions.">KLS_Region_Type</a> index, and ptrdiff_t values for size, align and count.  <br /></td></tr>
+<tr class="memitem:a54f5c8a284907e68657025d649e07c0e" id="r_a54f5c8a284907e68657025d649e07c0e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a54f5c8a284907e68657025d649e07c0e">KLS_autoregion_on_push</a> (struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t padding, const char *caller, void *user)</td></tr>
+<tr class="memitem:afef18b2228a67173de4eaca678988e21" id="r_afef18b2228a67173de4eaca678988e21"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afef18b2228a67173de4eaca678988e21">KLS_autoregion_on_repush_last</a> (struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t padding, const char *caller, void *user)</td></tr>
+<tr class="memitem:a0c1ca4a42a1e241f4c20ae096a72f48c" id="r_a0c1ca4a42a1e241f4c20ae096a72f48c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0c1ca4a42a1e241f4c20ae096a72f48c">KLS_autoregion_on_temp_start</a> (struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls)</td></tr>
+<tr class="memitem:abde01d44cbb37312d6f04469bc9edf7b" id="r_abde01d44cbb37312d6f04469bc9edf7b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abde01d44cbb37312d6f04469bc9edf7b">KLS_autoregion_on_temp_free</a> (struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls)</td></tr>
+<tr class="memitem:a967f2d437711f927a19b60903d50ad98" id="r_a967f2d437711f927a19b60903d50ad98"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a967f2d437711f927a19b60903d50ad98">KLS_autoregion_on_temp_push</a> (struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls, ptrdiff_t padding, const char *caller, void *user)</td></tr>
+<tr class="memitem:a253c4e9f8117dee9f5b8176397ed8f51" id="r_a253c4e9f8117dee9f5b8176397ed8f51"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a253c4e9f8117dee9f5b8176397ed8f51">KLS_autoregion_on_temp_repush_last</a> (struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls, ptrdiff_t padding, const char *caller, void *user)</td></tr>
+<tr class="memitem:a10aaa26839e4f2761b0ef3bc28ef3ab8" id="r_a10aaa26839e4f2761b0ef3bc28ef3ab8"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a10aaa26839e4f2761b0ef3bc28ef3ab8">kls_push_zero_named</a> (<a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, char *name, char *desc, <a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> *error)</td></tr>
+<tr class="memdesc:a10aaa26839e4f2761b0ef3bc28ef3ab8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> pointer, and ptrdiff_t values for size, align and count.  <br /></td></tr>
+<tr class="memitem:a7a97cb123bff321472b580ada731a68d" id="r_a7a97cb123bff321472b580ada731a68d"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a7a97cb123bff321472b580ada731a68d">kls_push_zero_typed</a> (<a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, int type, char *name, char *desc, <a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> *error)</td></tr>
+<tr class="memdesc:a7a97cb123bff321472b580ada731a68d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> pointer, a <a class="el" href="#aac5013719d2f05aa932ccf924db41e89" title="Represents a type index for Regions.">KLS_Region_Type</a> index, and ptrdiff_t values for size, align and count.  <br /></td></tr>
+<tr class="memitem:a9c12c4c407dea839f638128ba35d3c31" id="r_a9c12c4c407dea839f638128ba35d3c31"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a9c12c4c407dea839f638128ba35d3c31">kls_temp_push_zero_named</a> (<a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, char *name, char *desc, <a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> *error)</td></tr>
+<tr class="memdesc:a9c12c4c407dea839f638128ba35d3c31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, and ptrdiff_t values for size, align and count.  <br /></td></tr>
+<tr class="memitem:aba59fdcb893442f399d5d9c77968255b" id="r_aba59fdcb893442f399d5d9c77968255b"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#aba59fdcb893442f399d5d9c77968255b">kls_temp_push_zero_typed</a> (<a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, int type, char *name, char *desc, <a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> *error)</td></tr>
+<tr class="memdesc:aba59fdcb893442f399d5d9c77968255b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, a <a class="el" href="#aac5013719d2f05aa932ccf924db41e89" title="Represents a type index for Regions.">KLS_Region_Type</a> index, and ptrdiff_t values for size, align and count.  <br /></td></tr>
 <tr class="memitem:a5fd23a36c7091fe21fee25c31f2b8dbc" id="r_a5fd23a36c7091fe21fee25c31f2b8dbc"><td class="memItemLeft"><a class="el" href="#a5a909e4a4d61575576353e6c55f14ad4">KLS_Region_List</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5fd23a36c7091fe21fee25c31f2b8dbc">kls_rl_emptyList</a> (void)</td></tr>
 <tr class="memitem:a7f4fc3c12aafbfbc87eb8f9df0c4e898" id="r_a7f4fc3c12aafbfbc87eb8f9df0c4e898"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7f4fc3c12aafbfbc87eb8f9df0c4e898">kls_rl_empty</a> (<a class="el" href="#a5a909e4a4d61575576353e6c55f14ad4">KLS_Region_List</a>)</td></tr>
 <tr class="memitem:a8a78e54d575eceddcaad1180f5b27457" id="r_a8a78e54d575eceddcaad1180f5b27457"><td class="memItemLeft"><a class="el" href="#a3bf82630d52ef52738eda2084af71c7f">KLS_list_element</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8a78e54d575eceddcaad1180f5b27457">kls_rl_head</a> (<a class="el" href="#a5a909e4a4d61575576353e6c55f14ad4">KLS_Region_List</a>)</td></tr>
@@ -346,35 +347,35 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    (<a class="code hl_struct" href="structKLS__Hooks.html">KLS_Hooks</a>) { \</div>
-<div class="line">    .on_new_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#a83131a2760c2bf9012b693d20379c8c1">KLS_autoregion_on_new</a>, \</div>
+<div class="line">    .on_new_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#a96c5f19721d206e5df45a9a31686ce89">KLS_autoregion_on_new</a>, \</div>
 <div class="line">    .on_free_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#a5cdee1ca472b917121ad736e37f86b16">KLS_autoregion_on_free</a>, \</div>
-<div class="line">    .on_push_handler =  &amp;<a class="code hl_function" href="kls__region_8c.html#add906f0f523f1c9ace820c7a20c7a220">KLS_autoregion_on_push</a>, \</div>
-<div class="line">    .on_repush_last_handler =  &amp;<a class="code hl_function" href="kls__region_8c.html#a07c17db4eac34a07a4f52cbb281ec3a7">KLS_autoregion_on_repush_last</a>, \</div>
-<div class="line">    .on_temp_start_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#adecc22ba04dc3810275595d79ad8c437">KLS_autoregion_on_temp_start</a>, \</div>
-<div class="line">    .on_temp_free_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#accdf861c7d16ef125e739fe43b36d0d6">KLS_autoregion_on_temp_free</a>, \</div>
-<div class="line">    .on_temp_push_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#a8a3a06ae4335144c46a4932880ed91b9">KLS_autoregion_on_temp_push</a>, \</div>
-<div class="line">    .on_temp_repush_last_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#a9b91336b15a2ca8a431734ebc51f508f">KLS_autoregion_on_temp_repush_last</a>, \</div>
+<div class="line">    .on_push_handler =  &amp;<a class="code hl_function" href="kls__region_8c.html#a54f5c8a284907e68657025d649e07c0e">KLS_autoregion_on_push</a>, \</div>
+<div class="line">    .on_repush_last_handler =  &amp;<a class="code hl_function" href="kls__region_8c.html#afef18b2228a67173de4eaca678988e21">KLS_autoregion_on_repush_last</a>, \</div>
+<div class="line">    .on_temp_start_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#a0c1ca4a42a1e241f4c20ae096a72f48c">KLS_autoregion_on_temp_start</a>, \</div>
+<div class="line">    .on_temp_free_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#abde01d44cbb37312d6f04469bc9edf7b">KLS_autoregion_on_temp_free</a>, \</div>
+<div class="line">    .on_temp_push_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#a967f2d437711f927a19b60903d50ad98">KLS_autoregion_on_temp_push</a>, \</div>
+<div class="line">    .on_temp_repush_last_handler = &amp;<a class="code hl_function" href="kls__region_8c.html#a253c4e9f8117dee9f5b8176397ed8f51">KLS_autoregion_on_temp_repush_last</a>, \</div>
 <div class="line">}</div>
-<div class="ttc" id="akls__region_8c_html_a07c17db4eac34a07a4f52cbb281ec3a7"><div class="ttname"><a href="kls__region_8c.html#a07c17db4eac34a07a4f52cbb281ec3a7">KLS_autoregion_on_repush_last</a></div><div class="ttdeci">void KLS_autoregion_on_repush_last(struct Koliseo *kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdef"><b>Definition</b> kls_region.c:1248</div></div>
-<div class="ttc" id="akls__region_8c_html_a5cdee1ca472b917121ad736e37f86b16"><div class="ttname"><a href="kls__region_8c.html#a5cdee1ca472b917121ad736e37f86b16">KLS_autoregion_on_free</a></div><div class="ttdeci">void KLS_autoregion_on_free(struct Koliseo *kls)</div><div class="ttdef"><b>Definition</b> kls_region.c:1209</div></div>
-<div class="ttc" id="akls__region_8c_html_a83131a2760c2bf9012b693d20379c8c1"><div class="ttname"><a href="kls__region_8c.html#a83131a2760c2bf9012b693d20379c8c1">KLS_autoregion_on_new</a></div><div class="ttdeci">void KLS_autoregion_on_new(struct Koliseo *kls)</div><div class="ttdef"><b>Definition</b> kls_region.c:1121</div></div>
-<div class="ttc" id="akls__region_8c_html_a8a3a06ae4335144c46a4932880ed91b9"><div class="ttname"><a href="kls__region_8c.html#a8a3a06ae4335144c46a4932880ed91b9">KLS_autoregion_on_temp_push</a></div><div class="ttdeci">void KLS_autoregion_on_temp_push(struct Koliseo_Temp *t_kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdef"><b>Definition</b> kls_region.c:1384</div></div>
-<div class="ttc" id="akls__region_8c_html_a9b91336b15a2ca8a431734ebc51f508f"><div class="ttname"><a href="kls__region_8c.html#a9b91336b15a2ca8a431734ebc51f508f">KLS_autoregion_on_temp_repush_last</a></div><div class="ttdeci">void KLS_autoregion_on_temp_repush_last(struct Koliseo_Temp *t_kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdef"><b>Definition</b> kls_region.c:1404</div></div>
-<div class="ttc" id="akls__region_8c_html_accdf861c7d16ef125e739fe43b36d0d6"><div class="ttname"><a href="kls__region_8c.html#accdf861c7d16ef125e739fe43b36d0d6">KLS_autoregion_on_temp_free</a></div><div class="ttdeci">void KLS_autoregion_on_temp_free(struct Koliseo_Temp *t_kls)</div><div class="ttdef"><b>Definition</b> kls_region.c:1350</div></div>
-<div class="ttc" id="akls__region_8c_html_add906f0f523f1c9ace820c7a20c7a220"><div class="ttname"><a href="kls__region_8c.html#add906f0f523f1c9ace820c7a20c7a220">KLS_autoregion_on_push</a></div><div class="ttdeci">void KLS_autoregion_on_push(struct Koliseo *kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdef"><b>Definition</b> kls_region.c:1227</div></div>
-<div class="ttc" id="akls__region_8c_html_adecc22ba04dc3810275595d79ad8c437"><div class="ttname"><a href="kls__region_8c.html#adecc22ba04dc3810275595d79ad8c437">KLS_autoregion_on_temp_start</a></div><div class="ttdeci">void KLS_autoregion_on_temp_start(struct Koliseo_Temp *t_kls)</div><div class="ttdef"><b>Definition</b> kls_region.c:1276</div></div>
-<div class="ttc" id="astructKLS__Hooks_html"><div class="ttname"><a href="structKLS__Hooks.html">KLS_Hooks</a></div><div class="ttdef"><b>Definition</b> koliseo.h:199</div></div>
+<div class="ttc" id="akls__region_8c_html_a0c1ca4a42a1e241f4c20ae096a72f48c"><div class="ttname"><a href="kls__region_8c.html#a0c1ca4a42a1e241f4c20ae096a72f48c">KLS_autoregion_on_temp_start</a></div><div class="ttdeci">bool KLS_autoregion_on_temp_start(struct Koliseo_Temp *t_kls)</div><div class="ttdef"><b>Definition</b> kls_region.c:1342</div></div>
+<div class="ttc" id="akls__region_8c_html_a253c4e9f8117dee9f5b8176397ed8f51"><div class="ttname"><a href="kls__region_8c.html#a253c4e9f8117dee9f5b8176397ed8f51">KLS_autoregion_on_temp_repush_last</a></div><div class="ttdeci">bool KLS_autoregion_on_temp_repush_last(struct Koliseo_Temp *t_kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdef"><b>Definition</b> kls_region.c:1496</div></div>
+<div class="ttc" id="akls__region_8c_html_a54f5c8a284907e68657025d649e07c0e"><div class="ttname"><a href="kls__region_8c.html#a54f5c8a284907e68657025d649e07c0e">KLS_autoregion_on_push</a></div><div class="ttdeci">bool KLS_autoregion_on_push(struct Koliseo *kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdef"><b>Definition</b> kls_region.c:1269</div></div>
+<div class="ttc" id="akls__region_8c_html_a5cdee1ca472b917121ad736e37f86b16"><div class="ttname"><a href="kls__region_8c.html#a5cdee1ca472b917121ad736e37f86b16">KLS_autoregion_on_free</a></div><div class="ttdeci">void KLS_autoregion_on_free(struct Koliseo *kls)</div><div class="ttdef"><b>Definition</b> kls_region.c:1250</div></div>
+<div class="ttc" id="akls__region_8c_html_a967f2d437711f927a19b60903d50ad98"><div class="ttname"><a href="kls__region_8c.html#a967f2d437711f927a19b60903d50ad98">KLS_autoregion_on_temp_push</a></div><div class="ttdeci">bool KLS_autoregion_on_temp_push(struct Koliseo_Temp *t_kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdef"><b>Definition</b> kls_region.c:1456</div></div>
+<div class="ttc" id="akls__region_8c_html_a96c5f19721d206e5df45a9a31686ce89"><div class="ttname"><a href="kls__region_8c.html#a96c5f19721d206e5df45a9a31686ce89">KLS_autoregion_on_new</a></div><div class="ttdeci">bool KLS_autoregion_on_new(struct Koliseo *kls)</div><div class="ttdef"><b>Definition</b> kls_region.c:1157</div></div>
+<div class="ttc" id="akls__region_8c_html_abde01d44cbb37312d6f04469bc9edf7b"><div class="ttname"><a href="kls__region_8c.html#abde01d44cbb37312d6f04469bc9edf7b">KLS_autoregion_on_temp_free</a></div><div class="ttdeci">bool KLS_autoregion_on_temp_free(struct Koliseo_Temp *t_kls)</div><div class="ttdef"><b>Definition</b> kls_region.c:1421</div></div>
+<div class="ttc" id="akls__region_8c_html_afef18b2228a67173de4eaca678988e21"><div class="ttname"><a href="kls__region_8c.html#afef18b2228a67173de4eaca678988e21">KLS_autoregion_on_repush_last</a></div><div class="ttdeci">bool KLS_autoregion_on_repush_last(struct Koliseo *kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdef"><b>Definition</b> kls_region.c:1307</div></div>
+<div class="ttc" id="astructKLS__Hooks_html"><div class="ttname"><a href="structKLS__Hooks.html">KLS_Hooks</a></div><div class="ttdef"><b>Definition</b> koliseo.h:222</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a5c1b24294af461daee75801ee06a5180" name="a5c1b24294af461daee75801ee06a5180"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c1b24294af461daee75801ee06a5180">&#9670;&#160;</a></span>KLS_PUSH_ARR_NAMED</h2>
+<a id="ab0667d96892156b7f18f499ef5851f1f" name="ab0667d96892156b7f18f499ef5851f1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0667d96892156b7f18f499ef5851f1f">&#9670;&#160;</a></span>KLS_PUSH_ARR_NAMED_WITH_ERR</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define KLS_PUSH_ARR_NAMED</td>
+          <td class="memname">#define KLS_PUSH_ARR_NAMED_WITH_ERR</td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>kls</em></span>, </td>
         </tr>
@@ -396,24 +397,29 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>desc</em></span>&#160;)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>desc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>errbuf</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="kls__region_8c.html#a8a56a095544ba23506c3c4a7695fa499">kls_push_zero_named</a>((kls), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="koliseo_8h.html#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (name), (desc))</div>
-<div class="ttc" id="akls__region_8c_html_a8a56a095544ba23506c3c4a7695fa499"><div class="ttname"><a href="kls__region_8c.html#a8a56a095544ba23506c3c4a7695fa499">kls_push_zero_named</a></div><div class="ttdeci">void * kls_push_zero_named(Koliseo *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, char *name, char *desc)</div><div class="ttdoc">Takes a Koliseo pointer, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> kls_region.c:979</div></div>
+<b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="kls__region_8c.html#a10aaa26839e4f2761b0ef3bc28ef3ab8">kls_push_zero_named</a>((kls), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="koliseo_8h.html#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (name), (desc), (errbuf))</div>
+<div class="ttc" id="akls__region_8c_html_a10aaa26839e4f2761b0ef3bc28ef3ab8"><div class="ttname"><a href="kls__region_8c.html#a10aaa26839e4f2761b0ef3bc28ef3ab8">kls_push_zero_named</a></div><div class="ttdeci">void * kls_push_zero_named(Koliseo *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, char *name, char *desc, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo pointer, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> kls_region.c:984</div></div>
 <div class="ttc" id="akoliseo_8h_html_a8bcdcc4306a5aad791aba040e3c1b217"><div class="ttname"><a href="koliseo_8h.html#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a></div><div class="ttdeci">#define KLS_ALIGNOF</div><div class="ttdef"><b>Definition</b> koliseo.h:24</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a3281b59062c69e91f3eb896bde3f326c" name="a3281b59062c69e91f3eb896bde3f326c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3281b59062c69e91f3eb896bde3f326c">&#9670;&#160;</a></span>KLS_PUSH_ARR_T_NAMED</h2>
+<a id="a00f1e81b5b7833dff809cbe698b61e67" name="a00f1e81b5b7833dff809cbe698b61e67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00f1e81b5b7833dff809cbe698b61e67">&#9670;&#160;</a></span>KLS_PUSH_ARR_T_NAMED_WITH_ERR</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define KLS_PUSH_ARR_T_NAMED</td>
+          <td class="memname">#define KLS_PUSH_ARR_T_NAMED_WITH_ERR</td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>kls_temp</em></span>, </td>
         </tr>
@@ -435,23 +441,28 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>desc</em></span>&#160;)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>desc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>errbuf</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="kls__region_8c.html#a93db67ec1375feecaec2ee2bcdfde0c1">kls_temp_push_zero_named</a>((kls_temp), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="koliseo_8h.html#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (name), (desc))</div>
-<div class="ttc" id="akls__region_8c_html_a93db67ec1375feecaec2ee2bcdfde0c1"><div class="ttname"><a href="kls__region_8c.html#a93db67ec1375feecaec2ee2bcdfde0c1">kls_temp_push_zero_named</a></div><div class="ttdeci">void * kls_temp_push_zero_named(Koliseo_Temp *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, char *name, char *desc)</div><div class="ttdoc">Takes a Koliseo_Temp, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> kls_region.c:1017</div></div>
+<b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="kls__region_8c.html#a9c12c4c407dea839f638128ba35d3c31">kls_temp_push_zero_named</a>((kls_temp), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="koliseo_8h.html#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (name), (desc), (errbuf))</div>
+<div class="ttc" id="akls__region_8c_html_a9c12c4c407dea839f638128ba35d3c31"><div class="ttname"><a href="kls__region_8c.html#a9c12c4c407dea839f638128ba35d3c31">kls_temp_push_zero_named</a></div><div class="ttdeci">void * kls_temp_push_zero_named(Koliseo_Temp *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, char *name, char *desc, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo_Temp, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> kls_region.c:1030</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a2ff7f9174966948623a97cdfb5342448" name="a2ff7f9174966948623a97cdfb5342448"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2ff7f9174966948623a97cdfb5342448">&#9670;&#160;</a></span>KLS_PUSH_ARR_T_TYPED</h2>
+<a id="ab72fd7bc7627c6815aeef6cf791ecaa3" name="ab72fd7bc7627c6815aeef6cf791ecaa3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab72fd7bc7627c6815aeef6cf791ecaa3">&#9670;&#160;</a></span>KLS_PUSH_ARR_T_TYPED_WITH_ERR</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define KLS_PUSH_ARR_T_TYPED</td>
+          <td class="memname">#define KLS_PUSH_ARR_T_TYPED_WITH_ERR</td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>kls_temp</em></span>, </td>
         </tr>
@@ -478,23 +489,28 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>desc</em></span>&#160;)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>desc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>errbuf</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="kls__region_8c.html#abe62ac2d9084e7e56dd495d65a128465">kls_temp_push_zero_typed</a>((kls_temp), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="koliseo_8h.html#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (region_type), (name), (desc))</div>
-<div class="ttc" id="akls__region_8c_html_abe62ac2d9084e7e56dd495d65a128465"><div class="ttname"><a href="kls__region_8c.html#abe62ac2d9084e7e56dd495d65a128465">kls_temp_push_zero_typed</a></div><div class="ttdeci">void * kls_temp_push_zero_typed(Koliseo_Temp *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, int type, char *name, char *desc)</div><div class="ttdoc">Takes a Koliseo_Temp, a KLS_Region_Type index, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> kls_region.c:1096</div></div>
+<b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="kls__region_8c.html#aba59fdcb893442f399d5d9c77968255b">kls_temp_push_zero_typed</a>((kls_temp), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="koliseo_8h.html#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (region_type), (name), (desc), (errbuf))</div>
+<div class="ttc" id="akls__region_8c_html_aba59fdcb893442f399d5d9c77968255b"><div class="ttname"><a href="kls__region_8c.html#aba59fdcb893442f399d5d9c77968255b">kls_temp_push_zero_typed</a></div><div class="ttdeci">void * kls_temp_push_zero_typed(Koliseo_Temp *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, int type, char *name, char *desc, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo_Temp, a KLS_Region_Type index, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> kls_region.c:1124</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ab304c61a64f19eef58873354aa40ea93" name="ab304c61a64f19eef58873354aa40ea93"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab304c61a64f19eef58873354aa40ea93">&#9670;&#160;</a></span>KLS_PUSH_ARR_TYPED</h2>
+<a id="a15886587a89d35fedcc6f1821d1e7110" name="a15886587a89d35fedcc6f1821d1e7110"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15886587a89d35fedcc6f1821d1e7110">&#9670;&#160;</a></span>KLS_PUSH_ARR_TYPED_WITH_ERR</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define KLS_PUSH_ARR_TYPED</td>
+          <td class="memname">#define KLS_PUSH_ARR_TYPED_WITH_ERR</td>
           <td>(</td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>kls</em></span>, </td>
         </tr>
@@ -521,12 +537,17 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>desc</em></span>&#160;)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>desc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>errbuf</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="kls__region_8c.html#aecac99c9a817c069a1430e1b5078e0e0">kls_push_zero_typed</a>((kls), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="koliseo_8h.html#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (region_type), (name), (desc))</div>
-<div class="ttc" id="akls__region_8c_html_aecac99c9a817c069a1430e1b5078e0e0"><div class="ttname"><a href="kls__region_8c.html#aecac99c9a817c069a1430e1b5078e0e0">kls_push_zero_typed</a></div><div class="ttdeci">void * kls_push_zero_typed(Koliseo *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, int type, char *name, char *desc)</div><div class="ttdoc">Takes a Koliseo pointer, a KLS_Region_Type index, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> kls_region.c:1057</div></div>
+<b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="kls__region_8c.html#a7a97cb123bff321472b580ada731a68d">kls_push_zero_typed</a>((kls), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="koliseo_8h.html#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (region_type), (name), (desc), (errbuf))</div>
+<div class="ttc" id="akls__region_8c_html_a7a97cb123bff321472b580ada731a68d"><div class="ttname"><a href="kls__region_8c.html#a7a97cb123bff321472b580ada731a68d">kls_push_zero_typed</a></div><div class="ttdeci">void * kls_push_zero_typed(Koliseo *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, int type, char *name, char *desc, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo pointer, a KLS_Region_Type index, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> kls_region.c:1078</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -605,7 +626,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="kls__region_8c.html#a590ca5c695e8f9abf5176312f2de0550">kls_rl_diff</a>(kls,kls_list1,kls_list2)</div>
-<div class="ttc" id="akls__region_8c_html_a590ca5c695e8f9abf5176312f2de0550"><div class="ttname"><a href="kls__region_8c.html#a590ca5c695e8f9abf5176312f2de0550">kls_rl_diff</a></div><div class="ttdeci">KLS_Region_List kls_rl_diff(Koliseo *kls, KLS_Region_List l1, KLS_Region_List l2)</div><div class="ttdef"><b>Definition</b> kls_region.c:557</div></div>
+<div class="ttc" id="akls__region_8c_html_a590ca5c695e8f9abf5176312f2de0550"><div class="ttname"><a href="kls__region_8c.html#a590ca5c695e8f9abf5176312f2de0550">kls_rl_diff</a></div><div class="ttdeci">KLS_Region_List kls_rl_diff(Koliseo *kls, KLS_Region_List l1, KLS_Region_List l2)</div><div class="ttdef"><b>Definition</b> kls_region.c:550</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -624,7 +645,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="kls__region_8c.html#ad9bcff249909d4261e87882aafc80713">kls_rl_showList</a>(kls_list)</div>
-<div class="ttc" id="akls__region_8c_html_ad9bcff249909d4261e87882aafc80713"><div class="ttname"><a href="kls__region_8c.html#ad9bcff249909d4261e87882aafc80713">kls_rl_showList</a></div><div class="ttdeci">void kls_rl_showList(KLS_Region_List l)</div><div class="ttdef"><b>Definition</b> kls_region.c:311</div></div>
+<div class="ttc" id="akls__region_8c_html_ad9bcff249909d4261e87882aafc80713"><div class="ttname"><a href="kls__region_8c.html#ad9bcff249909d4261e87882aafc80713">kls_rl_showList</a></div><div class="ttdeci">void kls_rl_showList(KLS_Region_List l)</div><div class="ttdef"><b>Definition</b> kls_region.c:306</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -643,7 +664,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="kls__region_8c.html#a67e7977c00c479e4cfaef8a0656e8a1b">kls_rl_freeList</a>(kls_list)</div>
-<div class="ttc" id="akls__region_8c_html_a67e7977c00c479e4cfaef8a0656e8a1b"><div class="ttname"><a href="kls__region_8c.html#a67e7977c00c479e4cfaef8a0656e8a1b">kls_rl_freeList</a></div><div class="ttdeci">void kls_rl_freeList(KLS_Region_List l)</div><div class="ttdoc">Frees all values and nodes for passed Region list.</div><div class="ttdef"><b>Definition</b> kls_region.c:253</div></div>
+<div class="ttc" id="akls__region_8c_html_a67e7977c00c479e4cfaef8a0656e8a1b"><div class="ttname"><a href="kls__region_8c.html#a67e7977c00c479e4cfaef8a0656e8a1b">kls_rl_freeList</a></div><div class="ttdeci">void kls_rl_freeList(KLS_Region_List l)</div><div class="ttdoc">Frees all values and nodes for passed Region list.</div><div class="ttdef"><b>Definition</b> kls_region.c:248</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -685,7 +706,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="kls__region_8c.html#ac281a3be8e8ff88ca5295935384afb06">kls_rl_showList_toFile</a>(kls_list,file)</div>
-<div class="ttc" id="akls__region_8c_html_ac281a3be8e8ff88ca5295935384afb06"><div class="ttname"><a href="kls__region_8c.html#ac281a3be8e8ff88ca5295935384afb06">kls_rl_showList_toFile</a></div><div class="ttdeci">void kls_rl_showList_toFile(KLS_Region_List l, FILE *fp)</div><div class="ttdef"><b>Definition</b> kls_region.c:272</div></div>
+<div class="ttc" id="akls__region_8c_html_ac281a3be8e8ff88ca5295935384afb06"><div class="ttname"><a href="kls__region_8c.html#ac281a3be8e8ff88ca5295935384afb06">kls_rl_showList_toFile</a></div><div class="ttdeci">void kls_rl_showList_toFile(KLS_Region_List l, FILE *fp)</div><div class="ttdef"><b>Definition</b> kls_region.c:267</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -713,7 +734,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="kls__region_8c.html#a5c4d07f9b21e430becf65d4b0863260f">kls_rl_insord</a>(kls,reg,kls_list)</div>
-<div class="ttc" id="akls__region_8c_html_a5c4d07f9b21e430becf65d4b0863260f"><div class="ttname"><a href="kls__region_8c.html#a5c4d07f9b21e430becf65d4b0863260f">kls_rl_insord</a></div><div class="ttdeci">KLS_Region_List kls_rl_insord(Koliseo *kls, KLS_list_element el, KLS_Region_List l)</div><div class="ttdef"><b>Definition</b> kls_region.c:395</div></div>
+<div class="ttc" id="akls__region_8c_html_a5c4d07f9b21e430becf65d4b0863260f"><div class="ttname"><a href="kls__region_8c.html#a5c4d07f9b21e430becf65d4b0863260f">kls_rl_insord</a></div><div class="ttdeci">KLS_Region_List kls_rl_insord(Koliseo *kls, KLS_list_element el, KLS_Region_List l)</div><div class="ttdef"><b>Definition</b> kls_region.c:390</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -741,7 +762,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="kls__region_8c.html#a175e2f674e5a5ed75f05d150c2744ce2">kls_rl_insord_p</a>(kls,reg,kls_list)</div>
-<div class="ttc" id="akls__region_8c_html_a175e2f674e5a5ed75f05d150c2744ce2"><div class="ttname"><a href="kls__region_8c.html#a175e2f674e5a5ed75f05d150c2744ce2">kls_rl_insord_p</a></div><div class="ttdeci">KLS_Region_List kls_rl_insord_p(Koliseo *kls, KLS_list_element el, KLS_Region_List l)</div><div class="ttdef"><b>Definition</b> kls_region.c:413</div></div>
+<div class="ttc" id="akls__region_8c_html_a175e2f674e5a5ed75f05d150c2744ce2"><div class="ttname"><a href="kls__region_8c.html#a175e2f674e5a5ed75f05d150c2744ce2">kls_rl_insord_p</a></div><div class="ttdeci">KLS_Region_List kls_rl_insord_p(Koliseo *kls, KLS_list_element el, KLS_Region_List l)</div><div class="ttdef"><b>Definition</b> kls_region.c:408</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -982,14 +1003,14 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="a83131a2760c2bf9012b693d20379c8c1" name="a83131a2760c2bf9012b693d20379c8c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a83131a2760c2bf9012b693d20379c8c1">&#9670;&#160;</a></span>KLS_autoregion_on_new()</h2>
+<a id="a96c5f19721d206e5df45a9a31686ce89" name="a96c5f19721d206e5df45a9a31686ce89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96c5f19721d206e5df45a9a31686ce89">&#9670;&#160;</a></span>KLS_autoregion_on_new()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void KLS_autoregion_on_new </td>
+          <td class="memname">bool KLS_autoregion_on_new </td>
           <td>(</td>
           <td class="paramtype">struct <a class="el" href="structKoliseo.html">Koliseo</a> *</td>          <td class="paramname"><span class="paramname"><em>kls</em></span></td><td>)</td>
           <td></td>
@@ -999,14 +1020,14 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="add906f0f523f1c9ace820c7a20c7a220" name="add906f0f523f1c9ace820c7a20c7a220"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#add906f0f523f1c9ace820c7a20c7a220">&#9670;&#160;</a></span>KLS_autoregion_on_push()</h2>
+<a id="a54f5c8a284907e68657025d649e07c0e" name="a54f5c8a284907e68657025d649e07c0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54f5c8a284907e68657025d649e07c0e">&#9670;&#160;</a></span>KLS_autoregion_on_push()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void KLS_autoregion_on_push </td>
+          <td class="memname">bool KLS_autoregion_on_push </td>
           <td>(</td>
           <td class="paramtype">struct <a class="el" href="structKoliseo.html">Koliseo</a> *</td>          <td class="paramname"><span class="paramname"><em>kls</em></span>, </td>
         </tr>
@@ -1030,14 +1051,14 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="a07c17db4eac34a07a4f52cbb281ec3a7" name="a07c17db4eac34a07a4f52cbb281ec3a7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a07c17db4eac34a07a4f52cbb281ec3a7">&#9670;&#160;</a></span>KLS_autoregion_on_repush_last()</h2>
+<a id="afef18b2228a67173de4eaca678988e21" name="afef18b2228a67173de4eaca678988e21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afef18b2228a67173de4eaca678988e21">&#9670;&#160;</a></span>KLS_autoregion_on_repush_last()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void KLS_autoregion_on_repush_last </td>
+          <td class="memname">bool KLS_autoregion_on_repush_last </td>
           <td>(</td>
           <td class="paramtype">struct <a class="el" href="structKoliseo.html">Koliseo</a> *</td>          <td class="paramname"><span class="paramname"><em>kls</em></span>, </td>
         </tr>
@@ -1061,14 +1082,14 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="accdf861c7d16ef125e739fe43b36d0d6" name="accdf861c7d16ef125e739fe43b36d0d6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#accdf861c7d16ef125e739fe43b36d0d6">&#9670;&#160;</a></span>KLS_autoregion_on_temp_free()</h2>
+<a id="abde01d44cbb37312d6f04469bc9edf7b" name="abde01d44cbb37312d6f04469bc9edf7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abde01d44cbb37312d6f04469bc9edf7b">&#9670;&#160;</a></span>KLS_autoregion_on_temp_free()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void KLS_autoregion_on_temp_free </td>
+          <td class="memname">bool KLS_autoregion_on_temp_free </td>
           <td>(</td>
           <td class="paramtype">struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *</td>          <td class="paramname"><span class="paramname"><em>t_kls</em></span></td><td>)</td>
           <td></td>
@@ -1078,14 +1099,14 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="a8a3a06ae4335144c46a4932880ed91b9" name="a8a3a06ae4335144c46a4932880ed91b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8a3a06ae4335144c46a4932880ed91b9">&#9670;&#160;</a></span>KLS_autoregion_on_temp_push()</h2>
+<a id="a967f2d437711f927a19b60903d50ad98" name="a967f2d437711f927a19b60903d50ad98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a967f2d437711f927a19b60903d50ad98">&#9670;&#160;</a></span>KLS_autoregion_on_temp_push()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void KLS_autoregion_on_temp_push </td>
+          <td class="memname">bool KLS_autoregion_on_temp_push </td>
           <td>(</td>
           <td class="paramtype">struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *</td>          <td class="paramname"><span class="paramname"><em>t_kls</em></span>, </td>
         </tr>
@@ -1109,14 +1130,14 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="a9b91336b15a2ca8a431734ebc51f508f" name="a9b91336b15a2ca8a431734ebc51f508f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9b91336b15a2ca8a431734ebc51f508f">&#9670;&#160;</a></span>KLS_autoregion_on_temp_repush_last()</h2>
+<a id="a253c4e9f8117dee9f5b8176397ed8f51" name="a253c4e9f8117dee9f5b8176397ed8f51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a253c4e9f8117dee9f5b8176397ed8f51">&#9670;&#160;</a></span>KLS_autoregion_on_temp_repush_last()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void KLS_autoregion_on_temp_repush_last </td>
+          <td class="memname">bool KLS_autoregion_on_temp_repush_last </td>
           <td>(</td>
           <td class="paramtype">struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *</td>          <td class="paramname"><span class="paramname"><em>t_kls</em></span>, </td>
         </tr>
@@ -1140,14 +1161,14 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="adecc22ba04dc3810275595d79ad8c437" name="adecc22ba04dc3810275595d79ad8c437"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adecc22ba04dc3810275595d79ad8c437">&#9670;&#160;</a></span>KLS_autoregion_on_temp_start()</h2>
+<a id="a0c1ca4a42a1e241f4c20ae096a72f48c" name="a0c1ca4a42a1e241f4c20ae096a72f48c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c1ca4a42a1e241f4c20ae096a72f48c">&#9670;&#160;</a></span>KLS_autoregion_on_temp_start()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void KLS_autoregion_on_temp_start </td>
+          <td class="memname">bool KLS_autoregion_on_temp_start </td>
           <td>(</td>
           <td class="paramtype">struct <a class="el" href="structKoliseo__Temp.html">Koliseo_Temp</a> *</td>          <td class="paramname"><span class="paramname"><em>t_kls</em></span></td><td>)</td>
           <td></td>
@@ -1203,8 +1224,8 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="a8a56a095544ba23506c3c4a7695fa499" name="a8a56a095544ba23506c3c4a7695fa499"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8a56a095544ba23506c3c4a7695fa499">&#9670;&#160;</a></span>kls_push_zero_named()</h2>
+<a id="a10aaa26839e4f2761b0ef3bc28ef3ab8" name="a10aaa26839e4f2761b0ef3bc28ef3ab8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10aaa26839e4f2761b0ef3bc28ef3ab8">&#9670;&#160;</a></span>kls_push_zero_named()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1237,7 +1258,12 @@ kls_new_traced_AR_KLS() </dd></dl>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>desc</em></span>&#160;)</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>desc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> *</td>          <td class="paramname"><span class="paramname"><em>error</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1259,8 +1285,8 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="aecac99c9a817c069a1430e1b5078e0e0" name="aecac99c9a817c069a1430e1b5078e0e0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aecac99c9a817c069a1430e1b5078e0e0">&#9670;&#160;</a></span>kls_push_zero_typed()</h2>
+<a id="a7a97cb123bff321472b580ada731a68d" name="a7a97cb123bff321472b580ada731a68d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a97cb123bff321472b580ada731a68d">&#9670;&#160;</a></span>kls_push_zero_typed()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1298,7 +1324,12 @@ kls_new_traced_AR_KLS() </dd></dl>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>desc</em></span>&#160;)</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>desc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> *</td>          <td class="paramname"><span class="paramname"><em>error</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1847,8 +1878,8 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="a93db67ec1375feecaec2ee2bcdfde0c1" name="a93db67ec1375feecaec2ee2bcdfde0c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a93db67ec1375feecaec2ee2bcdfde0c1">&#9670;&#160;</a></span>kls_temp_push_zero_named()</h2>
+<a id="a9c12c4c407dea839f638128ba35d3c31" name="a9c12c4c407dea839f638128ba35d3c31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c12c4c407dea839f638128ba35d3c31">&#9670;&#160;</a></span>kls_temp_push_zero_named()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1881,7 +1912,12 @@ kls_new_traced_AR_KLS() </dd></dl>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>desc</em></span>&#160;)</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>desc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> *</td>          <td class="paramname"><span class="paramname"><em>error</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1903,8 +1939,8 @@ kls_new_traced_AR_KLS() </dd></dl>
 
 </div>
 </div>
-<a id="abe62ac2d9084e7e56dd495d65a128465" name="abe62ac2d9084e7e56dd495d65a128465"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe62ac2d9084e7e56dd495d65a128465">&#9670;&#160;</a></span>kls_temp_push_zero_typed()</h2>
+<a id="aba59fdcb893442f399d5d9c77968255b" name="aba59fdcb893442f399d5d9c77968255b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba59fdcb893442f399d5d9c77968255b">&#9670;&#160;</a></span>kls_temp_push_zero_typed()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1942,7 +1978,12 @@ kls_new_traced_AR_KLS() </dd></dl>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>desc</em></span>&#160;)</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>desc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> *</td>          <td class="paramname"><span class="paramname"><em>error</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

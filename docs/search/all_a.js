@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['growable_0',['growable',['../structKLS__Conf.html#a0ad1499a2eb9192cd1dad2acbd317668',1,'KLS_Conf']]],
-  ['gulp_1',['Gulp &lt;a class=&quot;anchor&quot; id=&quot;extra_gulp&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md12',1,'']]],
+  ['growable_0',['growable',['../structKLS__Conf.html#af6408e5dac231e9bd8d6e53241bdc401',1,'KLS_Conf']]],
+  ['gulp_1',['Gulp &lt;a class=&quot;anchor&quot; id=&quot;extra_gulp&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md13',1,'']]],
   ['gulp_20features_20are_20no_20longer_20bundled_20in_20the_20main_20koliseo_20c_20file_20after_20being_20moved_20to_20their_20own_20files_20read_20below_20for_20more_20info_20_3aconstruction_3a_2',[':construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:',['../index.html#autotoc_md9',1,'']]],
   ['gulp_5ffile_5fcontains_5fnullchar_3',['GULP_FILE_CONTAINS_NULLCHAR',['../kls__gulp_8h.html#ae3fddfff0b37679e8b38c0b932cc5dc6ac01fb048dd5e2675e04137f071bd4717',1,'kls_gulp.h']]],
   ['gulp_5ffile_5fkls_5fnull_4',['GULP_FILE_KLS_NULL',['../kls__gulp_8h.html#ae3fddfff0b37679e8b38c0b932cc5dc6a993dc3f9c67979601e2e6a163f283726',1,'kls_gulp.h']]],

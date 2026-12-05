@@ -35,18 +35,20 @@ var NAVTREE =
     [ "Extra features <a class=\"anchor\" id=\"extra_features\"></a>", "index.html#autotoc_md8", [
       [ ":construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:", "index.html#autotoc_md9", null ],
       [ "Core debug <a class=\"anchor\" id=\"extra_debug\"></a>", "index.html#autotoc_md10", null ],
-      [ "Locate <a class=\"anchor\" id=\"extra_locate\"></a>", "index.html#autotoc_md11", null ],
-      [ "Gulp <a class=\"anchor\" id=\"extra_gulp\"></a>", "index.html#autotoc_md12", null ],
-      [ "Region <a class=\"anchor\" id=\"extra_region\"></a>", "index.html#autotoc_md13", null ],
-      [ "Templates <a class=\"anchor\" id=\"templates\"></a>", "index.html#autotoc_md14", null ],
-      [ "Experimental <a class=\"anchor\" id=\"extra_exper\"></a>", "index.html#autotoc_md15", null ],
-      [ "How to enable extra features<a class=\"anchor\" id=\"extra_howto\"></a>", "index.html#autotoc_md16", null ]
+      [ "Thread-local push error buffer <a class=\"anchor\" id=\"extra_push_errbuf\"></a>", "index.html#autotoc_md11", null ],
+      [ "Locate <a class=\"anchor\" id=\"extra_locate\"></a>", "index.html#autotoc_md12", null ],
+      [ "Gulp <a class=\"anchor\" id=\"extra_gulp\"></a>", "index.html#autotoc_md13", null ],
+      [ "Region <a class=\"anchor\" id=\"extra_region\"></a>", "index.html#autotoc_md14", null ],
+      [ "Templates <a class=\"anchor\" id=\"templates\"></a>", "index.html#autotoc_md15", null ],
+      [ "Experimental <a class=\"anchor\" id=\"extra_exper\"></a>", "index.html#autotoc_md16", null ],
+      [ "How to enable extra features<a class=\"anchor\" id=\"extra_howto\"></a>", "index.html#autotoc_md17", null ]
     ] ],
-    [ "Extensions <a class=\"anchor\" id=\"extensions\"></a>", "index.html#autotoc_md17", null ],
-    [ "Documentation <a class=\"anchor\" id=\"docs\"></a>", "index.html#autotoc_md18", null ],
-    [ "Supported platforms <a class=\"anchor\" id=\"support\"></a>", "index.html#autotoc_md19", null ],
-    [ "Credits <a class=\"anchor\" id=\"credits\"></a>", "index.html#autotoc_md20", null ],
-    [ "Todo <a class=\"anchor\" id=\"todo\"></a>", "index.html#autotoc_md21", null ],
+    [ "Error handling <a class=\"anchor\" id=\"errors\"></a>", "index.html#autotoc_md18", null ],
+    [ "Extensions <a class=\"anchor\" id=\"extensions\"></a>", "index.html#autotoc_md19", null ],
+    [ "Documentation <a class=\"anchor\" id=\"docs\"></a>", "index.html#autotoc_md20", null ],
+    [ "Supported platforms <a class=\"anchor\" id=\"support\"></a>", "index.html#autotoc_md21", null ],
+    [ "Credits <a class=\"anchor\" id=\"credits\"></a>", "index.html#autotoc_md22", null ],
+    [ "Todo <a class=\"anchor\" id=\"todo\"></a>", "index.html#autotoc_md23", null ],
     [ "Data Structures", "annotated.html", [
       [ "Data Structures", "annotated.html", "annotated_dup" ],
       [ "Data Structure Index", "classes.html", null ],
@@ -73,8 +75,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"koliseo_8c.html#a4cede351026a63d222c5255a7737c90b",
-"structKoliseo.html#a8093bad2ba8a009e8dd1d482dfad1228"
+"koliseo_8c.html#a474f85352749b0edaa7e180872786010",
+"structKLS__Autoregion__Extension__Conf.html#a292f3ae979d9083a885401e73064a799"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

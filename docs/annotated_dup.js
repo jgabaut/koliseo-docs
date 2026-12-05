@@ -1,5 +1,7 @@
 var annotated_dup =
 [
+    [ "KLS_Alloc_Func_Meta", "structKLS__Alloc__Func__Meta.html", "structKLS__Alloc__Func__Meta" ],
+    [ "KLS_Alloc_Strat", "structKLS__Alloc__Strat.html", "structKLS__Alloc__Strat" ],
     [ "KLS_Autoregion_Extension_Conf", "structKLS__Autoregion__Extension__Conf.html", "structKLS__Autoregion__Extension__Conf" ],
     [ "KLS_Autoregion_Extension_Data", "structKLS__Autoregion__Extension__Data.html", "structKLS__Autoregion__Extension__Data" ],
     [ "KLS_Conf", "structKLS__Conf.html", "structKLS__Conf" ],

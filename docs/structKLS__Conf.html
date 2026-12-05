@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.6.5</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.0</span>
    </div>
   </td>
  </tr>
@@ -119,20 +119,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structKLS__Con
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
-<tr class="memitem:a8432e1777c4beccb408690c139f27041" id="r_a8432e1777c4beccb408690c139f27041"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8432e1777c4beccb408690c139f27041">collect_stats</a></td></tr>
-<tr class="memdesc:a8432e1777c4beccb408690c139f27041"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set to 1, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> collect performance stats.  <br /></td></tr>
+<tr class="memitem:ae2a94ba3b3a955a33b6b8d3287453fee" id="r_ae2a94ba3b3a955a33b6b8d3287453fee"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae2a94ba3b3a955a33b6b8d3287453fee">collect_stats</a></td></tr>
+<tr class="memdesc:ae2a94ba3b3a955a33b6b8d3287453fee"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> collect performance stats.  <br /></td></tr>
 <tr class="memitem:a10e8d7e4a50417a685ac5c4cd61c602b" id="r_a10e8d7e4a50417a685ac5c4cd61c602b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a10e8d7e4a50417a685ac5c4cd61c602b">verbose_lvl</a></td></tr>
 <tr class="memdesc:a10e8d7e4a50417a685ac5c4cd61c602b"><td class="mdescLeft">&#160;</td><td class="mdescRight">If &gt; 0, makes the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> try to acquire kls_log_fp from kls_log_filepath.  <br /></td></tr>
 <tr class="memitem:a5f65b5a09ace253c494a192a450c3c61" id="r_a5f65b5a09ace253c494a192a450c3c61"><td class="memItemLeft">FILE *&#160;</td><td class="memItemRight"><a class="el" href="#a5f65b5a09ace253c494a192a450c3c61">log_fp</a></td></tr>
 <tr class="memdesc:a5f65b5a09ace253c494a192a450c3c61"><td class="mdescLeft">&#160;</td><td class="mdescRight">FILE pointer used by the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> to print its <a class="el" href="koliseo_8c.html#a2a456ee57d68b9333e6385559370911d" title="Logs a message to the log_fp FILE field of the passed Koliseo pointer, if its conf....">kls_log()</a> output.  <br /></td></tr>
 <tr class="memitem:a1b1b34e7103201c39daa033b70b6673a" id="r_a1b1b34e7103201c39daa033b70b6673a"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a1b1b34e7103201c39daa033b70b6673a">log_filepath</a></td></tr>
 <tr class="memdesc:a1b1b34e7103201c39daa033b70b6673a"><td class="mdescLeft">&#160;</td><td class="mdescRight">String representing the path to the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> logfile.  <br /></td></tr>
-<tr class="memitem:ac02f725bbc60614d0a3146e90ff46e6e" id="r_ac02f725bbc60614d0a3146e90ff46e6e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac02f725bbc60614d0a3146e90ff46e6e">block_while_has_temp</a></td></tr>
-<tr class="memdesc:ac02f725bbc60614d0a3146e90ff46e6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set to 1, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> reject push calls while it has an open <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>.  <br /></td></tr>
-<tr class="memitem:a83759c1767a2b5a7da25bc3db0a45106" id="r_a83759c1767a2b5a7da25bc3db0a45106"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a83759c1767a2b5a7da25bc3db0a45106">allow_zerocount_push</a></td></tr>
-<tr class="memdesc:a83759c1767a2b5a7da25bc3db0a45106"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set to 1, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> accept push calls with a count of 0.  <br /></td></tr>
-<tr class="memitem:a0ad1499a2eb9192cd1dad2acbd317668" id="r_a0ad1499a2eb9192cd1dad2acbd317668"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a0ad1499a2eb9192cd1dad2acbd317668">growable</a></td></tr>
-<tr class="memdesc:a0ad1499a2eb9192cd1dad2acbd317668"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set to 1, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> grow when a out of memory for a push call.  <br /></td></tr>
+<tr class="memitem:ab4ebe0650d2c1999120b8a44c7905f82" id="r_ab4ebe0650d2c1999120b8a44c7905f82"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab4ebe0650d2c1999120b8a44c7905f82">block_while_has_temp</a></td></tr>
+<tr class="memdesc:ab4ebe0650d2c1999120b8a44c7905f82"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> reject push calls while it has an open <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>.  <br /></td></tr>
+<tr class="memitem:a5d6a8ebd3f429be7b9c711e401e5862a" id="r_a5d6a8ebd3f429be7b9c711e401e5862a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5d6a8ebd3f429be7b9c711e401e5862a">allow_zerocount_push</a></td></tr>
+<tr class="memdesc:a5d6a8ebd3f429be7b9c711e401e5862a"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> accept push calls with a count of 0.  <br /></td></tr>
+<tr class="memitem:af6408e5dac231e9bd8d6e53241bdc401" id="r_af6408e5dac231e9bd8d6e53241bdc401"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af6408e5dac231e9bd8d6e53241bdc401">growable</a></td></tr>
+<tr class="memdesc:af6408e5dac231e9bd8d6e53241bdc401"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> grow when a out of memory for a push call.  <br /></td></tr>
+<tr class="memitem:ac6a9e311a4136db86c26da584b35d486" id="r_ac6a9e311a4136db86c26da584b35d486"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac6a9e311a4136db86c26da584b35d486">ignore_hook_failures</a></td></tr>
+<tr class="memdesc:ac6a9e311a4136db86c26da584b35d486"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> ignore hook failures.  <br /></td></tr>
 <tr class="memitem:a97b67b2d7c12c24f7b065a824aa41270" id="r_a97b67b2d7c12c24f7b065a824aa41270"><td class="memItemLeft"><a class="el" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a>&#160;</td><td class="memItemRight"><a class="el" href="#a97b67b2d7c12c24f7b065a824aa41270">err_handlers</a></td></tr>
 <tr class="memdesc:a97b67b2d7c12c24f7b065a824aa41270"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to pass custom error handlers for push calls.  <br /></td></tr>
 </table>
@@ -140,51 +142,51 @@ Data Fields</h2></td></tr>
 <div class="textblock"><p>Defines flags for <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> </dd></dl>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
-<a id="a83759c1767a2b5a7da25bc3db0a45106" name="a83759c1767a2b5a7da25bc3db0a45106"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a83759c1767a2b5a7da25bc3db0a45106">&#9670;&#160;</a></span>allow_zerocount_push</h2>
+<a id="a5d6a8ebd3f429be7b9c711e401e5862a" name="a5d6a8ebd3f429be7b9c711e401e5862a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d6a8ebd3f429be7b9c711e401e5862a">&#9670;&#160;</a></span>allow_zerocount_push</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int KLS_Conf::allow_zerocount_push</td>
+          <td class="memname">bool KLS_Conf::allow_zerocount_push</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>If set to 1, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> accept push calls with a count of 0. </p>
+<p>If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> accept push calls with a count of 0. </p>
 
 </div>
 </div>
-<a id="ac02f725bbc60614d0a3146e90ff46e6e" name="ac02f725bbc60614d0a3146e90ff46e6e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac02f725bbc60614d0a3146e90ff46e6e">&#9670;&#160;</a></span>block_while_has_temp</h2>
+<a id="ab4ebe0650d2c1999120b8a44c7905f82" name="ab4ebe0650d2c1999120b8a44c7905f82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4ebe0650d2c1999120b8a44c7905f82">&#9670;&#160;</a></span>block_while_has_temp</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int KLS_Conf::block_while_has_temp</td>
+          <td class="memname">bool KLS_Conf::block_while_has_temp</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>If set to 1, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> reject push calls while it has an open <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>. </p>
+<p>If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> reject push calls while it has an open <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>. </p>
 
 </div>
 </div>
-<a id="a8432e1777c4beccb408690c139f27041" name="a8432e1777c4beccb408690c139f27041"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8432e1777c4beccb408690c139f27041">&#9670;&#160;</a></span>collect_stats</h2>
+<a id="ae2a94ba3b3a955a33b6b8d3287453fee" name="ae2a94ba3b3a955a33b6b8d3287453fee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2a94ba3b3a955a33b6b8d3287453fee">&#9670;&#160;</a></span>collect_stats</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int KLS_Conf::collect_stats</td>
+          <td class="memname">bool KLS_Conf::collect_stats</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>If set to 1, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> collect performance stats. </p>
+<p>If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> collect performance stats. </p>
 
 </div>
 </div>
@@ -204,19 +206,36 @@ Data Fields</h2></td></tr>
 
 </div>
 </div>
-<a id="a0ad1499a2eb9192cd1dad2acbd317668" name="a0ad1499a2eb9192cd1dad2acbd317668"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0ad1499a2eb9192cd1dad2acbd317668">&#9670;&#160;</a></span>growable</h2>
+<a id="af6408e5dac231e9bd8d6e53241bdc401" name="af6408e5dac231e9bd8d6e53241bdc401"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6408e5dac231e9bd8d6e53241bdc401">&#9670;&#160;</a></span>growable</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int KLS_Conf::growable</td>
+          <td class="memname">bool KLS_Conf::growable</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>If set to 1, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> grow when a out of memory for a push call. </p>
+<p>If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> grow when a out of memory for a push call. </p>
+<p>Not compatible with a non-owning <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
+
+</div>
+</div>
+<a id="ac6a9e311a4136db86c26da584b35d486" name="ac6a9e311a4136db86c26da584b35d486"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6a9e311a4136db86c26da584b35d486">&#9670;&#160;</a></span>ignore_hook_failures</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool KLS_Conf::ignore_hook_failures</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> ignore hook failures. </p>
 
 </div>
 </div>

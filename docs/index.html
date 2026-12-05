@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.6.5</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.0</span>
    </div>
   </td>
  </tr>
@@ -124,6 +124,7 @@ Table of Contents</h1>
 <li>Building</li>
 <li>Extra features<ul>
 <li>Debug</li>
+<li>Thread-local push error buffer</li>
 <li>Locate</li>
 <li>Gulp</li>
 <li>Region</li>
@@ -132,6 +133,7 @@ Table of Contents</h1>
 <li>How to use extras</li>
 </ul>
 </li>
+<li>Error handling</li>
 <li>Extensions</li>
 <li>Documentation</li>
 <li>Supported platforms</li>
@@ -147,7 +149,7 @@ What is this thing? <a class="anchor" id="witt"></a></h1>
 <li>A dedicated temporary arena <span class="tt"><a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a></span> API</li>
 <li>Support for <span class="tt">ASan</span> checks on arena memory usage</li>
 <li>Support for optional chaining of arenas on space exhaustion</li>
-<li>Customizable error handlers</li>
+<li>Customizable error handlers (see this section)</li>
 <li>Customizable extension slot (see this section)<ul>
 <li>See the region section for an example</li>
 </ul>
@@ -165,30 +167,75 @@ Basic example <a class="anchor" id="basic_example"></a></h1>
 <div class="line">    <span class="keywordtype">int</span> val;</div>
 <div class="line">} Example;</div>
 <div class="line"> </div>
+<div class="line"><span class="preprocessor">#define KOLISEO_HAS_DEFAULT_PUSH_ERRBUF</span></div>
 <div class="line"><span class="preprocessor">#include &quot;../src/koliseo.h&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">static</span> <span class="keywordtype">char</span> my_buf[<a class="code hl_define" href="koliseo_8h.html#a8884f0e03be042b23baf65a9f75d3e6e">KLS_DEFAULT_SIZE</a>]; <span class="comment">// Used for a non-owning, non-growable Koliseo.</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main(<span class="keywordtype">void</span>)</div>
 <div class="line">{</div>
-<div class="line">    <span class="comment">//Init the arena</span></div>
+<div class="line">    <span class="comment">//Init the arena. This uses KLS_DEFAULT_ALLOC_STRAT, making this Koliseo owning.</span></div>
 <div class="line">    <a class="code hl_struct" href="structKoliseo.html">Koliseo</a>* kls = <a class="code hl_function" href="koliseo_8c.html#a096fe71a94eba899ef11a62c92270f55">kls_new</a>(<a class="code hl_define" href="koliseo_8h.html#a8884f0e03be042b23baf65a9f75d3e6e">KLS_DEFAULT_SIZE</a>);</div>
+<div class="line">    <span class="keywordflow">if</span> (!kls) {</div>
+<div class="line">        fprintf(stderr, <span class="stringliteral">&quot;Failed Koliseo allocation\n&quot;</span>);</div>
+<div class="line">        <span class="keywordflow">return</span> 1;</div>
+<div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">//Use the arena (see demo for Koliseo_Temp usage)</span></div>
 <div class="line">    Example* e = <a class="code hl_define" href="koliseo_8h.html#a7d7ef25499c96648f9a594e1b8b560d5">KLS_PUSH</a>(kls, Example);</div>
+<div class="line">    <span class="keywordflow">if</span> (!e) {</div>
+<div class="line">        fprintf(stderr, <span class="stringliteral">&quot;Failed Example allocation\n&quot;</span>);</div>
+<div class="line"><span class="preprocessor">#if KLS_USE_DEFAULT_ERRBUF</span></div>
+<div class="line">        fprintf(stderr, <span class="stringliteral">&quot;Error was: %s\n&quot;</span>,</div>
+<div class="line">            kls_last_error_to_string());</div>
+<div class="line"><span class="preprocessor">#endif </span><span class="comment">// KLS_USE_DEFAULT_ERRBUF</span></div>
+<div class="line">        <a class="code hl_function" href="koliseo_8c.html#a1af19e756d7ca83e995eb3bc07921aea">kls_free</a>(kls);</div>
+<div class="line">        <span class="keywordflow">return</span> 1;</div>
+<div class="line">    }</div>
 <div class="line">    e-&gt;val = 42;</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">//Optional error buffer</span></div>
+<div class="line">    <a class="code hl_enumeration" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> err = 0;</div>
+<div class="line">    Example* e_diag = <a class="code hl_define" href="koliseo_8h.html#af2bfbbc7186c445ae30e044b1a904a5e">KLS_PUSH_WITH_ERR</a>(kls, Example, &amp;err);</div>
+<div class="line">    <span class="keywordflow">if</span> (!e_diag) {</div>
+<div class="line">        fprintf(stderr, <span class="stringliteral">&quot;Failed Example allocation: %s\n&quot;</span>,</div>
+<div class="line">            <a class="code hl_function" href="koliseo_8c.html#a554c922eccf614758db2520b714b4e9a">kls_push_error_to_string</a>(err));</div>
+<div class="line">        <a class="code hl_function" href="koliseo_8c.html#a1af19e756d7ca83e995eb3bc07921aea">kls_free</a>(kls);</div>
+<div class="line">        <span class="keywordflow">return</span> 1;</div>
+<div class="line">    }</div>
+<div class="line">    e_diag-&gt;val = 1337;</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">//Show contents to stdout</span></div>
 <div class="line">    <a class="code hl_function" href="koliseo_8c.html#a3b09ff36eeed12b9e4d5ddfc3d810d71">print_dbg_kls</a>(kls);</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">//Free the arena</span></div>
-<div class="line">    <a class="code hl_function" href="koliseo_8c.html#a5988953140e4680e13441eb99900cba4">kls_free</a>(kls);</div>
+<div class="line">    <span class="keywordflow">if</span> (!<a class="code hl_function" href="koliseo_8c.html#a1af19e756d7ca83e995eb3bc07921aea">kls_free</a>(kls)) <span class="keywordflow">return</span> 1;</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">//Init the non-owning arena.</span></div>
+<div class="line">    <a class="code hl_struct" href="structKoliseo.html">Koliseo</a> *non_owning_kls = <a class="code hl_function" href="koliseo_8c.html#a41167520f0c78294b8de8e925af6e033">kls_new_alloc</a>(<a class="code hl_define" href="koliseo_8h.html#a8884f0e03be042b23baf65a9f75d3e6e">KLS_DEFAULT_SIZE</a>,</div>
+<div class="line">        <a class="code hl_function" href="koliseo_8c.html#a6ded94a438555795ade553ed843e936f">kls_alloc_strat_buf</a>(my_buf));</div>
+<div class="line">    <span class="keywordflow">if</span> (!non_owning_kls) {</div>
+<div class="line">        fprintf(stderr, <span class="stringliteral">&quot;Failed Koliseo allocation\n&quot;</span>);</div>
+<div class="line">        <span class="keywordflow">return</span> 1;</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">int</span>* foo = <a class="code hl_define" href="koliseo_8h.html#a7d7ef25499c96648f9a594e1b8b560d5">KLS_PUSH</a>(non_owning_kls, <span class="keywordtype">int</span>);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">//Free the arena (underlying memory is not owned and not freed)</span></div>
+<div class="line">    <span class="keywordflow">if</span> (!<a class="code hl_function" href="koliseo_8c.html#a1af19e756d7ca83e995eb3bc07921aea">kls_free</a>(non_owning_kls)) <span class="keywordflow">return</span> 1;</div>
 <div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
-<div class="ttc" id="akoliseo_8c_html_a096fe71a94eba899ef11a62c92270f55"><div class="ttname"><a href="koliseo_8c.html#a096fe71a94eba899ef11a62c92270f55">kls_new</a></div><div class="ttdeci">Koliseo * kls_new(ptrdiff_t size)</div><div class="ttdoc">Takes a ptrdiff_t size.</div><div class="ttdef"><b>Definition</b> koliseo.c:659</div></div>
-<div class="ttc" id="akoliseo_8c_html_a3b09ff36eeed12b9e4d5ddfc3d810d71"><div class="ttname"><a href="koliseo_8c.html#a3b09ff36eeed12b9e4d5ddfc3d810d71">print_dbg_kls</a></div><div class="ttdeci">void print_dbg_kls(const Koliseo *kls)</div><div class="ttdoc">Prints header fields from the passed Koliseo pointer, to stderr.</div><div class="ttdef"><b>Definition</b> koliseo.c:2018</div></div>
-<div class="ttc" id="akoliseo_8c_html_a5988953140e4680e13441eb99900cba4"><div class="ttname"><a href="koliseo_8c.html#a5988953140e4680e13441eb99900cba4">kls_free</a></div><div class="ttdeci">void kls_free(Koliseo *kls)</div><div class="ttdoc">Calls kls_clear() on the passed Koliseo pointer and the frees the actual Koliseo.</div><div class="ttdef"><b>Definition</b> koliseo.c:2139</div></div>
-<div class="ttc" id="akoliseo_8h_html_a7d7ef25499c96648f9a594e1b8b560d5"><div class="ttname"><a href="koliseo_8h.html#a7d7ef25499c96648f9a594e1b8b560d5">KLS_PUSH</a></div><div class="ttdeci">#define KLS_PUSH(kls, type)</div><div class="ttdoc">Macro used to request memory from a Koliseo.</div><div class="ttdef"><b>Definition</b> koliseo.h:575</div></div>
-<div class="ttc" id="akoliseo_8h_html_a8884f0e03be042b23baf65a9f75d3e6e"><div class="ttname"><a href="koliseo_8h.html#a8884f0e03be042b23baf65a9f75d3e6e">KLS_DEFAULT_SIZE</a></div><div class="ttdeci">#define KLS_DEFAULT_SIZE</div><div class="ttdoc">Represents a simple default size for demo purposes.</div><div class="ttdef"><b>Definition</b> koliseo.h:122</div></div>
-<div class="ttc" id="astructKoliseo_html"><div class="ttname"><a href="structKoliseo.html">Koliseo</a></div><div class="ttdoc">Represents the initialised arena allocator struct.</div><div class="ttdef"><b>Definition</b> koliseo.h:322</div></div>
+<div class="ttc" id="akoliseo_8c_html_a096fe71a94eba899ef11a62c92270f55"><div class="ttname"><a href="koliseo_8c.html#a096fe71a94eba899ef11a62c92270f55">kls_new</a></div><div class="ttdeci">Koliseo * kls_new(ptrdiff_t size)</div><div class="ttdoc">Takes a ptrdiff_t size.</div><div class="ttdef"><b>Definition</b> koliseo.c:816</div></div>
+<div class="ttc" id="akoliseo_8c_html_a1af19e756d7ca83e995eb3bc07921aea"><div class="ttname"><a href="koliseo_8c.html#a1af19e756d7ca83e995eb3bc07921aea">kls_free</a></div><div class="ttdeci">bool kls_free(Koliseo *kls)</div><div class="ttdoc">Calls kls_clear() on the passed Koliseo pointer and the frees the actual Koliseo.</div><div class="ttdef"><b>Definition</b> koliseo.c:2437</div></div>
+<div class="ttc" id="akoliseo_8c_html_a3b09ff36eeed12b9e4d5ddfc3d810d71"><div class="ttname"><a href="koliseo_8c.html#a3b09ff36eeed12b9e4d5ddfc3d810d71">print_dbg_kls</a></div><div class="ttdeci">void print_dbg_kls(const Koliseo *kls)</div><div class="ttdoc">Prints header fields from the passed Koliseo pointer, to stderr.</div><div class="ttdef"><b>Definition</b> koliseo.c:2313</div></div>
+<div class="ttc" id="akoliseo_8c_html_a41167520f0c78294b8de8e925af6e033"><div class="ttname"><a href="koliseo_8c.html#a41167520f0c78294b8de8e925af6e033">kls_new_alloc</a></div><div class="ttdeci">Koliseo * kls_new_alloc(ptrdiff_t size, KLS_Alloc_Strat alloc_strat)</div><div class="ttdoc">Takes a ptrdiff_t size and an allocation strategy.</div><div class="ttdef"><b>Definition</b> koliseo.c:792</div></div>
+<div class="ttc" id="akoliseo_8c_html_a554c922eccf614758db2520b714b4e9a"><div class="ttname"><a href="koliseo_8c.html#a554c922eccf614758db2520b714b4e9a">kls_push_error_to_string</a></div><div class="ttdeci">const char * kls_push_error_to_string(KLS_Push_Error e)</div><div class="ttdoc">Returns the constant string representing a KLS_Push_Error.</div><div class="ttdef"><b>Definition</b> koliseo.c:82</div></div>
+<div class="ttc" id="akoliseo_8c_html_a6ded94a438555795ade553ed843e936f"><div class="ttname"><a href="koliseo_8c.html#a6ded94a438555795ade553ed843e936f">kls_alloc_strat_buf</a></div><div class="ttdeci">KLS_Alloc_Strat kls_alloc_strat_buf(char *buf)</div><div class="ttdoc">Used to prepare a KLS_Alloc_Strat from a buffer.</div><div class="ttdef"><b>Definition</b> koliseo.c:265</div></div>
+<div class="ttc" id="akoliseo_8h_html_a7d7ef25499c96648f9a594e1b8b560d5"><div class="ttname"><a href="koliseo_8h.html#a7d7ef25499c96648f9a594e1b8b560d5">KLS_PUSH</a></div><div class="ttdeci">#define KLS_PUSH(kls, type)</div><div class="ttdoc">Macro used to request memory from a Koliseo.</div><div class="ttdef"><b>Definition</b> koliseo.h:665</div></div>
+<div class="ttc" id="akoliseo_8h_html_a8884f0e03be042b23baf65a9f75d3e6e"><div class="ttname"><a href="koliseo_8h.html#a8884f0e03be042b23baf65a9f75d3e6e">KLS_DEFAULT_SIZE</a></div><div class="ttdeci">#define KLS_DEFAULT_SIZE</div><div class="ttdoc">Represents a simple default size for demo purposes.</div><div class="ttdef"><b>Definition</b> koliseo.h:137</div></div>
+<div class="ttc" id="akoliseo_8h_html_ac20af99725d098782ef15ed168c6ccae"><div class="ttname"><a href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a></div><div class="ttdeci">KLS_Push_Error</div><div class="ttdoc">Defines the result for kls__check_available().</div><div class="ttdef"><b>Definition</b> koliseo.h:384</div></div>
+<div class="ttc" id="akoliseo_8h_html_af2bfbbc7186c445ae30e044b1a904a5e"><div class="ttname"><a href="koliseo_8h.html#af2bfbbc7186c445ae30e044b1a904a5e">KLS_PUSH_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_WITH_ERR(kls, type, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:660</div></div>
+<div class="ttc" id="astructKoliseo_html"><div class="ttname"><a href="structKoliseo.html">Koliseo</a></div><div class="ttdoc">Represents the initialised arena allocator struct.</div><div class="ttdef"><b>Definition</b> koliseo.h:335</div></div>
 </div><!-- fragment --><p>After including the <span class="tt"><a class="el" href="koliseo_8h.html">koliseo.h</a></span> header:</p>
 <ul>
 <li>To initialise a default arena: <div class="fragment"><div class="line"><a class="code hl_struct" href="structKoliseo.html">Koliseo</a>* <a class="code hl_function" href="koliseo_8c.html#a096fe71a94eba899ef11a62c92270f55">kls_new</a>(<span class="keywordtype">size_t</span>)</div>
@@ -196,12 +243,12 @@ Basic example <a class="anchor" id="basic_example"></a></h1>
 <li>To request memory for a specific type: <div class="fragment"><div class="line">Type* <a class="code hl_define" href="koliseo_8h.html#a7d7ef25499c96648f9a594e1b8b560d5">KLS_PUSH</a>(<a class="code hl_struct" href="structKoliseo.html">Koliseo</a>* kls, Type)</div>
 </div><!-- fragment --></li>
 <li>For C strings, you can use: <div class="fragment"><div class="line"><span class="keywordtype">char</span>* <a class="code hl_define" href="koliseo_8h.html#a354ee0b96ec29940ab18b98482b25ac9">KLS_PUSH_STR</a>(<a class="code hl_struct" href="structKoliseo.html">Koliseo</a>* kls, <span class="keywordtype">char</span>* cstring)</div>
-<div class="ttc" id="akoliseo_8h_html_a354ee0b96ec29940ab18b98482b25ac9"><div class="ttname"><a href="koliseo_8h.html#a354ee0b96ec29940ab18b98482b25ac9">KLS_PUSH_STR</a></div><div class="ttdeci">#define KLS_PUSH_STR(kls, cstr)</div><div class="ttdoc">Macro to request memory for a C string from a Koliseo.</div><div class="ttdef"><b>Definition</b> koliseo.h:538</div></div>
+<div class="ttc" id="akoliseo_8h_html_a354ee0b96ec29940ab18b98482b25ac9"><div class="ttname"><a href="koliseo_8h.html#a354ee0b96ec29940ab18b98482b25ac9">KLS_PUSH_STR</a></div><div class="ttdeci">#define KLS_PUSH_STR(kls, cstr)</div><div class="ttdoc">Macro to request memory for a C string from a Koliseo.</div><div class="ttdef"><b>Definition</b> koliseo.h:614</div></div>
 </div><!-- fragment --></li>
 <li>Also, a couple unsafe utility macros (not recommended to use, for now): <div class="fragment"><div class="line"><span class="keywordtype">char</span>* <a class="code hl_define" href="koliseo_8h.html#abcd62400e8e9bd2a8fdea1298b820936">KLS_STRDUP</a>(<a class="code hl_struct" href="structKoliseo.html">Koliseo</a>* kls, <span class="keywordtype">char</span>* source, <span class="keywordtype">char</span>* dest)</div>
-<div class="ttc" id="akoliseo_8h_html_abcd62400e8e9bd2a8fdea1298b820936"><div class="ttname"><a href="koliseo_8h.html#abcd62400e8e9bd2a8fdea1298b820936">KLS_STRDUP</a></div><div class="ttdeci">#define KLS_STRDUP(kls, source)</div><div class="ttdef"><b>Definition</b> koliseo.h:768</div></div>
+<div class="ttc" id="akoliseo_8h_html_abcd62400e8e9bd2a8fdea1298b820936"><div class="ttname"><a href="koliseo_8h.html#abcd62400e8e9bd2a8fdea1298b820936">KLS_STRDUP</a></div><div class="ttdeci">#define KLS_STRDUP(kls, source)</div><div class="ttdef"><b>Definition</b> koliseo.h:888</div></div>
 </div><!-- fragment --></li>
-<li>To free the arena: <div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="koliseo_8c.html#a5988953140e4680e13441eb99900cba4">kls_free</a>(<a class="code hl_struct" href="structKoliseo.html">Koliseo</a>* kls)</div>
+<li>To free the arena: <div class="fragment"><div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="koliseo_8c.html#a1af19e756d7ca83e995eb3bc07921aea">kls_free</a>(<a class="code hl_struct" href="structKoliseo.html">Koliseo</a>* kls)</div>
 </div><!-- fragment --></li>
 </ul>
 <p>For more documentation on the available functions, see this section.</p>
@@ -233,6 +280,7 @@ Configuration <a class="anchor" id="config"></a></h1>
 </ul>
 </li>
 <li>Run <span class="tt">./configure --enable-locate</span> to setup the <span class="tt">Makefile</span> appropriately and build with <span class="tt">-DKOLISEO_HAS_LOCATE</span> flag.</li>
+<li>Run <span class="tt">./configure --enable-push-errbuf</span> to setup the <span class="tt">Makefile</span> appropriately and build with <span class="tt">-DKOLISEO_HAS_DEFAULT_PUSH_ERRBUF</span> flag.</li>
 <li>Run <span class="tt">./configure --enable-region</span> to setup the <span class="tt">Makefile</span> appropriately and build with <span class="tt">-DKOLISEO_HAS_REGION</span> flag. :construction: (After 0.5, this is no longer relevant) :construction:</li>
 <li>Run <span class="tt">./configure --enable-gulp</span> to setup the <span class="tt">Makefile</span> appropriately and build with <span class="tt">-DKOLISEO_HAS_GULP</span> flag. :construction: (After 0.5, this is no longer relevant) :construction:</li>
 <li>Run <span class="tt">./configure --enable-exper</span> to setup the <span class="tt">Makefile</span> appropriately and build with <span class="tt">-DKOLISEO_HAS_EXPER</span> flag.</li>
@@ -252,15 +300,18 @@ Extra features <a class="anchor" id="extra_features"></a></h1>
 Core debug <a class="anchor" id="extra_debug"></a></h2>
 <p>Extra debug for core calls, may be too verbose for some applications.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Thread-local push error buffer <a class="anchor" id="extra_push_errbuf"></a></h2>
+<p>Thread-local buffer for last push error (<span class="tt">errno</span>-like) On builds missing support for <span class="tt">thread_local</span>, <span class="tt">KLS_HAS_DEFAULT_PUSH_ERRBUF</span> is defined as <span class="tt">0</span></p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Locate <a class="anchor" id="extra_locate"></a></h2>
 <p>Improved diagnostics with source location for errors and logs.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Gulp <a class="anchor" id="extra_gulp"></a></h2>
 <p>:construction: Disclaimer: after version 0.5, the Gulp feature is no longer present inside the main <a class="el" href="koliseo_8c.html">koliseo.c</a> file. It has been reimplemented in <a href="./src/kls_gulp.h">kls_gulp.h</a> file. :construction:</p>
 <p>Utility to memory-map a file (always the best idea, right?) to a C string, by providing the filepath.</p><ul>
 <li>Also includes a minimal string-view API, in case you want to work on the file contents differently.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Region <a class="anchor" id="extra_region"></a></h2>
 <p>:construction: Disclaimer: after version 0.5, the Region feature is no longer present inside the main <a class="el" href="koliseo_8c.html">koliseo.c</a> file. It has been reimplemented as an extension, in <a class="el" href="kls__region_8c.html">kls_region.c</a> file. :construction: :construction: See the Extension section. :construction:</p>
 <p>A ready-to-go index for every allocation you make.</p><ul>
@@ -277,7 +328,7 @@ Region <a class="anchor" id="extra_region"></a></h2>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Templates <a class="anchor" id="templates"></a></h2>
 <p>The <span class="tt">templates/</span> directory hosts some template headers for different data structures. You can find examples on how to use them in the <span class="tt">static/</span> directory.</p>
 <p>For example:</p>
@@ -301,11 +352,11 @@ Templates <a class="anchor" id="templates"></a></h2>
 </li>
 </ul>
 <p>This is inspired by the dynamic array example by David Priver.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Experimental <a class="anchor" id="extra_exper"></a></h2>
 <p>Include some experimental (NOT WELL TESTED. USE WITH CAUTION) functions.</p>
 <p>In particular, enables the dreaded <span class="tt">pop</span> operation and its functions.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 How to enable extra features<a class="anchor" id="extra_howto"></a></h2>
 <p>To aid in building with extra features, see this section.</p>
 <p>The preprocessor macros to enable them manually are:</p>
@@ -313,46 +364,69 @@ How to enable extra features<a class="anchor" id="extra_howto"></a></h2>
 <li>Region: <span class="tt">KOLISEO_HAS_REGION</span> :construction: (After 0.5, this macro is no longer used) :construction:</li>
 <li>Debug: <span class="tt">KLS_DEBUG_CORE</span></li>
 <li>Locate: <span class="tt">KOLISEO_HAS_LOCATE</span></li>
+<li>Thread-local push error buffer: <span class="tt">KOLISEO_HAS_DEFAULT_PUSH_ERRBUF</span></li>
 <li>Gulp: <span class="tt">KOLISEO_HAS_GULP</span> :construction: (After 0.5, this macro is no longer used) :construction:</li>
 <li>Experimental: <span class="tt">KOLISEO_HAS_EXPER</span></li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Error handling <a class="anchor" id="errors"></a></h1>
+<p>You can set custom error handlers to override the default behaviour:</p>
+<div class="fragment"><div class="line"><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a> {</div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#a25f11ad851555e8f7c871a31b194e4e2">KLS_OOM_Handler</a>* <a class="code hl_variable" href="structKLS__Err__Handlers.html#a1b05250e67790deb0a77516f8a308c05">OOM_handler</a>; </div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#ae655d14e3cd101e0c655ae1f28a80b14">KLS_PTRDIFF_MAX_Handler</a>* <a class="code hl_variable" href="structKLS__Err__Handlers.html#aff895d1611a55f42c3211a27180c49a8">PTRDIFF_MAX_handler</a>; </div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#a524a5affdd7a3eacec65599f7b03aec7">KLS_ZEROCOUNT_Handler</a>* <a class="code hl_variable" href="structKLS__Err__Handlers.html#a231a3afc78403ad8f3928b1a271bfe0a">ZEROCOUNT_handler</a>; </div>
+<div class="line">} <a class="code hl_struct" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a>;</div>
+<div class="line"><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structKLS__Conf.html">KLS_Conf</a> {</div>
+<div class="line">    <span class="comment">// [More fields...]</span></div>
+<div class="line">    <a class="code hl_struct" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a> <a class="code hl_variable" href="structKLS__Conf.html#a97b67b2d7c12c24f7b065a824aa41270">err_handlers</a>; </div>
+<div class="line">} <a class="code hl_struct" href="structKLS__Conf.html">KLS_Conf</a>;</div>
+<div class="ttc" id="akoliseo_8h_html_a25f11ad851555e8f7c871a31b194e4e2"><div class="ttname"><a href="koliseo_8h.html#a25f11ad851555e8f7c871a31b194e4e2">KLS_OOM_Handler</a></div><div class="ttdeci">void KLS_OOM_Handler(struct Koliseo *kls, ptrdiff_t available, ptrdiff_t padding, ptrdiff_t size, ptrdiff_t count)</div><div class="ttdoc">Used to pass an error handler for Out-Of-Memory error.</div><div class="ttdef"><b>Definition</b> koliseo.h:147</div></div>
+<div class="ttc" id="akoliseo_8h_html_a524a5affdd7a3eacec65599f7b03aec7"><div class="ttname"><a href="koliseo_8h.html#a524a5affdd7a3eacec65599f7b03aec7">KLS_ZEROCOUNT_Handler</a></div><div class="ttdeci">void KLS_ZEROCOUNT_Handler(struct Koliseo *kls, ptrdiff_t available, ptrdiff_t padding, ptrdiff_t size)</div><div class="ttdoc">Used to pass an error handler for zero-count push call error.</div><div class="ttdef"><b>Definition</b> koliseo.h:159</div></div>
+<div class="ttc" id="akoliseo_8h_html_ae655d14e3cd101e0c655ae1f28a80b14"><div class="ttname"><a href="koliseo_8h.html#ae655d14e3cd101e0c655ae1f28a80b14">KLS_PTRDIFF_MAX_Handler</a></div><div class="ttdeci">void KLS_PTRDIFF_MAX_Handler(struct Koliseo *kls, ptrdiff_t size, ptrdiff_t count)</div><div class="ttdoc">Used to pass an error handler for count &gt; (PTRDIFF_MAX / size) error.</div><div class="ttdef"><b>Definition</b> koliseo.h:153</div></div>
+<div class="ttc" id="astructKLS__Conf_html"><div class="ttname"><a href="structKLS__Conf.html">KLS_Conf</a></div><div class="ttdoc">Defines flags for Koliseo.</div><div class="ttdef"><b>Definition</b> koliseo.h:256</div></div>
+<div class="ttc" id="astructKLS__Conf_html_a97b67b2d7c12c24f7b065a824aa41270"><div class="ttname"><a href="structKLS__Conf.html#a97b67b2d7c12c24f7b065a824aa41270">KLS_Conf::err_handlers</a></div><div class="ttdeci">KLS_Err_Handlers err_handlers</div><div class="ttdoc">Used to pass custom error handlers for push calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:265</div></div>
+<div class="ttc" id="astructKLS__Err__Handlers_html"><div class="ttname"><a href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a></div><div class="ttdoc">Defines the handlers used for errors in push calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:186</div></div>
+<div class="ttc" id="astructKLS__Err__Handlers_html_a1b05250e67790deb0a77516f8a308c05"><div class="ttname"><a href="structKLS__Err__Handlers.html#a1b05250e67790deb0a77516f8a308c05">KLS_Err_Handlers::OOM_handler</a></div><div class="ttdeci">KLS_OOM_Handler * OOM_handler</div><div class="ttdoc">Pointer to handler for Out-Of-Memory errors in push calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:187</div></div>
+<div class="ttc" id="astructKLS__Err__Handlers_html_a231a3afc78403ad8f3928b1a271bfe0a"><div class="ttname"><a href="structKLS__Err__Handlers.html#a231a3afc78403ad8f3928b1a271bfe0a">KLS_Err_Handlers::ZEROCOUNT_handler</a></div><div class="ttdeci">KLS_ZEROCOUNT_Handler * ZEROCOUNT_handler</div><div class="ttdoc">Pointer to handler for zero-count errors in push calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:189</div></div>
+<div class="ttc" id="astructKLS__Err__Handlers_html_aff895d1611a55f42c3211a27180c49a8"><div class="ttname"><a href="structKLS__Err__Handlers.html#aff895d1611a55f42c3211a27180c49a8">KLS_Err_Handlers::PTRDIFF_MAX_handler</a></div><div class="ttdeci">KLS_PTRDIFF_MAX_Handler * PTRDIFF_MAX_handler</div><div class="ttdoc">Pointer to handler for count &gt; (PTRDIFF_MAX / size) errors in push calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:188</div></div>
+</div><!-- fragment --><p>Default handlers print a notice to <span class="tt">stderr</span> and call <span class="tt">exit()</span>. Some errors (e.g. invalid size or align) do not support custom handling as of now, instead causing push calls to return <span class="tt">NULL</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Extensions <a class="anchor" id="extensions"></a></h1>
 <p>You can define your own extensions to the allocator, which gives several hook points in its usage:</p>
 <div class="fragment"><div class="line"><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structKLS__Hooks.html">KLS_Hooks</a> {</div>
-<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#a1166bfa793b6316abac21a01fe845768">KLS_hook_on_new</a>* <a class="code hl_variable" href="structKLS__Hooks.html#aa3bd7d8189b55112a3ccd693a1143365">on_new_handler</a>; </div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#a7a6d23db6337181b7f122afc7f8eec8e">KLS_hook_on_new</a>* <a class="code hl_variable" href="structKLS__Hooks.html#aa3bd7d8189b55112a3ccd693a1143365">on_new_handler</a>; </div>
 <div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#aa5daa4c59990445c3ccfc96fde4232e9">KLS_hook_on_free</a>* <a class="code hl_variable" href="structKLS__Hooks.html#a124b914e846d3ad85b95addbaa6c14b6">on_free_handler</a>; </div>
-<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#abd31c9f70365014b5be65a6445f28dbb">KLS_hook_on_push</a>* <a class="code hl_variable" href="structKLS__Hooks.html#a8c4e5fc7f15837a3d05381e27b7e754a">on_push_handler</a>; </div>
-<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#ab7fbd907cca5e7f3ca62c3457c357a09">KLS_hook_on_repush_last</a>* <a class="code hl_variable" href="structKLS__Hooks.html#a25d9675c592a19a98424da7c7046b954">on_repush_last_handler</a>; </div>
-<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#a2f5857819d77f07ca9eb38925a3447da">KLS_hook_on_temp_start</a>* <a class="code hl_variable" href="structKLS__Hooks.html#a08188c0fca7f4c695149a3978bf4ec6d">on_temp_start_handler</a>; </div>
-<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#abc395dc62f40c18f532fd041922bfecb">KLS_hook_on_temp_free</a>* <a class="code hl_variable" href="structKLS__Hooks.html#a6b7b4ed91206c225ab9c145c5e56a5ae">on_temp_free_handler</a>; </div>
-<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#ab26e38485f62b8d426d63dd7b9ec92be">KLS_hook_on_temp_push</a>* <a class="code hl_variable" href="structKLS__Hooks.html#ac86aad2610263fc7174a72face223d2f">on_temp_push_handler</a>; </div>
-<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#ab12eb25cd94d76498af93966b6d00cd0">KLS_hook_on_temp_repush_last</a>* <a class="code hl_variable" href="structKLS__Hooks.html#af0a3d0d66db3fe90f61336e27473e8ea">on_temp_repush_last_handler</a>; </div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#a2496946d5095b1a680c636859764adba">KLS_hook_on_push</a>* <a class="code hl_variable" href="structKLS__Hooks.html#a8c4e5fc7f15837a3d05381e27b7e754a">on_push_handler</a>; </div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#acb806fe20f06c1ebee8ecfd8ca46ae2f">KLS_hook_on_repush_last</a>* <a class="code hl_variable" href="structKLS__Hooks.html#a25d9675c592a19a98424da7c7046b954">on_repush_last_handler</a>; </div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#afd3fea6bb1bc8be1247bfc945ee3d216">KLS_hook_on_temp_start</a>* <a class="code hl_variable" href="structKLS__Hooks.html#a08188c0fca7f4c695149a3978bf4ec6d">on_temp_start_handler</a>; </div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#aee99a63fb80a20cd03da38543e07f32e">KLS_hook_on_temp_free</a>* <a class="code hl_variable" href="structKLS__Hooks.html#a6b7b4ed91206c225ab9c145c5e56a5ae">on_temp_free_handler</a>; </div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#ab5656292adcc6ddfd5396e33c94bd97a">KLS_hook_on_temp_push</a>* <a class="code hl_variable" href="structKLS__Hooks.html#ac86aad2610263fc7174a72face223d2f">on_temp_push_handler</a>; </div>
+<div class="line">    <a class="code hl_typedef" href="koliseo_8h.html#abfd15acb75718283b7a41b6b90e4c10e">KLS_hook_on_temp_repush_last</a>* <a class="code hl_variable" href="structKLS__Hooks.html#af0a3d0d66db3fe90f61336e27473e8ea">on_temp_repush_last_handler</a>; </div>
 <div class="line">} <a class="code hl_struct" href="structKLS__Hooks.html">KLS_Hooks</a>;</div>
-<div class="ttc" id="akoliseo_8h_html_a1166bfa793b6316abac21a01fe845768"><div class="ttname"><a href="koliseo_8h.html#a1166bfa793b6316abac21a01fe845768">KLS_hook_on_new</a></div><div class="ttdeci">void KLS_hook_on_new(struct Koliseo *kls)</div><div class="ttdoc">Used to pass an extension handler for kls_new_alloc().</div><div class="ttdef"><b>Definition</b> koliseo.h:183</div></div>
-<div class="ttc" id="akoliseo_8h_html_a2f5857819d77f07ca9eb38925a3447da"><div class="ttname"><a href="koliseo_8h.html#a2f5857819d77f07ca9eb38925a3447da">KLS_hook_on_temp_start</a></div><div class="ttdeci">void KLS_hook_on_temp_start(struct Koliseo_Temp *t_kls)</div><div class="ttdoc">Used to pass an extension handler for kls_temp_start().</div><div class="ttdef"><b>Definition</b> koliseo.h:191</div></div>
-<div class="ttc" id="akoliseo_8h_html_aa5daa4c59990445c3ccfc96fde4232e9"><div class="ttname"><a href="koliseo_8h.html#aa5daa4c59990445c3ccfc96fde4232e9">KLS_hook_on_free</a></div><div class="ttdeci">void KLS_hook_on_free(struct Koliseo *kls)</div><div class="ttdoc">Used to pass an extension handler for kls_free().</div><div class="ttdef"><b>Definition</b> koliseo.h:185</div></div>
-<div class="ttc" id="akoliseo_8h_html_ab12eb25cd94d76498af93966b6d00cd0"><div class="ttname"><a href="koliseo_8h.html#ab12eb25cd94d76498af93966b6d00cd0">KLS_hook_on_temp_repush_last</a></div><div class="ttdeci">void KLS_hook_on_temp_repush_last(struct Koliseo_Temp *t_kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdoc">Used to pass an extension handler for kls_temp_repush() when extending the last allocation (otherwise...</div><div class="ttdef"><b>Definition</b> koliseo.h:197</div></div>
-<div class="ttc" id="akoliseo_8h_html_ab26e38485f62b8d426d63dd7b9ec92be"><div class="ttname"><a href="koliseo_8h.html#ab26e38485f62b8d426d63dd7b9ec92be">KLS_hook_on_temp_push</a></div><div class="ttdeci">void KLS_hook_on_temp_push(struct Koliseo_Temp *t_kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdoc">Used to pass an extension handler for kls_temp_push().</div><div class="ttdef"><b>Definition</b> koliseo.h:195</div></div>
-<div class="ttc" id="akoliseo_8h_html_ab7fbd907cca5e7f3ca62c3457c357a09"><div class="ttname"><a href="koliseo_8h.html#ab7fbd907cca5e7f3ca62c3457c357a09">KLS_hook_on_repush_last</a></div><div class="ttdeci">void KLS_hook_on_repush_last(struct Koliseo *kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdoc">Used to pass an extension handler for kls_repush() when extending the last allocation (otherwise,...</div><div class="ttdef"><b>Definition</b> koliseo.h:189</div></div>
-<div class="ttc" id="akoliseo_8h_html_abc395dc62f40c18f532fd041922bfecb"><div class="ttname"><a href="koliseo_8h.html#abc395dc62f40c18f532fd041922bfecb">KLS_hook_on_temp_free</a></div><div class="ttdeci">void KLS_hook_on_temp_free(struct Koliseo_Temp *t_kls)</div><div class="ttdoc">Used to pass an extension handler for kls_temp_end().</div><div class="ttdef"><b>Definition</b> koliseo.h:193</div></div>
-<div class="ttc" id="akoliseo_8h_html_abd31c9f70365014b5be65a6445f28dbb"><div class="ttname"><a href="koliseo_8h.html#abd31c9f70365014b5be65a6445f28dbb">KLS_hook_on_push</a></div><div class="ttdeci">void KLS_hook_on_push(struct Koliseo *kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdoc">Used to pass an extension handler for kls_push().</div><div class="ttdef"><b>Definition</b> koliseo.h:187</div></div>
-<div class="ttc" id="astructKLS__Hooks_html"><div class="ttname"><a href="structKLS__Hooks.html">KLS_Hooks</a></div><div class="ttdef"><b>Definition</b> koliseo.h:199</div></div>
-<div class="ttc" id="astructKLS__Hooks_html_a08188c0fca7f4c695149a3978bf4ec6d"><div class="ttname"><a href="structKLS__Hooks.html#a08188c0fca7f4c695149a3978bf4ec6d">KLS_Hooks::on_temp_start_handler</a></div><div class="ttdeci">KLS_hook_on_temp_start * on_temp_start_handler</div><div class="ttdoc">Used to pass custom start handler for kls_temp_start calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:204</div></div>
-<div class="ttc" id="astructKLS__Hooks_html_a124b914e846d3ad85b95addbaa6c14b6"><div class="ttname"><a href="structKLS__Hooks.html#a124b914e846d3ad85b95addbaa6c14b6">KLS_Hooks::on_free_handler</a></div><div class="ttdeci">KLS_hook_on_free * on_free_handler</div><div class="ttdoc">Used to pass custom free handler for kls_free calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:201</div></div>
-<div class="ttc" id="astructKLS__Hooks_html_a25d9675c592a19a98424da7c7046b954"><div class="ttname"><a href="structKLS__Hooks.html#a25d9675c592a19a98424da7c7046b954">KLS_Hooks::on_repush_last_handler</a></div><div class="ttdeci">KLS_hook_on_repush_last * on_repush_last_handler</div><div class="ttdoc">Used to pass custom push handler for kls_repush calls that extend the last allocation (otherwise,...</div><div class="ttdef"><b>Definition</b> koliseo.h:203</div></div>
-<div class="ttc" id="astructKLS__Hooks_html_a6b7b4ed91206c225ab9c145c5e56a5ae"><div class="ttname"><a href="structKLS__Hooks.html#a6b7b4ed91206c225ab9c145c5e56a5ae">KLS_Hooks::on_temp_free_handler</a></div><div class="ttdeci">KLS_hook_on_temp_free * on_temp_free_handler</div><div class="ttdoc">Used to pass custom free handler for kls_temp_end calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:205</div></div>
-<div class="ttc" id="astructKLS__Hooks_html_a8c4e5fc7f15837a3d05381e27b7e754a"><div class="ttname"><a href="structKLS__Hooks.html#a8c4e5fc7f15837a3d05381e27b7e754a">KLS_Hooks::on_push_handler</a></div><div class="ttdeci">KLS_hook_on_push * on_push_handler</div><div class="ttdoc">Used to pass custom push handler for kls_push calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:202</div></div>
-<div class="ttc" id="astructKLS__Hooks_html_aa3bd7d8189b55112a3ccd693a1143365"><div class="ttname"><a href="structKLS__Hooks.html#aa3bd7d8189b55112a3ccd693a1143365">KLS_Hooks::on_new_handler</a></div><div class="ttdeci">KLS_hook_on_new * on_new_handler</div><div class="ttdoc">Used to pass custom new handler for kls_new_alloc calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:200</div></div>
-<div class="ttc" id="astructKLS__Hooks_html_ac86aad2610263fc7174a72face223d2f"><div class="ttname"><a href="structKLS__Hooks.html#ac86aad2610263fc7174a72face223d2f">KLS_Hooks::on_temp_push_handler</a></div><div class="ttdeci">KLS_hook_on_temp_push * on_temp_push_handler</div><div class="ttdoc">Used to pass custom push handler for kls_temp_push calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:206</div></div>
-<div class="ttc" id="astructKLS__Hooks_html_af0a3d0d66db3fe90f61336e27473e8ea"><div class="ttname"><a href="structKLS__Hooks.html#af0a3d0d66db3fe90f61336e27473e8ea">KLS_Hooks::on_temp_repush_last_handler</a></div><div class="ttdeci">KLS_hook_on_temp_repush_last * on_temp_repush_last_handler</div><div class="ttdoc">Used to pass custom push handler for kls_temp_repush calls that extend the last allocation (otherwise...</div><div class="ttdef"><b>Definition</b> koliseo.h:207</div></div>
+<div class="ttc" id="akoliseo_8h_html_a2496946d5095b1a680c636859764adba"><div class="ttname"><a href="koliseo_8h.html#a2496946d5095b1a680c636859764adba">KLS_hook_on_push</a></div><div class="ttdeci">bool KLS_hook_on_push(struct Koliseo *kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdoc">Used to pass an extension handler for kls_push().</div><div class="ttdef"><b>Definition</b> koliseo.h:203</div></div>
+<div class="ttc" id="akoliseo_8h_html_a7a6d23db6337181b7f122afc7f8eec8e"><div class="ttname"><a href="koliseo_8h.html#a7a6d23db6337181b7f122afc7f8eec8e">KLS_hook_on_new</a></div><div class="ttdeci">bool KLS_hook_on_new(struct Koliseo *kls)</div><div class="ttdoc">Used to pass an extension handler for kls_new_alloc().</div><div class="ttdef"><b>Definition</b> koliseo.h:198</div></div>
+<div class="ttc" id="akoliseo_8h_html_aa5daa4c59990445c3ccfc96fde4232e9"><div class="ttname"><a href="koliseo_8h.html#aa5daa4c59990445c3ccfc96fde4232e9">KLS_hook_on_free</a></div><div class="ttdeci">void KLS_hook_on_free(struct Koliseo *kls)</div><div class="ttdoc">Used to pass an extension handler for kls_free().</div><div class="ttdef"><b>Definition</b> koliseo.h:200</div></div>
+<div class="ttc" id="akoliseo_8h_html_ab5656292adcc6ddfd5396e33c94bd97a"><div class="ttname"><a href="koliseo_8h.html#ab5656292adcc6ddfd5396e33c94bd97a">KLS_hook_on_temp_push</a></div><div class="ttdeci">bool KLS_hook_on_temp_push(struct Koliseo_Temp *t_kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdoc">Used to pass an extension handler for kls_temp_push().</div><div class="ttdef"><b>Definition</b> koliseo.h:215</div></div>
+<div class="ttc" id="akoliseo_8h_html_abfd15acb75718283b7a41b6b90e4c10e"><div class="ttname"><a href="koliseo_8h.html#abfd15acb75718283b7a41b6b90e4c10e">KLS_hook_on_temp_repush_last</a></div><div class="ttdeci">bool KLS_hook_on_temp_repush_last(struct Koliseo_Temp *t_kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdoc">Used to pass an extension handler for kls_temp_repush() when extending the last allocation (otherwise...</div><div class="ttdef"><b>Definition</b> koliseo.h:216</div></div>
+<div class="ttc" id="akoliseo_8h_html_acb806fe20f06c1ebee8ecfd8ca46ae2f"><div class="ttname"><a href="koliseo_8h.html#acb806fe20f06c1ebee8ecfd8ca46ae2f">KLS_hook_on_repush_last</a></div><div class="ttdeci">bool KLS_hook_on_repush_last(struct Koliseo *kls, ptrdiff_t padding, const char *caller, void *user)</div><div class="ttdoc">Used to pass an extension handler for kls_repush() when extending the last allocation (otherwise,...</div><div class="ttdef"><b>Definition</b> koliseo.h:204</div></div>
+<div class="ttc" id="akoliseo_8h_html_aee99a63fb80a20cd03da38543e07f32e"><div class="ttname"><a href="koliseo_8h.html#aee99a63fb80a20cd03da38543e07f32e">KLS_hook_on_temp_free</a></div><div class="ttdeci">bool KLS_hook_on_temp_free(struct Koliseo_Temp *t_kls)</div><div class="ttdoc">Used to pass an extension handler for kls_temp_end().</div><div class="ttdef"><b>Definition</b> koliseo.h:212</div></div>
+<div class="ttc" id="akoliseo_8h_html_afd3fea6bb1bc8be1247bfc945ee3d216"><div class="ttname"><a href="koliseo_8h.html#afd3fea6bb1bc8be1247bfc945ee3d216">KLS_hook_on_temp_start</a></div><div class="ttdeci">bool KLS_hook_on_temp_start(struct Koliseo_Temp *t_kls)</div><div class="ttdoc">Used to pass an extension handler for kls_temp_start().</div><div class="ttdef"><b>Definition</b> koliseo.h:210</div></div>
+<div class="ttc" id="astructKLS__Hooks_html"><div class="ttname"><a href="structKLS__Hooks.html">KLS_Hooks</a></div><div class="ttdef"><b>Definition</b> koliseo.h:222</div></div>
+<div class="ttc" id="astructKLS__Hooks_html_a08188c0fca7f4c695149a3978bf4ec6d"><div class="ttname"><a href="structKLS__Hooks.html#a08188c0fca7f4c695149a3978bf4ec6d">KLS_Hooks::on_temp_start_handler</a></div><div class="ttdeci">KLS_hook_on_temp_start * on_temp_start_handler</div><div class="ttdoc">Used to pass custom start handler for kls_temp_start calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:227</div></div>
+<div class="ttc" id="astructKLS__Hooks_html_a124b914e846d3ad85b95addbaa6c14b6"><div class="ttname"><a href="structKLS__Hooks.html#a124b914e846d3ad85b95addbaa6c14b6">KLS_Hooks::on_free_handler</a></div><div class="ttdeci">KLS_hook_on_free * on_free_handler</div><div class="ttdoc">Used to pass custom free handler for kls_free calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:224</div></div>
+<div class="ttc" id="astructKLS__Hooks_html_a25d9675c592a19a98424da7c7046b954"><div class="ttname"><a href="structKLS__Hooks.html#a25d9675c592a19a98424da7c7046b954">KLS_Hooks::on_repush_last_handler</a></div><div class="ttdeci">KLS_hook_on_repush_last * on_repush_last_handler</div><div class="ttdoc">Used to pass custom push handler for kls_repush calls that extend the last allocation (otherwise,...</div><div class="ttdef"><b>Definition</b> koliseo.h:226</div></div>
+<div class="ttc" id="astructKLS__Hooks_html_a6b7b4ed91206c225ab9c145c5e56a5ae"><div class="ttname"><a href="structKLS__Hooks.html#a6b7b4ed91206c225ab9c145c5e56a5ae">KLS_Hooks::on_temp_free_handler</a></div><div class="ttdeci">KLS_hook_on_temp_free * on_temp_free_handler</div><div class="ttdoc">Used to pass custom free handler for kls_temp_end calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:228</div></div>
+<div class="ttc" id="astructKLS__Hooks_html_a8c4e5fc7f15837a3d05381e27b7e754a"><div class="ttname"><a href="structKLS__Hooks.html#a8c4e5fc7f15837a3d05381e27b7e754a">KLS_Hooks::on_push_handler</a></div><div class="ttdeci">KLS_hook_on_push * on_push_handler</div><div class="ttdoc">Used to pass custom push handler for kls_push calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:225</div></div>
+<div class="ttc" id="astructKLS__Hooks_html_aa3bd7d8189b55112a3ccd693a1143365"><div class="ttname"><a href="structKLS__Hooks.html#aa3bd7d8189b55112a3ccd693a1143365">KLS_Hooks::on_new_handler</a></div><div class="ttdeci">KLS_hook_on_new * on_new_handler</div><div class="ttdoc">Used to pass custom new handler for kls_new_alloc calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:223</div></div>
+<div class="ttc" id="astructKLS__Hooks_html_ac86aad2610263fc7174a72face223d2f"><div class="ttname"><a href="structKLS__Hooks.html#ac86aad2610263fc7174a72face223d2f">KLS_Hooks::on_temp_push_handler</a></div><div class="ttdeci">KLS_hook_on_temp_push * on_temp_push_handler</div><div class="ttdoc">Used to pass custom push handler for kls_temp_push calls.</div><div class="ttdef"><b>Definition</b> koliseo.h:229</div></div>
+<div class="ttc" id="astructKLS__Hooks_html_af0a3d0d66db3fe90f61336e27473e8ea"><div class="ttname"><a href="structKLS__Hooks.html#af0a3d0d66db3fe90f61336e27473e8ea">KLS_Hooks::on_temp_repush_last_handler</a></div><div class="ttdeci">KLS_hook_on_temp_repush_last * on_temp_repush_last_handler</div><div class="ttdoc">Used to pass custom push handler for kls_temp_repush calls that extend the last allocation (otherwise...</div><div class="ttdef"><b>Definition</b> koliseo.h:230</div></div>
 </div><!-- fragment --><p> For example, <span class="tt"><a class="el" href="kls__region_8h.html">src/kls_region.h</a></span> shows how to implement support for keeping track of all allocated memory regions. See the Region section.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Documentation <a class="anchor" id="docs"></a></h1>
 <p>HTML docs are available at <a href="https://jgabaut.github.io/koliseo-docs/index.html">this Github Pages link</a>.</p>
 <p>You can also get the ready pdf version of the docs from the latest release.</p>
 <p>If you have <span class="tt">doxygen</span> you can generate the HTML yourself, or even the pdf if you have <span class="tt">doxygen-latex</span> or equivalents.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Supported platforms <a class="anchor" id="support"></a></h1>
 <p>ATM the code should build for:</p><ul>
 <li><span class="tt">x86_64-Linux</span></li>
@@ -362,13 +436,13 @@ Supported platforms <a class="anchor" id="support"></a></h1>
 </ul>
 </li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Credits <a class="anchor" id="credits"></a></h1>
 <p>Thanks to <a href="https://www.reddit.com/user/skeeto/">skeeto</a> for showing me the original base implementation.</p>
 <p>Thanks to <a href="https://www.instagram.com/mako_x_tattoo/">Mako</a> for the repo banner.</p>
 <p>Thanks to <a href="https://github.com/tsoding">Tsoding</a> for its creative string view library (<a href="https://github.com/tsoding/sv">repo</a>), which indeed does things so simply you mostly can't do anything different.</p>
 <p>Thanks to <a href="https://www.davidpriver.com/ctemplates.html#template-headers.">David Priver</a> for its dynamic array template example.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 Todo <a class="anchor" id="todo"></a></h1>
 <ul>
 <li>Add support for <span class="tt">WASM</span> </li>

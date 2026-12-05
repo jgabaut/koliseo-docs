@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['name_0',['name',['../structKLS__Region.html#a421e60a3f6ebcde2969b60a2c96e03fc',1,'KLS_Region']]],
-  ['next_1',['next',['../structKLS__list__region.html#a2525d563654c904d48847408048b66fb',1,'KLS_list_region::next'],['../structKoliseo.html#a9d3008d4c87e7310ec04fb5974317da8',1,'Koliseo::next']]]
+  ['max_5fregions_5fkls_5falloc_5fbasic_0',['max_regions_kls_alloc_basic',['../structKLS__Autoregion__Extension__Data.html#a6e3af8add791778319db0541c56c1877',1,'KLS_Autoregion_Extension_Data']]],
+  ['mem_1',['mem',['../structKLS__Alloc__Strat.html#afb60340f0136d6d57ffdd5138079a28c',1,'KLS_Alloc_Strat']]],
+  ['mode_2',['mode',['../structKLS__Alloc__Strat.html#ad7812c0b34cefe9053d50105a17c86b4',1,'KLS_Alloc_Strat']]]
 ];
