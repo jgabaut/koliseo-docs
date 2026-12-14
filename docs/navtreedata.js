@@ -75,8 +75,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"koliseo_8c.html#a474f85352749b0edaa7e180872786010",
-"structKLS__Autoregion__Extension__Conf.html#a292f3ae979d9083a885401e73064a799"
+"koliseo_8c.html#a44eb16398f71a96230c919090df2c9ba",
+"structKLS__Alloc__Strat.html#aeaccdb29f140ebc369235b1a89da83a1"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

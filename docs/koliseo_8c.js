@@ -45,6 +45,7 @@ var koliseo_8c =
     [ "kls_pop", "koliseo_8c.html#ab7beccb4693b87eb36ee98d2067e8267", null ],
     [ "KLS_PTRDIFF_MAX_default_handler__", "koliseo_8c.html#abd110b186f68f52a15384cd4b10b0adc", null ],
     [ "kls_push", "koliseo_8c.html#a8449dffe3bccd15c4c7c448051d38034", null ],
+    [ "KLS_Push_Err_default_handler__", "koliseo_8c.html#a15b8af8ee2f208c39ab69daea4617f89", null ],
     [ "kls_push_error_to_string", "koliseo_8c.html#a554c922eccf614758db2520b714b4e9a", null ],
     [ "kls_push_zero", "koliseo_8c.html#a54782733b658d5b589cad194261d7525", null ],
     [ "kls_push_zero_ext", "koliseo_8c.html#a74b67999be937aa54c6d164df5ed1e6b", null ],

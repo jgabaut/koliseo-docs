@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.0</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.1</span>
    </div>
   </td>
  </tr>
@@ -125,11 +125,30 @@ Data Fields</h2></td></tr>
 <tr class="memdesc:aff895d1611a55f42c3211a27180c49a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to handler for count &gt; (PTRDIFF_MAX / size) errors in push calls.  <br /></td></tr>
 <tr class="memitem:a231a3afc78403ad8f3928b1a271bfe0a" id="r_a231a3afc78403ad8f3928b1a271bfe0a"><td class="memItemLeft"><a class="el" href="koliseo_8h.html#a524a5affdd7a3eacec65599f7b03aec7">KLS_ZEROCOUNT_Handler</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a231a3afc78403ad8f3928b1a271bfe0a">ZEROCOUNT_handler</a></td></tr>
 <tr class="memdesc:a231a3afc78403ad8f3928b1a271bfe0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to handler for zero-count errors in push calls.  <br /></td></tr>
+<tr class="memitem:af228905ed2c9072ee55d1dd53238a157" id="r_af228905ed2c9072ee55d1dd53238a157"><td class="memItemLeft"><a class="el" href="koliseo_8h.html#a6b6f5e112e562ff602fa142f5ae5008b">KLS_Push_Err_Handler</a> *&#160;</td><td class="memItemRight"><a class="el" href="#af228905ed2c9072ee55d1dd53238a157">bridge_handler</a></td></tr>
+<tr class="memdesc:af228905ed2c9072ee55d1dd53238a157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to handler for errors in push calls.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Defines the handlers used for errors in push calls. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="structKLS__Conf.html" title="Defines flags for Koliseo.">KLS_Conf</a> </dd></dl>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="af228905ed2c9072ee55d1dd53238a157" name="af228905ed2c9072ee55d1dd53238a157"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af228905ed2c9072ee55d1dd53238a157">&#9670;&#160;</a></span>bridge_handler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="koliseo_8h.html#a6b6f5e112e562ff602fa142f5ae5008b">KLS_Push_Err_Handler</a>* KLS_Err_Handlers::bridge_handler</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pointer to handler for errors in push calls. </p>
+<p>TEMPORARY: the internal implementation currently calls the other handlers for the respective errors. </p>
+
+</div>
+</div>
 <a id="a1b05250e67790deb0a77516f8a308c05" name="a1b05250e67790deb0a77516f8a308c05"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1b05250e67790deb0a77516f8a308c05">&#9670;&#160;</a></span>OOM_handler</h2>
 

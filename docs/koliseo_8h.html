@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.0</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.1</span>
    </div>
   </td>
  </tr>
@@ -149,7 +149,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:af846566d119af5c4277d693d912ba144"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents current major release.  <br /></td></tr>
 <tr class="memitem:a7306f6e877ce909708f2b6da45d70b8e" id="r_a7306f6e877ce909708f2b6da45d70b8e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7306f6e877ce909708f2b6da45d70b8e">KLS_MINOR</a>&#160;&#160;&#160;7</td></tr>
 <tr class="memdesc:a7306f6e877ce909708f2b6da45d70b8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents current minor release.  <br /></td></tr>
-<tr class="memitem:a94251b77d2508a62fe545dec1c370b00" id="r_a94251b77d2508a62fe545dec1c370b00"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a94251b77d2508a62fe545dec1c370b00">KLS_PATCH</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:a94251b77d2508a62fe545dec1c370b00" id="r_a94251b77d2508a62fe545dec1c370b00"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a94251b77d2508a62fe545dec1c370b00">KLS_PATCH</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memdesc:a94251b77d2508a62fe545dec1c370b00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents current patch release.  <br /></td></tr>
 <tr class="memitem:a54fd25750378dd8dc1f6b921d1c83bd1" id="r_a54fd25750378dd8dc1f6b921d1c83bd1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a54fd25750378dd8dc1f6b921d1c83bd1">STRINGIFY_2</a>(x)</td></tr>
 <tr class="memitem:a6df1d22fb5f09eccc23b9f399670cfd7" id="r_a6df1d22fb5f09eccc23b9f399670cfd7"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6df1d22fb5f09eccc23b9f399670cfd7">STRINGIFY</a>(x)</td></tr>
@@ -158,7 +158,8 @@ Macros</h2></td></tr>
 <tr class="memdesc:a8884f0e03be042b23baf65a9f75d3e6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a simple default size for demo purposes.  <br /></td></tr>
 <tr class="memitem:ac0dfcd81dd3af75dbe6b5dc05ea99029" id="r_ac0dfcd81dd3af75dbe6b5dc05ea99029"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac0dfcd81dd3af75dbe6b5dc05ea99029">KLS_DEFAULT_ALIGNMENT</a>&#160;&#160;&#160;(2*sizeof(void *))</td></tr>
 <tr class="memdesc:ac0dfcd81dd3af75dbe6b5dc05ea99029"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a default alignment value.  <br /></td></tr>
-<tr class="memitem:af83ae3498836d7cd45e03d6d38efa764" id="r_af83ae3498836d7cd45e03d6d38efa764"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af83ae3498836d7cd45e03d6d38efa764">KLS_DEFAULT_ERR_HANDLERS</a>&#160;&#160;&#160;(<a class="el" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a>) { .OOM_handler = &amp;<a class="el" href="#a1470629fa443a2e06b9d7cd47be7e98d">KLS_OOM_default_handler__</a>, .PTRDIFF_MAX_handler = &amp;<a class="el" href="#abd110b186f68f52a15384cd4b10b0adc">KLS_PTRDIFF_MAX_default_handler__</a>, .ZEROCOUNT_handler = &amp;<a class="el" href="#a86f211fbaf77b0d96047dae1cbcb687f">KLS_ZEROCOUNT_default_handler__</a>, }</td></tr>
+<tr class="memitem:aa1cc71f4be26214a9383d484475dc101" id="r_aa1cc71f4be26214a9383d484475dc101"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa1cc71f4be26214a9383d484475dc101">KLS_OPTIONAL_PANIC</a>()</td></tr>
+<tr class="memitem:af83ae3498836d7cd45e03d6d38efa764" id="r_af83ae3498836d7cd45e03d6d38efa764"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af83ae3498836d7cd45e03d6d38efa764">KLS_DEFAULT_ERR_HANDLERS</a>&#160;&#160;&#160;(<a class="el" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a>) { .OOM_handler = &amp;<a class="el" href="#a1470629fa443a2e06b9d7cd47be7e98d">KLS_OOM_default_handler__</a>, .PTRDIFF_MAX_handler = &amp;<a class="el" href="#abd110b186f68f52a15384cd4b10b0adc">KLS_PTRDIFF_MAX_default_handler__</a>, .ZEROCOUNT_handler = &amp;<a class="el" href="#a86f211fbaf77b0d96047dae1cbcb687f">KLS_ZEROCOUNT_default_handler__</a>, .bridge_handler = &amp;<a class="el" href="#a15b8af8ee2f208c39ab69daea4617f89">KLS_Push_Err_default_handler__</a>, }</td></tr>
 <tr class="memitem:a079eb2ec80f3bfd49d063642905b2e20" id="r_a079eb2ec80f3bfd49d063642905b2e20"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a079eb2ec80f3bfd49d063642905b2e20">KLS_DEFAULT_HOOKS</a>&#160;&#160;&#160;(<a class="el" href="structKLS__Hooks.html">KLS_Hooks</a>){0}</td></tr>
 <tr class="memdesc:a079eb2ec80f3bfd49d063642905b2e20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines default hooks that are loaded on <a class="el" href="#a096fe71a94eba899ef11a62c92270f55" title="Takes a ptrdiff_t size.">kls_new()</a> variants lacking explicit set of <a class="el" href="structKLS__Hooks.html">KLS_Hooks</a>.  <br /></td></tr>
 <tr class="memitem:a981c78d3304fb3bb6f7628651c12b617" id="r_a981c78d3304fb3bb6f7628651c12b617"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a981c78d3304fb3bb6f7628651c12b617">KLS_DEFAULT_EXTENSION_DATA</a>&#160;&#160;&#160;NULL</td></tr>
@@ -284,12 +285,16 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a66e8f504e5a28828ee5f2f1ddd0db649" id="r_a66e8f504e5a28828ee5f2f1ddd0db649"><td class="memItemLeft">typedef enum <a class="el" href="#ab0dda4c87babdc1cf8c8ae7b39bce436">KLS_Alloc_Strat_Mode</a>&#160;</td><td class="memItemRight"><a class="el" href="#a66e8f504e5a28828ee5f2f1ddd0db649">KLS_Alloc_Strat_Mode</a></td></tr>
 <tr class="memitem:a653595f74946f8096e4ae663e6974acd" id="r_a653595f74946f8096e4ae663e6974acd"><td class="memItemLeft">typedef struct KLS_Alloc_Func_Meta&#160;</td><td class="memItemRight"><a class="el" href="#a653595f74946f8096e4ae663e6974acd">KLS_Alloc_Func_Meta</a></td></tr>
 <tr class="memitem:aa1e6a121816119d5089a6a6852c75815" id="r_aa1e6a121816119d5089a6a6852c75815"><td class="memItemLeft">typedef struct KLS_Alloc_Strat&#160;</td><td class="memItemRight"><a class="el" href="#aa1e6a121816119d5089a6a6852c75815">KLS_Alloc_Strat</a></td></tr>
+<tr class="memitem:a5578178ff277ec7b3ef561355d36f897" id="r_a5578178ff277ec7b3ef561355d36f897"><td class="memItemLeft">typedef enum <a class="el" href="#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5578178ff277ec7b3ef561355d36f897">KLS_Push_Error</a></td></tr>
+<tr class="memdesc:a5578178ff277ec7b3ef561355d36f897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the result for <a class="el" href="koliseo_8c.html#a8c14eb75281e858dde3cc3208d23ff2e" title="Takes a Koliseo, a ptrdiff_t size, align and count, and a caller name.">kls__check_available()</a>.  <br /></td></tr>
 <tr class="memitem:a25f11ad851555e8f7c871a31b194e4e2" id="r_a25f11ad851555e8f7c871a31b194e4e2"><td class="memItemLeft">typedef void&#160;</td><td class="memItemRight"><a class="el" href="#a25f11ad851555e8f7c871a31b194e4e2">KLS_OOM_Handler</a>(struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t available, ptrdiff_t padding, ptrdiff_t size, ptrdiff_t count)</td></tr>
 <tr class="memdesc:a25f11ad851555e8f7c871a31b194e4e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to pass an error handler for Out-Of-Memory error.  <br /></td></tr>
 <tr class="memitem:ae655d14e3cd101e0c655ae1f28a80b14" id="r_ae655d14e3cd101e0c655ae1f28a80b14"><td class="memItemLeft">typedef void&#160;</td><td class="memItemRight"><a class="el" href="#ae655d14e3cd101e0c655ae1f28a80b14">KLS_PTRDIFF_MAX_Handler</a>(struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t size, ptrdiff_t count)</td></tr>
 <tr class="memdesc:ae655d14e3cd101e0c655ae1f28a80b14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to pass an error handler for count &gt; (PTRDIFF_MAX / size) error.  <br /></td></tr>
 <tr class="memitem:a524a5affdd7a3eacec65599f7b03aec7" id="r_a524a5affdd7a3eacec65599f7b03aec7"><td class="memItemLeft">typedef void&#160;</td><td class="memItemRight"><a class="el" href="#a524a5affdd7a3eacec65599f7b03aec7">KLS_ZEROCOUNT_Handler</a>(struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t available, ptrdiff_t padding, ptrdiff_t size)</td></tr>
 <tr class="memdesc:a524a5affdd7a3eacec65599f7b03aec7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to pass an error handler for zero-count push call error.  <br /></td></tr>
+<tr class="memitem:a6b6f5e112e562ff602fa142f5ae5008b" id="r_a6b6f5e112e562ff602fa142f5ae5008b"><td class="memItemLeft">typedef void&#160;</td><td class="memItemRight"><a class="el" href="#a6b6f5e112e562ff602fa142f5ae5008b">KLS_Push_Err_Handler</a>(struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t available, ptrdiff_t padding, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, <a class="el" href="#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> error, const char *caller_name)</td></tr>
+<tr class="memdesc:a6b6f5e112e562ff602fa142f5ae5008b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to pass an error handler for push call error.  <br /></td></tr>
 <tr class="memitem:a78c8166792c5b8b5b04a4e5bca6fda17" id="r_a78c8166792c5b8b5b04a4e5bca6fda17"><td class="memItemLeft">typedef struct KLS_Err_Handlers&#160;</td><td class="memItemRight"><a class="el" href="#a78c8166792c5b8b5b04a4e5bca6fda17">KLS_Err_Handlers</a></td></tr>
 <tr class="memdesc:a78c8166792c5b8b5b04a4e5bca6fda17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the handlers used for errors in push calls.  <br /></td></tr>
 <tr class="memitem:a7a6d23db6337181b7f122afc7f8eec8e" id="r_a7a6d23db6337181b7f122afc7f8eec8e"><td class="memItemLeft">typedef bool&#160;</td><td class="memItemRight"><a class="el" href="#a7a6d23db6337181b7f122afc7f8eec8e">KLS_hook_on_new</a>(struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls)</td></tr>
@@ -317,8 +322,6 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:aef13855504d4a368547715dc38e2f040"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the initialised arena allocator struct.  <br /></td></tr>
 <tr class="memitem:a2aaae73179475290686055db92fdc0af" id="r_a2aaae73179475290686055db92fdc0af"><td class="memItemLeft">typedef struct Koliseo_Temp&#160;</td><td class="memItemRight"><a class="el" href="#a2aaae73179475290686055db92fdc0af">Koliseo_Temp</a></td></tr>
 <tr class="memdesc:a2aaae73179475290686055db92fdc0af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a savestate for a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>.  <br /></td></tr>
-<tr class="memitem:a5578178ff277ec7b3ef561355d36f897" id="r_a5578178ff277ec7b3ef561355d36f897"><td class="memItemLeft">typedef enum <a class="el" href="#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5578178ff277ec7b3ef561355d36f897">KLS_Push_Error</a></td></tr>
-<tr class="memdesc:a5578178ff277ec7b3ef561355d36f897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the result for <a class="el" href="koliseo_8c.html#a8c14eb75281e858dde3cc3208d23ff2e" title="Takes a Koliseo, a ptrdiff_t size, align and count, and a caller name.">kls__check_available()</a>.  <br /></td></tr>
 <tr class="memitem:ae67860d6b4e9a2b901a5479341bc2b18" id="r_ae67860d6b4e9a2b901a5479341bc2b18"><td class="memItemLeft">typedef struct KLS_Push_Result&#160;</td><td class="memItemRight"><a class="el" href="#ae67860d6b4e9a2b901a5479341bc2b18">KLS_Push_Result</a></td></tr>
 <tr class="memdesc:ae67860d6b4e9a2b901a5479341bc2b18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the result for <a class="el" href="koliseo_8c.html#a474f85352749b0edaa7e180872786010" title="Takes a Koliseo pointer, and ptrdiff_t values for size, align and count.">kls__advance()</a> and <a class="el" href="koliseo_8c.html#af5fe2bf91aca7a7ad2af2ec4eb7fbde6" title="Takes a Koliseo_Temp, and ptrdiff_t values for size, align and count.">kls__temp_advance()</a>.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -357,6 +360,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:abd110b186f68f52a15384cd4b10b0adc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used by default when no handler is passed.  <br /></td></tr>
 <tr class="memitem:a86f211fbaf77b0d96047dae1cbcb687f" id="r_a86f211fbaf77b0d96047dae1cbcb687f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a86f211fbaf77b0d96047dae1cbcb687f">KLS_ZEROCOUNT_default_handler__</a> (struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t available, ptrdiff_t padding, ptrdiff_t size)</td></tr>
 <tr class="memdesc:a86f211fbaf77b0d96047dae1cbcb687f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used by default when no handler is passed.  <br /></td></tr>
+<tr class="memitem:a15b8af8ee2f208c39ab69daea4617f89" id="r_a15b8af8ee2f208c39ab69daea4617f89"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a15b8af8ee2f208c39ab69daea4617f89">KLS_Push_Err_default_handler__</a> (struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t available, ptrdiff_t padding, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, <a class="el" href="#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> error, const char *caller_name)</td></tr>
+<tr class="memdesc:a15b8af8ee2f208c39ab69daea4617f89"><td class="mdescLeft">&#160;</td><td class="mdescRight">TEMPORARY: the internal implementation currently calls the other handlers for the respective errors.  <br /></td></tr>
 <tr class="memitem:a7d6ec05a3f30b2873cb18f3805d81278" id="r_a7d6ec05a3f30b2873cb18f3805d81278"><td class="memItemLeft"><a class="el" href="structKLS__Conf.html">KLS_Conf</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7d6ec05a3f30b2873cb18f3805d81278">kls_conf_init_handled</a> (bool collect_stats, int verbose_lvl, bool block_while_has_temp, bool allow_zerocount_push, bool growable, bool ignore_hook_failures, FILE *log_fp, const char *log_filepath, <a class="el" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a> err_handlers)</td></tr>
 <tr class="memdesc:a7d6ec05a3f30b2873cb18f3805d81278"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to prepare a <a class="el" href="structKLS__Conf.html" title="Defines flags for Koliseo.">KLS_Conf</a>.  <br /></td></tr>
 <tr class="memitem:af93ca58fb54b9bb2aeecfef6cc71a385" id="r_af93ca58fb54b9bb2aeecfef6cc71a385"><td class="memItemLeft"><a class="el" href="structKLS__Conf.html">KLS_Conf</a>&#160;</td><td class="memItemRight"><a class="el" href="#af93ca58fb54b9bb2aeecfef6cc71a385">kls_conf_init</a> (bool collect_stats, int verbose_lvl, bool block_while_has_temp, bool allow_zerocount_push, bool growable, bool ignore_hook_failures, FILE *log_fp, const char *log_filepath)</td></tr>
@@ -624,8 +629,8 @@ Variables</h2></td></tr>
 <div class="line">        .owning = <span class="keyword">true</span>, \</div>
 <div class="line">    } \</div>
 <div class="line">}</div>
-<div class="ttc" id="akoliseo_8h_html_a593bb74abb4331d8afec62f417ee68b8"><div class="ttname"><a href="#a593bb74abb4331d8afec62f417ee68b8">KLS_DEFAULT_FREEF</a></div><div class="ttdeci">#define KLS_DEFAULT_FREEF</div><div class="ttdoc">Defines the default free function.</div><div class="ttdef"><b>Definition</b> koliseo.h:475</div></div>
-<div class="ttc" id="akoliseo_8h_html_a63590f41ee2bebe490f0ae1d0afa9108"><div class="ttname"><a href="#a63590f41ee2bebe490f0ae1d0afa9108">KLS_DEFAULT_ALLOCF</a></div><div class="ttdeci">#define KLS_DEFAULT_ALLOCF</div><div class="ttdoc">Defines the default allocation function.</div><div class="ttdef"><b>Definition</b> koliseo.h:471</div></div>
+<div class="ttc" id="akoliseo_8h_html_a593bb74abb4331d8afec62f417ee68b8"><div class="ttname"><a href="#a593bb74abb4331d8afec62f417ee68b8">KLS_DEFAULT_FREEF</a></div><div class="ttdeci">#define KLS_DEFAULT_FREEF</div><div class="ttdoc">Defines the default free function.</div><div class="ttdef"><b>Definition</b> koliseo.h:506</div></div>
+<div class="ttc" id="akoliseo_8h_html_a63590f41ee2bebe490f0ae1d0afa9108"><div class="ttname"><a href="#a63590f41ee2bebe490f0ae1d0afa9108">KLS_DEFAULT_ALLOCF</a></div><div class="ttdeci">#define KLS_DEFAULT_ALLOCF</div><div class="ttdoc">Defines the default allocation function.</div><div class="ttdef"><b>Definition</b> koliseo.h:502</div></div>
 <div class="ttc" id="akoliseo_8h_html_ab0dda4c87babdc1cf8c8ae7b39bce436aa7beff1faa87479edf34e90f9ab572c2"><div class="ttname"><a href="#ab0dda4c87babdc1cf8c8ae7b39bce436aa7beff1faa87479edf34e90f9ab572c2">KLS_ALLOC_MODE_FUNC</a></div><div class="ttdeci">@ KLS_ALLOC_MODE_FUNC</div><div class="ttdef"><b>Definition</b> koliseo.h:93</div></div>
 <div class="ttc" id="astructKLS__Alloc__Func__Meta_html"><div class="ttname"><a href="structKLS__Alloc__Func__Meta.html">KLS_Alloc_Func_Meta</a></div><div class="ttdef"><b>Definition</b> koliseo.h:97</div></div>
 <div class="ttc" id="astructKLS__Alloc__Strat_html"><div class="ttname"><a href="structKLS__Alloc__Strat.html">KLS_Alloc_Strat</a></div><div class="ttdef"><b>Definition</b> koliseo.h:103</div></div>
@@ -655,7 +660,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define KLS_DEFAULT_ERR_HANDLERS&#160;&#160;&#160;(<a class="el" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a>) { .OOM_handler = &amp;<a class="el" href="#a1470629fa443a2e06b9d7cd47be7e98d">KLS_OOM_default_handler__</a>, .PTRDIFF_MAX_handler = &amp;<a class="el" href="#abd110b186f68f52a15384cd4b10b0adc">KLS_PTRDIFF_MAX_default_handler__</a>, .ZEROCOUNT_handler = &amp;<a class="el" href="#a86f211fbaf77b0d96047dae1cbcb687f">KLS_ZEROCOUNT_default_handler__</a>, }</td>
+          <td class="memname">#define KLS_DEFAULT_ERR_HANDLERS&#160;&#160;&#160;(<a class="el" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a>) { .OOM_handler = &amp;<a class="el" href="#a1470629fa443a2e06b9d7cd47be7e98d">KLS_OOM_default_handler__</a>, .PTRDIFF_MAX_handler = &amp;<a class="el" href="#abd110b186f68f52a15384cd4b10b0adc">KLS_PTRDIFF_MAX_default_handler__</a>, .ZEROCOUNT_handler = &amp;<a class="el" href="#a86f211fbaf77b0d96047dae1cbcb687f">KLS_ZEROCOUNT_default_handler__</a>, .bridge_handler = &amp;<a class="el" href="#a15b8af8ee2f208c39ab69daea4617f89">KLS_Push_Err_default_handler__</a>, }</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -798,6 +803,24 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="aa1cc71f4be26214a9383d484475dc101" name="aa1cc71f4be26214a9383d484475dc101"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1cc71f4be26214a9383d484475dc101">&#9670;&#160;</a></span>KLS_OPTIONAL_PANIC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define KLS_OPTIONAL_PANIC</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">((void)0)</div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="a94251b77d2508a62fe545dec1c370b00" name="a94251b77d2508a62fe545dec1c370b00"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a94251b77d2508a62fe545dec1c370b00">&#9670;&#160;</a></span>KLS_PATCH</h2>
 
@@ -805,7 +828,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define KLS_PATCH&#160;&#160;&#160;0</td>
+          <td class="memname">#define KLS_PATCH&#160;&#160;&#160;1</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -833,7 +856,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a52fafc79234d2a2c7cd2f7fab7dcf5c3">KLS_POP_ARR</a>((kls), type, 1)</div>
-<div class="ttc" id="akoliseo_8h_html_a52fafc79234d2a2c7cd2f7fab7dcf5c3"><div class="ttname"><a href="#a52fafc79234d2a2c7cd2f7fab7dcf5c3">KLS_POP_ARR</a></div><div class="ttdeci">#define KLS_POP_ARR(kls, type, count)</div><div class="ttdoc">Macro used to &quot;remove&quot; memory as an array from a Koliseo.</div><div class="ttdef"><b>Definition</b> koliseo.h:834</div></div>
+<div class="ttc" id="akoliseo_8h_html_a52fafc79234d2a2c7cd2f7fab7dcf5c3"><div class="ttname"><a href="#a52fafc79234d2a2c7cd2f7fab7dcf5c3">KLS_POP_ARR</a></div><div class="ttdeci">#define KLS_POP_ARR(kls, type, count)</div><div class="ttdoc">Macro used to &quot;remove&quot; memory as an array from a Koliseo.</div><div class="ttdef"><b>Definition</b> koliseo.h:865</div></div>
 </div><!-- fragment -->
 <p>Macro used to "remove" memory from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
 <p>Rewinds the pointer by the requested type and returns a pointer to that memory before updating the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> index. It's up to you to copy your item somewhere else before calling any PUSH operation again, as that memory should be overwritten. </p>
@@ -864,7 +887,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="koliseo_8c.html#ab7beccb4693b87eb36ee98d2067e8267">kls_pop</a>((kls), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count))</div>
-<div class="ttc" id="akoliseo_8c_html_ab7beccb4693b87eb36ee98d2067e8267"><div class="ttname"><a href="koliseo_8c.html#ab7beccb4693b87eb36ee98d2067e8267">kls_pop</a></div><div class="ttdeci">void * kls_pop(Koliseo *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count)</div><div class="ttdoc">Takes a Koliseo pointer, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> koliseo.c:2647</div></div>
+<div class="ttc" id="akoliseo_8c_html_ab7beccb4693b87eb36ee98d2067e8267"><div class="ttname"><a href="koliseo_8c.html#ab7beccb4693b87eb36ee98d2067e8267">kls_pop</a></div><div class="ttdeci">void * kls_pop(Koliseo *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count)</div><div class="ttdoc">Takes a Koliseo pointer, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> koliseo.c:2768</div></div>
 <div class="ttc" id="akoliseo_8h_html_a8bcdcc4306a5aad791aba040e3c1b217"><div class="ttname"><a href="#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a></div><div class="ttdeci">#define KLS_ALIGNOF</div><div class="ttdef"><b>Definition</b> koliseo.h:24</div></div>
 </div><!-- fragment -->
 <p>Macro used to "remove" memory as an array from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
@@ -896,7 +919,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="koliseo_8c.html#a0ec8cf1d381a4701ccb0a9fa4034158b">kls_temp_pop</a>((kls_temp), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count))</div>
-<div class="ttc" id="akoliseo_8c_html_a0ec8cf1d381a4701ccb0a9fa4034158b"><div class="ttname"><a href="koliseo_8c.html#a0ec8cf1d381a4701ccb0a9fa4034158b">kls_temp_pop</a></div><div class="ttdeci">void * kls_temp_pop(Koliseo_Temp *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count)</div><div class="ttdoc">Takes a Koliseo_Temp, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> koliseo.c:2680</div></div>
+<div class="ttc" id="akoliseo_8c_html_a0ec8cf1d381a4701ccb0a9fa4034158b"><div class="ttname"><a href="koliseo_8c.html#a0ec8cf1d381a4701ccb0a9fa4034158b">kls_temp_pop</a></div><div class="ttdeci">void * kls_temp_pop(Koliseo_Temp *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count)</div><div class="ttdoc">Takes a Koliseo_Temp, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> koliseo.c:2801</div></div>
 </div><!-- fragment -->
 <p>Macro used to "remove" memory as an array from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>. </p>
 <p>Rewinds the pointer by the requested type and returns a pointer to that memory before updating the <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a> index. It's up to you to copy your item somewhere else before calling any PUSH operation again, as that memory should be overwritten. </p>
@@ -947,7 +970,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a7edd501370b8e6b9d16260f00795a47d">KLS_POP_ARR_T</a>((kls_temp), <span class="keywordtype">char</span>, strlen((cstr)))</div>
-<div class="ttc" id="akoliseo_8h_html_a7edd501370b8e6b9d16260f00795a47d"><div class="ttname"><a href="#a7edd501370b8e6b9d16260f00795a47d">KLS_POP_ARR_T</a></div><div class="ttdeci">#define KLS_POP_ARR_T(kls_temp, type, count)</div><div class="ttdoc">Macro used to &quot;remove&quot; memory as an array from a Koliseo_Temp.</div><div class="ttdef"><b>Definition</b> koliseo.h:855</div></div>
+<div class="ttc" id="akoliseo_8h_html_a7edd501370b8e6b9d16260f00795a47d"><div class="ttname"><a href="#a7edd501370b8e6b9d16260f00795a47d">KLS_POP_ARR_T</a></div><div class="ttdeci">#define KLS_POP_ARR_T(kls_temp, type, count)</div><div class="ttdoc">Macro used to &quot;remove&quot; memory as an array from a Koliseo_Temp.</div><div class="ttdef"><b>Definition</b> koliseo.h:886</div></div>
 </div><!-- fragment -->
 <p>Macro to "remove" the memory for a C string from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>. </p>
 <p>Rewinds the pointer by the string's memory and returns a pointer to that memory before updating the <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a> index. It's up to you to copy your string somewhere else before calling any PUSH operation again, as that memory should be overwritten. </p>
@@ -998,8 +1021,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#af2bfbbc7186c445ae30e044b1a904a5e">KLS_PUSH_WITH_ERR</a>((kls), type, <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a834bec3fd60e20e0806fb0f3c9d245e9"><div class="ttname"><a href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a></div><div class="ttdeci">#define KLS_DEFAULT_PUSH_ERRBUF</div><div class="ttdef"><b>Definition</b> koliseo.h:432</div></div>
-<div class="ttc" id="akoliseo_8h_html_af2bfbbc7186c445ae30e044b1a904a5e"><div class="ttname"><a href="#af2bfbbc7186c445ae30e044b1a904a5e">KLS_PUSH_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_WITH_ERR(kls, type, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:660</div></div>
+<div class="ttc" id="akoliseo_8h_html_a834bec3fd60e20e0806fb0f3c9d245e9"><div class="ttname"><a href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a></div><div class="ttdeci">#define KLS_DEFAULT_PUSH_ERRBUF</div><div class="ttdef"><b>Definition</b> koliseo.h:463</div></div>
+<div class="ttc" id="akoliseo_8h_html_af2bfbbc7186c445ae30e044b1a904a5e"><div class="ttname"><a href="#af2bfbbc7186c445ae30e044b1a904a5e">KLS_PUSH_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_WITH_ERR(kls, type, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:691</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
 
@@ -1029,7 +1052,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#ac3a7fa64595bd778e7d8b638ce90f4fb">KLS_PUSH_ARR_WITH_ERR</a>((kls), type, (count), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_ac3a7fa64595bd778e7d8b638ce90f4fb"><div class="ttname"><a href="#ac3a7fa64595bd778e7d8b638ce90f4fb">KLS_PUSH_ARR_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_ARR_WITH_ERR(kls, type, count, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:595</div></div>
+<div class="ttc" id="akoliseo_8h_html_ac3a7fa64595bd778e7d8b638ce90f4fb"><div class="ttname"><a href="#ac3a7fa64595bd778e7d8b638ce90f4fb">KLS_PUSH_ARR_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_ARR_WITH_ERR(kls, type, count, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:626</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory for an array of type values from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
 
@@ -1141,7 +1164,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1d72142ab3bffbd2993e7ec9e135c4dc">KLS_PUSH_ARR_T_WITH_ERR</a>((kls_temp), type, (count), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a1d72142ab3bffbd2993e7ec9e135c4dc"><div class="ttname"><a href="#a1d72142ab3bffbd2993e7ec9e135c4dc">KLS_PUSH_ARR_T_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_ARR_T_WITH_ERR(kls_temp, type, count, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:738</div></div>
+<div class="ttc" id="akoliseo_8h_html_a1d72142ab3bffbd2993e7ec9e135c4dc"><div class="ttname"><a href="#a1d72142ab3bffbd2993e7ec9e135c4dc">KLS_PUSH_ARR_T_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_ARR_T_WITH_ERR(kls_temp, type, count, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:769</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory for an array of type values from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>. </p>
 
@@ -1181,7 +1204,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a3281b59062c69e91f3eb896bde3f326c">KLS_PUSH_ARR_T_NAMED</a>((kls_temp),type,(count), (name), (desc), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a3281b59062c69e91f3eb896bde3f326c"><div class="ttname"><a href="#a3281b59062c69e91f3eb896bde3f326c">KLS_PUSH_ARR_T_NAMED</a></div><div class="ttdeci">#define KLS_PUSH_ARR_T_NAMED(kls_temp, type, count, name, desc)</div><div class="ttdoc">Macro used to request memory for an array of type values from a Koliseo_Temp, and assign a name and a...</div><div class="ttdef"><b>Definition</b> koliseo.h:764</div></div>
+<div class="ttc" id="akoliseo_8h_html_a3281b59062c69e91f3eb896bde3f326c"><div class="ttname"><a href="#a3281b59062c69e91f3eb896bde3f326c">KLS_PUSH_ARR_T_NAMED</a></div><div class="ttdeci">#define KLS_PUSH_ARR_T_NAMED(kls_temp, type, count, name, desc)</div><div class="ttdoc">Macro used to request memory for an array of type values from a Koliseo_Temp, and assign a name and a...</div><div class="ttdef"><b>Definition</b> koliseo.h:795</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory for an array of type values from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, and assign a name and a description to the region item. </p>
 
@@ -1350,7 +1373,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="koliseo_8c.html#af6a384e37ddd63c861b1919cdf9d1bed">kls_temp_push_zero_ext</a>((kls_temp), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (errbuf))</div>
-<div class="ttc" id="akoliseo_8c_html_af6a384e37ddd63c861b1919cdf9d1bed"><div class="ttname"><a href="koliseo_8c.html#af6a384e37ddd63c861b1919cdf9d1bed">kls_temp_push_zero_ext</a></div><div class="ttdeci">void * kls_temp_push_zero_ext(Koliseo_Temp *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo_Temp, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> koliseo.c:1743</div></div>
+<div class="ttc" id="akoliseo_8c_html_af6a384e37ddd63c861b1919cdf9d1bed"><div class="ttname"><a href="koliseo_8c.html#af6a384e37ddd63c861b1919cdf9d1bed">kls_temp_push_zero_ext</a></div><div class="ttdeci">void * kls_temp_push_zero_ext(Koliseo_Temp *t_kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo_Temp, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> koliseo.c:1822</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1475,7 +1498,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="koliseo_8c.html#a74b67999be937aa54c6d164df5ed1e6b">kls_push_zero_ext</a>((kls), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (count), (errbuf))</div>
-<div class="ttc" id="akoliseo_8c_html_a74b67999be937aa54c6d164df5ed1e6b"><div class="ttname"><a href="koliseo_8c.html#a74b67999be937aa54c6d164df5ed1e6b">kls_push_zero_ext</a></div><div class="ttdeci">void * kls_push_zero_ext(Koliseo *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo pointer, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> koliseo.c:1630</div></div>
+<div class="ttc" id="akoliseo_8c_html_a74b67999be937aa54c6d164df5ed1e6b"><div class="ttname"><a href="koliseo_8c.html#a74b67999be937aa54c6d164df5ed1e6b">kls_push_zero_ext</a></div><div class="ttdeci">void * kls_push_zero_ext(Koliseo *kls, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo pointer, and ptrdiff_t values for size, align and count.</div><div class="ttdef"><b>Definition</b> koliseo.c:1709</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1503,7 +1526,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#af3df4d9b1457be7ba3c3468e01816afe">KLS_PUSH_EX_WITH_ERR</a>((kls), type, (name), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_af3df4d9b1457be7ba3c3468e01816afe"><div class="ttname"><a href="#af3df4d9b1457be7ba3c3468e01816afe">KLS_PUSH_EX_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_EX_WITH_ERR(kls, type, name, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:674</div></div>
+<div class="ttc" id="akoliseo_8h_html_af3df4d9b1457be7ba3c3468e01816afe"><div class="ttname"><a href="#af3df4d9b1457be7ba3c3468e01816afe">KLS_PUSH_EX_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_EX_WITH_ERR(kls, type, name, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:705</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>, and assign a name to the region item. </p>
 <p>The description field is automatically filled with the stringized passed type. </p>
@@ -1539,7 +1562,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a147360f0c5702c5f31347dd9b934d059">KLS_PUSH_NAMED_WITH_ERR</a>((kls), type, (name), <a class="code hl_define" href="#a6df1d22fb5f09eccc23b9f399670cfd7">STRINGIFY</a>(type), (errbuf))</div>
-<div class="ttc" id="akoliseo_8h_html_a147360f0c5702c5f31347dd9b934d059"><div class="ttname"><a href="#a147360f0c5702c5f31347dd9b934d059">KLS_PUSH_NAMED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_NAMED_WITH_ERR(kls, type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:667</div></div>
+<div class="ttc" id="akoliseo_8h_html_a147360f0c5702c5f31347dd9b934d059"><div class="ttname"><a href="#a147360f0c5702c5f31347dd9b934d059">KLS_PUSH_NAMED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_NAMED_WITH_ERR(kls, type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:698</div></div>
 <div class="ttc" id="akoliseo_8h_html_a6df1d22fb5f09eccc23b9f399670cfd7"><div class="ttname"><a href="#a6df1d22fb5f09eccc23b9f399670cfd7">STRINGIFY</a></div><div class="ttdeci">#define STRINGIFY(x)</div><div class="ttdef"><b>Definition</b> koliseo.h:111</div></div>
 </div><!-- fragment -->
 </div>
@@ -1634,7 +1657,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#adc775e09ecd035b43cc1114e0381eb3a">KLS_PUSH_STR_WITH_ERR</a>((kls), (cstr), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_adc775e09ecd035b43cc1114e0381eb3a"><div class="ttname"><a href="#adc775e09ecd035b43cc1114e0381eb3a">KLS_PUSH_STR_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_WITH_ERR(kls, cstr, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:607</div></div>
+<div class="ttc" id="akoliseo_8h_html_adc775e09ecd035b43cc1114e0381eb3a"><div class="ttname"><a href="#adc775e09ecd035b43cc1114e0381eb3a">KLS_PUSH_STR_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_WITH_ERR(kls, cstr, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:638</div></div>
 </div><!-- fragment -->
 <p>Macro to request memory for a C string from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
 <p>Notably, you still need to memcpy() the wanted data to the returned pointer. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#abcd62400e8e9bd2a8fdea1298b820936">KLS_STRDUP()</a> </dd></dl>
@@ -1670,7 +1693,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a44358b7dfb59cd4fbaf2d4708fa7537f">KLS_PUSH_STR_NAMED_WITH_ERR</a>((kls), (cstr), (name), (desc), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a44358b7dfb59cd4fbaf2d4708fa7537f"><div class="ttname"><a href="#a44358b7dfb59cd4fbaf2d4708fa7537f">KLS_PUSH_STR_NAMED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_NAMED_WITH_ERR(kls, cstr, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:637</div></div>
+<div class="ttc" id="akoliseo_8h_html_a44358b7dfb59cd4fbaf2d4708fa7537f"><div class="ttname"><a href="#a44358b7dfb59cd4fbaf2d4708fa7537f">KLS_PUSH_STR_NAMED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_NAMED_WITH_ERR(kls, cstr, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:668</div></div>
 </div><!-- fragment -->
 <p>Macro to request memory for a C string from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>, and assign a name and a description to the region item. </p>
 <p>Notably, you still need to memcpy() the wanted data to the returned pointer. </p>
@@ -1733,7 +1756,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a97137303942ed6ff82451e5e92d0d6d2">KLS_PUSH_STR_T_WITH_ERR</a>((kls_temp), (cstr), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a97137303942ed6ff82451e5e92d0d6d2"><div class="ttname"><a href="#a97137303942ed6ff82451e5e92d0d6d2">KLS_PUSH_STR_T_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_T_WITH_ERR(kls_temp, cstr, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:750</div></div>
+<div class="ttc" id="akoliseo_8h_html_a97137303942ed6ff82451e5e92d0d6d2"><div class="ttname"><a href="#a97137303942ed6ff82451e5e92d0d6d2">KLS_PUSH_STR_T_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_T_WITH_ERR(kls_temp, cstr, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:781</div></div>
 </div><!-- fragment -->
 <p>Macro to request memory for a C string from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>. </p>
 <p>Notably, you still need to memcpy() the wanted data to the returned pointer. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#af09df69d7f4ccb8cc10ebb0a1fd83bc0">KLS_STRDUP_T()</a> </dd></dl>
@@ -1769,7 +1792,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#aa299a7cfc5792819ee5e2e0df085aa8e">KLS_PUSH_STR_T_NAMED_WITH_ERR</a>((kls_temp), (cstr), (name), (desc), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_aa299a7cfc5792819ee5e2e0df085aa8e"><div class="ttname"><a href="#aa299a7cfc5792819ee5e2e0df085aa8e">KLS_PUSH_STR_T_NAMED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_T_NAMED_WITH_ERR(kls_temp, cstr, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:766</div></div>
+<div class="ttc" id="akoliseo_8h_html_aa299a7cfc5792819ee5e2e0df085aa8e"><div class="ttname"><a href="#aa299a7cfc5792819ee5e2e0df085aa8e">KLS_PUSH_STR_T_NAMED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_T_NAMED_WITH_ERR(kls_temp, cstr, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:797</div></div>
 </div><!-- fragment -->
 <p>Macro to request memory for a C string from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, and assign a name and a description to the region item. </p>
 <p>Notably, you still need to memcpy() the wanted data to the returned pointer. </p>
@@ -1848,7 +1871,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#af8cbcfb101b9db216b133f72f45db21e">KLS_PUSH_STR_T_TYPED_WITH_ERR</a>((kls_temp), (cstr), (region_type), (name), (desc), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_af8cbcfb101b9db216b133f72f45db21e"><div class="ttname"><a href="#af8cbcfb101b9db216b133f72f45db21e">KLS_PUSH_STR_T_TYPED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_T_TYPED_WITH_ERR(kls_temp, cstr, region_type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:781</div></div>
+<div class="ttc" id="akoliseo_8h_html_af8cbcfb101b9db216b133f72f45db21e"><div class="ttname"><a href="#af8cbcfb101b9db216b133f72f45db21e">KLS_PUSH_STR_T_TYPED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_T_TYPED_WITH_ERR(kls_temp, cstr, region_type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:812</div></div>
 </div><!-- fragment -->
 <p>Macro to request memory for a C string from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, and assign a type, a name and a description to the region item. </p>
 <p>Notably, you still need to memcpy() the wanted data to the returned pointer. </p>
@@ -1958,7 +1981,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a373c1e554ac47bc6d120b38d684f2fe5">KLS_PUSH_STR_TYPED_WITH_ERR</a>((kls), (cstr), (region_type), (name), (desc), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a373c1e554ac47bc6d120b38d684f2fe5"><div class="ttname"><a href="#a373c1e554ac47bc6d120b38d684f2fe5">KLS_PUSH_STR_TYPED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_TYPED_WITH_ERR(kls, cstr, region_type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:652</div></div>
+<div class="ttc" id="akoliseo_8h_html_a373c1e554ac47bc6d120b38d684f2fe5"><div class="ttname"><a href="#a373c1e554ac47bc6d120b38d684f2fe5">KLS_PUSH_STR_TYPED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_STR_TYPED_WITH_ERR(kls, cstr, region_type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:683</div></div>
 </div><!-- fragment -->
 <p>Macro to request memory for a C string from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>, and assign a type, a name and a description to the region item. </p>
 <p>Notably, you still need to memcpy() the wanted data to the returned pointer. </p>
@@ -2053,7 +2076,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#afc46fc4580168993ea48f2d98e515a82">KLS_PUSH_T_WITH_ERR</a>((kls_temp), type, <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_afc46fc4580168993ea48f2d98e515a82"><div class="ttname"><a href="#afc46fc4580168993ea48f2d98e515a82">KLS_PUSH_T_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_WITH_ERR(kls_temp, type, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:789</div></div>
+<div class="ttc" id="akoliseo_8h_html_afc46fc4580168993ea48f2d98e515a82"><div class="ttname"><a href="#afc46fc4580168993ea48f2d98e515a82">KLS_PUSH_T_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_WITH_ERR(kls_temp, type, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:820</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>. </p>
 
@@ -2083,7 +2106,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a297d5d10583f0ad6915c18536aa7ee05">KLS_PUSH_T_EX_WITH_ERR</a>((kls_temp), type, (name), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a297d5d10583f0ad6915c18536aa7ee05"><div class="ttname"><a href="#a297d5d10583f0ad6915c18536aa7ee05">KLS_PUSH_T_EX_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_EX_WITH_ERR(kls_temp, type, name, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:803</div></div>
+<div class="ttc" id="akoliseo_8h_html_a297d5d10583f0ad6915c18536aa7ee05"><div class="ttname"><a href="#a297d5d10583f0ad6915c18536aa7ee05">KLS_PUSH_T_EX_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_EX_WITH_ERR(kls_temp, type, name, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:834</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, and assign a name to the region item. </p>
 <p>The description field is automatically filled with the stringized passed type. </p>
@@ -2119,7 +2142,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#af198fc47e674545267ddf875cfcafff1">KLS_PUSH_T_NAMED_WITH_ERR</a>((kls_temp), type, (name), <a class="code hl_define" href="#a6df1d22fb5f09eccc23b9f399670cfd7">STRINGIFY</a>(type), (errbuf))</div>
-<div class="ttc" id="akoliseo_8h_html_af198fc47e674545267ddf875cfcafff1"><div class="ttname"><a href="#af198fc47e674545267ddf875cfcafff1">KLS_PUSH_T_NAMED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_NAMED_WITH_ERR(kls_temp, type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:796</div></div>
+<div class="ttc" id="akoliseo_8h_html_af198fc47e674545267ddf875cfcafff1"><div class="ttname"><a href="#af198fc47e674545267ddf875cfcafff1">KLS_PUSH_T_NAMED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_NAMED_WITH_ERR(kls_temp, type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:827</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2228,7 +2251,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a3c384bcac48c0b9b6b3202c4131ccfea">KLS_PUSH_T_TYPED_WITH_ERR</a>((kls_temp), type, (region_type), (name), (desc), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a3c384bcac48c0b9b6b3202c4131ccfea"><div class="ttname"><a href="#a3c384bcac48c0b9b6b3202c4131ccfea">KLS_PUSH_T_TYPED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_TYPED_WITH_ERR(kls_temp, type, region_type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:811</div></div>
+<div class="ttc" id="akoliseo_8h_html_a3c384bcac48c0b9b6b3202c4131ccfea"><div class="ttname"><a href="#a3c384bcac48c0b9b6b3202c4131ccfea">KLS_PUSH_T_TYPED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_TYPED_WITH_ERR(kls_temp, type, region_type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:842</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, and assign a type, a name and a description to the region item. </p>
 
@@ -2263,7 +2286,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#ab1ed4c7911e32cbed5bd50a878b604e1">KLS_PUSH_T_TYPED_EX_WITH_ERR</a>((kls_temp), type, (region_type), (name), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_ab1ed4c7911e32cbed5bd50a878b604e1"><div class="ttname"><a href="#ab1ed4c7911e32cbed5bd50a878b604e1">KLS_PUSH_T_TYPED_EX_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_TYPED_EX_WITH_ERR(kls_temp, type, region_type, name, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:818</div></div>
+<div class="ttc" id="akoliseo_8h_html_ab1ed4c7911e32cbed5bd50a878b604e1"><div class="ttname"><a href="#ab1ed4c7911e32cbed5bd50a878b604e1">KLS_PUSH_T_TYPED_EX_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_T_TYPED_EX_WITH_ERR(kls_temp, type, region_type, name, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:849</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>, and assign a type and a name to the region item. </p>
 <p>The description field is automatically filled with the stringized passed type. </p>
@@ -2410,7 +2433,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a35cd33cdfbb6917cd7010b53357f7800">KLS_PUSH_TYPED_WITH_ERR</a>((kls), type, (region_type), (name), (desc), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a35cd33cdfbb6917cd7010b53357f7800"><div class="ttname"><a href="#a35cd33cdfbb6917cd7010b53357f7800">KLS_PUSH_TYPED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_TYPED_WITH_ERR(kls, type, region_type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:682</div></div>
+<div class="ttc" id="akoliseo_8h_html_a35cd33cdfbb6917cd7010b53357f7800"><div class="ttname"><a href="#a35cd33cdfbb6917cd7010b53357f7800">KLS_PUSH_TYPED_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_TYPED_WITH_ERR(kls, type, region_type, name, desc, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:713</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>, and assign a a type, a name and a description to the region item. </p>
 
@@ -2445,7 +2468,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a3411c3095b6ffc036dceaccc984c11f2">KLS_PUSH_TYPED_EX_WITH_ERR</a>((kls), type, (region_type), (name), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a3411c3095b6ffc036dceaccc984c11f2"><div class="ttname"><a href="#a3411c3095b6ffc036dceaccc984c11f2">KLS_PUSH_TYPED_EX_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_TYPED_EX_WITH_ERR(kls, type, region_type, name, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:689</div></div>
+<div class="ttc" id="akoliseo_8h_html_a3411c3095b6ffc036dceaccc984c11f2"><div class="ttname"><a href="#a3411c3095b6ffc036dceaccc984c11f2">KLS_PUSH_TYPED_EX_WITH_ERR</a></div><div class="ttdeci">#define KLS_PUSH_TYPED_EX_WITH_ERR(kls, type, region_type, name, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:720</div></div>
 </div><!-- fragment -->
 <p>Macro used to request memory from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>, and assign a type and a name to the region item. </p>
 <p>The description field is automatically filled with the stringized passed type. </p>
@@ -2592,7 +2615,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#ab88386418e751301e034cdbb178a4050">KLS_REPUSH_WITH_ERR</a>((kls), (old), type, (old_count), (new_count), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_ab88386418e751301e034cdbb178a4050"><div class="ttname"><a href="#ab88386418e751301e034cdbb178a4050">KLS_REPUSH_WITH_ERR</a></div><div class="ttdeci">#define KLS_REPUSH_WITH_ERR(kls, old, type, old_count, new_count, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:616</div></div>
+<div class="ttc" id="akoliseo_8h_html_ab88386418e751301e034cdbb178a4050"><div class="ttname"><a href="#ab88386418e751301e034cdbb178a4050">KLS_REPUSH_WITH_ERR</a></div><div class="ttdeci">#define KLS_REPUSH_WITH_ERR(kls, old, type, old_count, new_count, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:647</div></div>
 </div><!-- fragment -->
 <p>Macro used to repush memory for dinamic arrays from a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
 
@@ -2632,7 +2655,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a1a09994ec90556a7ab22e0201c7dbbed">KLS_REPUSH_T_WITH_ERR</a>((t_kls), (old), type, (old_count), (new_count), <a class="code hl_define" href="#a834bec3fd60e20e0806fb0f3c9d245e9">KLS_DEFAULT_PUSH_ERRBUF</a>)</div>
-<div class="ttc" id="akoliseo_8h_html_a1a09994ec90556a7ab22e0201c7dbbed"><div class="ttname"><a href="#a1a09994ec90556a7ab22e0201c7dbbed">KLS_REPUSH_T_WITH_ERR</a></div><div class="ttdeci">#define KLS_REPUSH_T_WITH_ERR(t_kls, old, type, old_count, new_count, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:623</div></div>
+<div class="ttc" id="akoliseo_8h_html_a1a09994ec90556a7ab22e0201c7dbbed"><div class="ttname"><a href="#a1a09994ec90556a7ab22e0201c7dbbed">KLS_REPUSH_T_WITH_ERR</a></div><div class="ttdeci">#define KLS_REPUSH_T_WITH_ERR(t_kls, old, type, old_count, new_count, errbuf)</div><div class="ttdef"><b>Definition</b> koliseo.h:654</div></div>
 </div><!-- fragment -->
 <p>Macro used to repush memory for dinamic arrays from a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>. </p>
 
@@ -2677,7 +2700,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="koliseo_8c.html#a0aecc5c0b28ea2233134a00bc98f5f28">kls_temp_repush</a>((t_kls), (old), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (old_count), (new_count), (errbuf))</div>
-<div class="ttc" id="akoliseo_8c_html_a0aecc5c0b28ea2233134a00bc98f5f28"><div class="ttname"><a href="koliseo_8c.html#a0aecc5c0b28ea2233134a00bc98f5f28">kls_temp_repush</a></div><div class="ttdeci">void * kls_temp_repush(Koliseo_Temp *t_kls, void *old, ptrdiff_t size, ptrdiff_t align, ptrdiff_t old_count, ptrdiff_t new_count, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo_Temp pointer, and a void pointer to the old allocation, ptrdiff_t values for size,...</div><div class="ttdef"><b>Definition</b> koliseo.c:2078</div></div>
+<div class="ttc" id="akoliseo_8c_html_a0aecc5c0b28ea2233134a00bc98f5f28"><div class="ttname"><a href="koliseo_8c.html#a0aecc5c0b28ea2233134a00bc98f5f28">kls_temp_repush</a></div><div class="ttdeci">void * kls_temp_repush(Koliseo_Temp *t_kls, void *old, ptrdiff_t size, ptrdiff_t align, ptrdiff_t old_count, ptrdiff_t new_count, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo_Temp pointer, and a void pointer to the old allocation, ptrdiff_t values for size,...</div><div class="ttdef"><b>Definition</b> koliseo.c:2182</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2720,7 +2743,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(type*)<a class="code hl_function" href="koliseo_8c.html#a883d9adab5f7ee8beaaf0fd0f47b1d3d">kls_repush</a>((kls), (old), <span class="keyword">sizeof</span>(type), <a class="code hl_define" href="#a8bcdcc4306a5aad791aba040e3c1b217">KLS_ALIGNOF</a>(type), (old_count), (new_count), (errbuf))</div>
-<div class="ttc" id="akoliseo_8c_html_a883d9adab5f7ee8beaaf0fd0f47b1d3d"><div class="ttname"><a href="koliseo_8c.html#a883d9adab5f7ee8beaaf0fd0f47b1d3d">kls_repush</a></div><div class="ttdeci">void * kls_repush(Koliseo *kls, void *old, ptrdiff_t size, ptrdiff_t align, ptrdiff_t old_count, ptrdiff_t new_count, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo pointer, and a void pointer to the old allocation, ptrdiff_t values for size,...</div><div class="ttdef"><b>Definition</b> koliseo.c:1861</div></div>
+<div class="ttc" id="akoliseo_8c_html_a883d9adab5f7ee8beaaf0fd0f47b1d3d"><div class="ttname"><a href="koliseo_8c.html#a883d9adab5f7ee8beaaf0fd0f47b1d3d">kls_repush</a></div><div class="ttdeci">void * kls_repush(Koliseo *kls, void *old, ptrdiff_t size, ptrdiff_t align, ptrdiff_t old_count, ptrdiff_t new_count, KLS_Push_Error *error)</div><div class="ttdoc">Takes a Koliseo pointer, and a void pointer to the old allocation, ptrdiff_t values for size,...</div><div class="ttdef"><b>Definition</b> koliseo.c:1940</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2748,7 +2771,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="koliseo_8c.html#aae51d966cc4fdb9a75c6f8db6d7b21d7">kls_sprintf</a>((kls), (fmt), __VA_ARGS__)</div>
-<div class="ttc" id="akoliseo_8c_html_aae51d966cc4fdb9a75c6f8db6d7b21d7"><div class="ttname"><a href="koliseo_8c.html#aae51d966cc4fdb9a75c6f8db6d7b21d7">kls_sprintf</a></div><div class="ttdeci">char * kls_sprintf(Koliseo *kls, const char *fmt,...)</div><div class="ttdoc">Takes a Koliseo pointer, and a format cstring, plus varargs.</div><div class="ttdef"><b>Definition</b> koliseo.c:1714</div></div>
+<div class="ttc" id="akoliseo_8c_html_aae51d966cc4fdb9a75c6f8db6d7b21d7"><div class="ttname"><a href="koliseo_8c.html#aae51d966cc4fdb9a75c6f8db6d7b21d7">kls_sprintf</a></div><div class="ttdeci">char * kls_sprintf(Koliseo *kls, const char *fmt,...)</div><div class="ttdoc">Takes a Koliseo pointer, and a format cstring, plus varargs.</div><div class="ttdef"><b>Definition</b> koliseo.c:1793</div></div>
 </div><!-- fragment -->
 <p>Macro used to format a cstring into a <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
 
@@ -2778,7 +2801,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="koliseo_8c.html#a7b85f25c8872c261f66559b24c7de557">kls_temp_sprintf</a>((kls_temp), (fmt), __VA_ARGS__)</div>
-<div class="ttc" id="akoliseo_8c_html_a7b85f25c8872c261f66559b24c7de557"><div class="ttname"><a href="koliseo_8c.html#a7b85f25c8872c261f66559b24c7de557">kls_temp_sprintf</a></div><div class="ttdeci">char * kls_temp_sprintf(Koliseo_Temp *kls_t, const char *fmt,...)</div><div class="ttdoc">Takes a Koliseo_Temp pointer, and a format cstring, plus varargs.</div><div class="ttdef"><b>Definition</b> koliseo.c:1813</div></div>
+<div class="ttc" id="akoliseo_8c_html_a7b85f25c8872c261f66559b24c7de557"><div class="ttname"><a href="koliseo_8c.html#a7b85f25c8872c261f66559b24c7de557">kls_temp_sprintf</a></div><div class="ttdeci">char * kls_temp_sprintf(Koliseo_Temp *kls_t, const char *fmt,...)</div><div class="ttdoc">Takes a Koliseo_Temp pointer, and a format cstring, plus varargs.</div><div class="ttdef"><b>Definition</b> koliseo.c:1892</div></div>
 </div><!-- fragment -->
 <p>Macro used to format a cstring into a <a class="el" href="structKoliseo__Temp.html" title="Represents a savestate for a Koliseo.">Koliseo_Temp</a>. </p>
 
@@ -2841,7 +2864,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="koliseo_8c.html#a0d8f4ac2878c91195d978816702745a7">kls_strdup</a>((kls), (source))</div>
-<div class="ttc" id="akoliseo_8c_html_a0d8f4ac2878c91195d978816702745a7"><div class="ttname"><a href="koliseo_8c.html#a0d8f4ac2878c91195d978816702745a7">kls_strdup</a></div><div class="ttdeci">char * kls_strdup(Koliseo *kls, char *source)</div><div class="ttdoc">Function to dupe a C string to a Koliseo, and return a pointer to the allocated string.</div><div class="ttdef"><b>Definition</b> koliseo.c:2718</div></div>
+<div class="ttc" id="akoliseo_8c_html_a0d8f4ac2878c91195d978816702745a7"><div class="ttname"><a href="koliseo_8c.html#a0d8f4ac2878c91195d978816702745a7">kls_strdup</a></div><div class="ttdeci">char * kls_strdup(Koliseo *kls, char *source)</div><div class="ttdoc">Function to dupe a C string to a Koliseo, and return a pointer to the allocated string.</div><div class="ttdef"><b>Definition</b> koliseo.c:2839</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2864,7 +2887,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="koliseo_8c.html#a1815212657b3f565350a22f1d688ad48">kls_t_strdup</a>((t_kls), (source))</div>
-<div class="ttc" id="akoliseo_8c_html_a1815212657b3f565350a22f1d688ad48"><div class="ttname"><a href="koliseo_8c.html#a1815212657b3f565350a22f1d688ad48">kls_t_strdup</a></div><div class="ttdeci">char * kls_t_strdup(Koliseo_Temp *t_kls, char *source)</div><div class="ttdoc">Function to dupe a C string to a Koliseo_Temp, and return a pointer to the allocated string.</div><div class="ttdef"><b>Definition</b> koliseo.c:2747</div></div>
+<div class="ttc" id="akoliseo_8c_html_a1815212657b3f565350a22f1d688ad48"><div class="ttname"><a href="koliseo_8c.html#a1815212657b3f565350a22f1d688ad48">kls_t_strdup</a></div><div class="ttdeci">char * kls_t_strdup(Koliseo_Temp *t_kls, char *source)</div><div class="ttdoc">Function to dupe a C string to a Koliseo_Temp, and return a pointer to the allocated string.</div><div class="ttdef"><b>Definition</b> koliseo.c:2868</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -3230,6 +3253,23 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Used to pass an error handler for count &gt; (PTRDIFF_MAX / size) error. </p>
+
+</div>
+</div>
+<a id="a6b6f5e112e562ff602fa142f5ae5008b" name="a6b6f5e112e562ff602fa142f5ae5008b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b6f5e112e562ff602fa142f5ae5008b">&#9670;&#160;</a></span>KLS_Push_Err_Handler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void KLS_Push_Err_Handler(struct <a class="el" href="structKoliseo.html">Koliseo</a> *kls, ptrdiff_t available, ptrdiff_t padding, ptrdiff_t size, ptrdiff_t align, ptrdiff_t count, <a class="el" href="#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a> error, const char *caller_name)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Used to pass an error handler for push call error. </p>
+<p>TEMPORARY: the internal implementation currently calls the other handlers for the respective errors. </p>
 
 </div>
 </div>
@@ -5075,6 +5115,60 @@ kls_set_conf() </dd></dl>
       </table>
 </div><div class="memdoc">
 
+<p>Used by default when no handler is passed. </p>
+
+</div>
+</div>
+<a id="a15b8af8ee2f208c39ab69daea4617f89" name="a15b8af8ee2f208c39ab69daea4617f89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15b8af8ee2f208c39ab69daea4617f89">&#9670;&#160;</a></span>KLS_Push_Err_default_handler__()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void KLS_Push_Err_default_handler__ </td>
+          <td>(</td>
+          <td class="paramtype">struct <a class="el" href="structKoliseo.html">Koliseo</a> *</td>          <td class="paramname"><span class="paramname"><em>kls</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ptrdiff_t</td>          <td class="paramname"><span class="paramname"><em>available</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ptrdiff_t</td>          <td class="paramname"><span class="paramname"><em>padding</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ptrdiff_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ptrdiff_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ptrdiff_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ac20af99725d098782ef15ed168c6ccae">KLS_Push_Error</a></td>          <td class="paramname"><span class="paramname"><em>error</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>caller_name</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>TEMPORARY: the internal implementation currently calls the other handlers for the respective errors. </p>
 <p>Used by default when no handler is passed. </p>
 
 </div>

@@ -1,5 +1,9 @@
 var NAVTREEINDEX2 =
 {
+"structKLS__Alloc__Strat.html#aeaccdb29f140ebc369235b1a89da83a1":[14,0,1,0],
+"structKLS__Alloc__Strat.html#afb60340f0136d6d57ffdd5138079a28c":[14,0,1,1],
+"structKLS__Autoregion__Extension__Conf.html":[14,0,2],
+"structKLS__Autoregion__Extension__Conf.html#a0a8638aa30d27a6a9d172a4996f6bce2":[14,0,2,1],
 "structKLS__Autoregion__Extension__Conf.html#a292f3ae979d9083a885401e73064a799":[14,0,2,5],
 "structKLS__Autoregion__Extension__Conf.html#a6d9b29f7ecbedc6dd72b5317c7f76480":[14,0,2,2],
 "structKLS__Autoregion__Extension__Conf.html#a6de2a5cb387d9704e943fe832db9cef6":[14,0,2,4],
@@ -23,9 +27,10 @@ var NAVTREEINDEX2 =
 "structKLS__Conf.html#ae2a94ba3b3a955a33b6b8d3287453fee":[14,0,4,2],
 "structKLS__Conf.html#af6408e5dac231e9bd8d6e53241bdc401":[14,0,4,4],
 "structKLS__Err__Handlers.html":[14,0,5],
-"structKLS__Err__Handlers.html#a1b05250e67790deb0a77516f8a308c05":[14,0,5,0],
-"structKLS__Err__Handlers.html#a231a3afc78403ad8f3928b1a271bfe0a":[14,0,5,2],
-"structKLS__Err__Handlers.html#aff895d1611a55f42c3211a27180c49a8":[14,0,5,1],
+"structKLS__Err__Handlers.html#a1b05250e67790deb0a77516f8a308c05":[14,0,5,1],
+"structKLS__Err__Handlers.html#a231a3afc78403ad8f3928b1a271bfe0a":[14,0,5,3],
+"structKLS__Err__Handlers.html#af228905ed2c9072ee55d1dd53238a157":[14,0,5,0],
+"structKLS__Err__Handlers.html#aff895d1611a55f42c3211a27180c49a8":[14,0,5,2],
 "structKLS__Hooks.html":[14,0,6],
 "structKLS__Hooks.html#a08188c0fca7f4c695149a3978bf4ec6d":[14,0,6,7],
 "structKLS__Hooks.html#a124b914e846d3ad85b95addbaa6c14b6":[14,0,6,0],
