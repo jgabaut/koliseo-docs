@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.1</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.8.0</span>
    </div>
   </td>
  </tr>
@@ -119,10 +119,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structKoliseo.
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
-<tr class="memitem:a9305aa2709a89ed48d1bbf19575b9dfa" id="r_a9305aa2709a89ed48d1bbf19575b9dfa"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#a9305aa2709a89ed48d1bbf19575b9dfa">data</a></td></tr>
-<tr class="memdesc:a9305aa2709a89ed48d1bbf19575b9dfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Points to data field.  <br /></td></tr>
+<tr class="memitem:a5e0be72cdcc9ff94e99d3bc291826040" id="r_a5e0be72cdcc9ff94e99d3bc291826040"><td class="memItemLeft">ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#a5e0be72cdcc9ff94e99d3bc291826040">base_align</a></td></tr>
+<tr class="memdesc:a5e0be72cdcc9ff94e99d3bc291826040"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alignment of backing buffer.  <br /></td></tr>
 <tr class="memitem:a13f8dc50b0dc50f8e3141f2dade67423" id="r_a13f8dc50b0dc50f8e3141f2dade67423"><td class="memItemLeft">ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#a13f8dc50b0dc50f8e3141f2dade67423">size</a></td></tr>
-<tr class="memdesc:a13f8dc50b0dc50f8e3141f2dade67423"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of data field.  <br /></td></tr>
+<tr class="memdesc:a13f8dc50b0dc50f8e3141f2dade67423"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of buffer.  <br /></td></tr>
 <tr class="memitem:a30213974e2be526d584bdae885556531" id="r_a30213974e2be526d584bdae885556531"><td class="memItemLeft">ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#a30213974e2be526d584bdae885556531">offset</a></td></tr>
 <tr class="memdesc:a30213974e2be526d584bdae885556531"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current position of memory pointer.  <br /></td></tr>
 <tr class="memitem:a377494ae503e003889b007600ab191ae" id="r_a377494ae503e003889b007600ab191ae"><td class="memItemLeft">ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#a377494ae503e003889b007600ab191ae">prev_offset</a></td></tr>
@@ -172,6 +172,23 @@ Data Fields</h2></td></tr>
 
 </div>
 </div>
+<a id="a5e0be72cdcc9ff94e99d3bc291826040" name="a5e0be72cdcc9ff94e99d3bc291826040"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e0be72cdcc9ff94e99d3bc291826040">&#9670;&#160;</a></span>base_align</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ptrdiff_t Koliseo::base_align</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Alignment of backing buffer. </p>
+<p>Determines max supported alignment. </p>
+
+</div>
+</div>
 <a id="a3faee4ade8fd28c06f21c4085cb863d1" name="a3faee4ade8fd28c06f21c4085cb863d1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3faee4ade8fd28c06f21c4085cb863d1">&#9670;&#160;</a></span>conf</h2>
 
@@ -185,22 +202,6 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Contains flags to change the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> behaviour. </p>
-
-</div>
-</div>
-<a id="a9305aa2709a89ed48d1bbf19575b9dfa" name="a9305aa2709a89ed48d1bbf19575b9dfa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9305aa2709a89ed48d1bbf19575b9dfa">&#9670;&#160;</a></span>data</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">char* Koliseo::data</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Points to data field. </p>
 
 </div>
 </div>
@@ -312,7 +313,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Size of data field. </p>
+<p>Size of buffer. </p>
 
 </div>
 </div>

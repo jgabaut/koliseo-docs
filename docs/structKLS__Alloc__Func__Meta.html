@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.1</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.8.0</span>
    </div>
   </td>
  </tr>
@@ -117,8 +117,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structKLS__All
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:a74950d5187503c4ebda5f1ca6db78e72" id="r_a74950d5187503c4ebda5f1ca6db78e72"><td class="memItemLeft"><a class="el" href="koliseo_8h.html#a9d2b4c211a17acf0572f9df955920c86">kls_alloc_func</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a74950d5187503c4ebda5f1ca6db78e72">alloc_func</a></td></tr>
+<tr class="memdesc:a74950d5187503c4ebda5f1ca6db78e72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Malloc-like function pointer to use.  <br /></td></tr>
 <tr class="memitem:ad981749ba46cc6a41d68a20df6f0dc61" id="r_ad981749ba46cc6a41d68a20df6f0dc61"><td class="memItemLeft"><a class="el" href="koliseo_8h.html#a02a615938deb89587683c953efa82073">kls_free_func</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad981749ba46cc6a41d68a20df6f0dc61">free_func</a></td></tr>
+<tr class="memdesc:ad981749ba46cc6a41d68a20df6f0dc61"><td class="mdescLeft">&#160;</td><td class="mdescRight">free-like function pointer to use.  <br /></td></tr>
 <tr class="memitem:a91fd0537e84dc81647fd07ea71664ee5" id="r_a91fd0537e84dc81647fd07ea71664ee5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a91fd0537e84dc81647fd07ea71664ee5">owning</a></td></tr>
+<tr class="memdesc:a91fd0537e84dc81647fd07ea71664ee5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines if the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> owns the memory buffer.  <br /></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a74950d5187503c4ebda5f1ca6db78e72" name="a74950d5187503c4ebda5f1ca6db78e72"></a>
@@ -132,6 +135,8 @@ Data Fields</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Malloc-like function pointer to use. </p>
 
 </div>
 </div>
@@ -147,6 +152,8 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>free-like function pointer to use. </p>
+
 </div>
 </div>
 <a id="a91fd0537e84dc81647fd07ea71664ee5" name="a91fd0537e84dc81647fd07ea71664ee5"></a>
@@ -160,6 +167,9 @@ Data Fields</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Defines if the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> owns the memory buffer. </p>
+<p>If false, kls_free will not try to free the buffer. </p>
 
 </div>
 </div>

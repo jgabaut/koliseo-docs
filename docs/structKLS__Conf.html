@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.1</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.8.0</span>
    </div>
   </td>
  </tr>
@@ -135,8 +135,10 @@ Data Fields</h2></td></tr>
 <tr class="memdesc:af6408e5dac231e9bd8d6e53241bdc401"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> grow when a out of memory for a push call.  <br /></td></tr>
 <tr class="memitem:ac6a9e311a4136db86c26da584b35d486" id="r_ac6a9e311a4136db86c26da584b35d486"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac6a9e311a4136db86c26da584b35d486">ignore_hook_failures</a></td></tr>
 <tr class="memdesc:ac6a9e311a4136db86c26da584b35d486"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> ignore hook failures.  <br /></td></tr>
-<tr class="memitem:a97b67b2d7c12c24f7b065a824aa41270" id="r_a97b67b2d7c12c24f7b065a824aa41270"><td class="memItemLeft"><a class="el" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a>&#160;</td><td class="memItemRight"><a class="el" href="#a97b67b2d7c12c24f7b065a824aa41270">err_handlers</a></td></tr>
-<tr class="memdesc:a97b67b2d7c12c24f7b065a824aa41270"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to pass custom error handlers for push calls.  <br /></td></tr>
+<tr class="memitem:a269efe98168236866a1ef65bd078a525" id="r_a269efe98168236866a1ef65bd078a525"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a269efe98168236866a1ef65bd078a525">ignore_base_align</a></td></tr>
+<tr class="memdesc:a269efe98168236866a1ef65bd078a525"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> ignore base align for push calls.  <br /></td></tr>
+<tr class="memitem:a3cf79ea21b891f4a636f6cc35514e7be" id="r_a3cf79ea21b891f4a636f6cc35514e7be"><td class="memItemLeft"><a class="el" href="koliseo_8h.html#a6b6f5e112e562ff602fa142f5ae5008b">KLS_Push_Err_Handler</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a3cf79ea21b891f4a636f6cc35514e7be">push_err_handler</a></td></tr>
+<tr class="memdesc:a3cf79ea21b891f4a636f6cc35514e7be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to pass custom error handler for push calls.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Defines flags for <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
@@ -190,22 +192,6 @@ Data Fields</h2></td></tr>
 
 </div>
 </div>
-<a id="a97b67b2d7c12c24f7b065a824aa41270" name="a97b67b2d7c12c24f7b065a824aa41270"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a97b67b2d7c12c24f7b065a824aa41270">&#9670;&#160;</a></span>err_handlers</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structKLS__Err__Handlers.html">KLS_Err_Handlers</a> KLS_Conf::err_handlers</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Used to pass custom error handlers for push calls. </p>
-
-</div>
-</div>
 <a id="af6408e5dac231e9bd8d6e53241bdc401" name="af6408e5dac231e9bd8d6e53241bdc401"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af6408e5dac231e9bd8d6e53241bdc401">&#9670;&#160;</a></span>growable</h2>
 
@@ -220,6 +206,22 @@ Data Fields</h2></td></tr>
 
 <p>If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> grow when a out of memory for a push call. </p>
 <p>Not compatible with a non-owning <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a>. </p>
+
+</div>
+</div>
+<a id="a269efe98168236866a1ef65bd078a525" name="a269efe98168236866a1ef65bd078a525"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a269efe98168236866a1ef65bd078a525">&#9670;&#160;</a></span>ignore_base_align</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool KLS_Conf::ignore_base_align</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>If set, make the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> ignore base align for push calls. </p>
 
 </div>
 </div>
@@ -268,6 +270,22 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 
 <p>FILE pointer used by the <a class="el" href="structKoliseo.html" title="Represents the initialised arena allocator struct.">Koliseo</a> to print its <a class="el" href="koliseo_8c.html#a2a456ee57d68b9333e6385559370911d" title="Logs a message to the log_fp FILE field of the passed Koliseo pointer, if its conf....">kls_log()</a> output. </p>
+
+</div>
+</div>
+<a id="a3cf79ea21b891f4a636f6cc35514e7be" name="a3cf79ea21b891f4a636f6cc35514e7be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cf79ea21b891f4a636f6cc35514e7be">&#9670;&#160;</a></span>push_err_handler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="koliseo_8h.html#a6b6f5e112e562ff602fa142f5ae5008b">KLS_Push_Err_Handler</a>* KLS_Conf::push_err_handler</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Used to pass custom error handler for push calls. </p>
 
 </div>
 </div>

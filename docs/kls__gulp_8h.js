@@ -39,6 +39,5 @@ var kls__gulp_8h =
     [ "kstr_try_token", "kls__gulp_8h.html#a3c9323dd3154ef59ec9493bfbee05a55", null ],
     [ "string_from_Gulp_Res", "kls__gulp_8h.html#a24e5720700fe1070f586a637e0d950d7", null ],
     [ "try_kls_gulp_file", "kls__gulp_8h.html#a541127eb786413201b4fcaeb7f406e78", null ],
-    [ "try_kls_gulp_file_to_kstr", "kls__gulp_8h.html#a514ca7b57a5ccb88a62559e8dedee184", null ],
-    [ "gulp_res_names", "kls__gulp_8h.html#af9b765015c795e8d487098f1429fb8c2", null ]
+    [ "try_kls_gulp_file_to_kstr", "kls__gulp_8h.html#a514ca7b57a5ccb88a62559e8dedee184", null ]
 ];

@@ -10,6 +10,7 @@ var kls__region_8h =
     [ "KLS_AUTOREGION_AUTOSET_TEMP_DEFAULT", "kls__region_8h.html#a9cd7b68f630ac82583c2d1e16c816339", null ],
     [ "KLS_AUTOREGION_REGLIST_SIZE_DEFAULT", "kls__region_8h.html#a0b12374755ff954dc86da3c3b8b95d54", null ],
     [ "KLS_AUTOREGION_REGLIST_TEMP_SIZE_DEFAULT", "kls__region_8h.html#aa1a748c50d3c71f2a276d78053f2a8a1", null ],
+    [ "KLS_CONJURE", "kls__region_8h.html#ab185d2c6ed1b38be2bf94f4628fb8afd", null ],
     [ "KLS_DEFAULT_HOOKS", "kls__region_8h.html#a079eb2ec80f3bfd49d063642905b2e20", null ],
     [ "KLS_PUSH_ARR_NAMED_WITH_ERR", "kls__region_8h.html#ab0667d96892156b7f18f499ef5851f1f", null ],
     [ "KLS_PUSH_ARR_T_NAMED_WITH_ERR", "kls__region_8h.html#a00f1e81b5b7833dff809cbe698b61e67", null ],
@@ -46,6 +47,7 @@ var kls__region_8h =
       [ "KLS_REGLIST_ALLOC_KLS", "kls__region_8h.html#a79c0b39a7a2d9a530f9f08208c5de36ea2f4ad2ea98226e7d7a89c5db7d5227d4", null ],
       [ "KLS_REGLIST_TOTAL_BACKENDS", "kls__region_8h.html#a79c0b39a7a2d9a530f9f08208c5de36ea095acb1de68d2a2dab1c89a9b8de7c38", null ]
     ] ],
+    [ "kls__conjure", "kls__region_8h.html#af69305c39107a7e339ecd2c7d75f96f7", null ],
     [ "KLS_autoregion_on_free", "kls__region_8h.html#a5cdee1ca472b917121ad736e37f86b16", null ],
     [ "KLS_autoregion_on_new", "kls__region_8h.html#a96c5f19721d206e5df45a9a31686ce89", null ],
     [ "KLS_autoregion_on_push", "kls__region_8h.html#a54f5c8a284907e68657025d649e07c0e", null ],
@@ -55,6 +57,7 @@ var kls__region_8h =
     [ "KLS_autoregion_on_temp_repush_last", "kls__region_8h.html#a253c4e9f8117dee9f5b8176397ed8f51", null ],
     [ "KLS_autoregion_on_temp_start", "kls__region_8h.html#a0c1ca4a42a1e241f4c20ae096a72f48c", null ],
     [ "kls_avg_regionSize", "kls__region_8h.html#ae1fc67f99c762af6cbf6927ac2957397", null ],
+    [ "kls_conjure", "kls__region_8h.html#a8b8243cca45aae8e07180bb2fe542bbb", null ],
     [ "kls_get_maxRegions_KLS_BASIC", "kls__region_8h.html#a1b09427cd37560eadb290ef898d3ea9e", null ],
     [ "kls_push_zero_named", "kls__region_8h.html#a10aaa26839e4f2761b0ef3bc28ef3ab8", null ],
     [ "kls_push_zero_typed", "kls__region_8h.html#a7a97cb123bff321472b580ada731a68d", null ],
@@ -88,6 +91,5 @@ var kls__region_8h =
     [ "kls_type_usage", "kls__region_8h.html#a5603f62fd7d2c0ad8efc100370b76271", null ],
     [ "kls_usageReport", "kls__region_8h.html#a18b5cdba9caadaa2d6637dc75dbfa17d", null ],
     [ "kls_usageReport_toFile", "kls__region_8h.html#a6f0d0e9d3129403cd69d5360a529496c", null ],
-    [ "kls_usageShare", "kls__region_8h.html#ad42d1e8b2e8707e48b7451d7da1b1353", null ],
-    [ "kls_reglist_backend_strings", "kls__region_8h.html#ac3c071581c775dec1d2bcb290b5567d7", null ]
+    [ "kls_usageShare", "kls__region_8h.html#ad42d1e8b2e8707e48b7451d7da1b1353", null ]
 ];

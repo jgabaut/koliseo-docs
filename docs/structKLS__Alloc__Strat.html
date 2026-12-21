@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.1</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.8.0</span>
    </div>
   </td>
  </tr>
@@ -117,10 +117,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structKLS__All
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:ad7812c0b34cefe9053d50105a17c86b4" id="r_ad7812c0b34cefe9053d50105a17c86b4"><td class="memItemLeft"><a class="el" href="koliseo_8h.html#ab0dda4c87babdc1cf8c8ae7b39bce436">KLS_Alloc_Strat_Mode</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad7812c0b34cefe9053d50105a17c86b4">mode</a></td></tr>
+<tr class="memdesc:ad7812c0b34cefe9053d50105a17c86b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the allocation mode.  <br /></td></tr>
 <tr class="memitem:aeaccdb29f140ebc369235b1a89da83a1" id="r_aeaccdb29f140ebc369235b1a89da83a1"><td class="memItemLeft"><a class="el" href="structKLS__Alloc__Func__Meta.html">KLS_Alloc_Func_Meta</a>&#160;</td><td class="memItemRight"><a class="el" href="#aeaccdb29f140ebc369235b1a89da83a1">func</a></td></tr>
+<tr class="memdesc:aeaccdb29f140ebc369235b1a89da83a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metadata for malloc-like allocation, used with KLS_ALLOC_MODE_FUNC.  <br /></td></tr>
 <tr class="memitem:afb60340f0136d6d57ffdd5138079a28c" id="r_afb60340f0136d6d57ffdd5138079a28c"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#afb60340f0136d6d57ffdd5138079a28c">mem</a></td></tr>
+<tr class="memdesc:afb60340f0136d6d57ffdd5138079a28c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to memory buffer, used with mode KLS_ALLOC_MODE_MEM.  <br /></td></tr>
+<tr class="memitem:a0342869b5f48097eca7ed5191b114d87" id="r_a0342869b5f48097eca7ed5191b114d87"><td class="memItemLeft">ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#a0342869b5f48097eca7ed5191b114d87">align</a></td></tr>
+<tr class="memdesc:a0342869b5f48097eca7ed5191b114d87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alignment of the backing buffer.  <br /></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="a0342869b5f48097eca7ed5191b114d87" name="a0342869b5f48097eca7ed5191b114d87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0342869b5f48097eca7ed5191b114d87">&#9670;&#160;</a></span>align</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ptrdiff_t KLS_Alloc_Strat::align</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Alignment of the backing buffer. </p>
+<p>If set to 0, <a class="el" href="koliseo_8c.html#a3cac469e0f2f5ee85c2dde4ae8c74dfc" title="Determines the largest power-of-two alignment satisfied by the given pointer address,...">kls__deduce_align()</a> will be used. </p>
+
+</div>
+</div>
 <a id="aeaccdb29f140ebc369235b1a89da83a1" name="aeaccdb29f140ebc369235b1a89da83a1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aeaccdb29f140ebc369235b1a89da83a1">&#9670;&#160;</a></span>func</h2>
 
@@ -132,6 +154,8 @@ Data Fields</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Metadata for malloc-like allocation, used with KLS_ALLOC_MODE_FUNC. </p>
 
 </div>
 </div>
@@ -147,6 +171,8 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Pointer to memory buffer, used with mode KLS_ALLOC_MODE_MEM. </p>
+
 </div>
 </div>
 <a id="ad7812c0b34cefe9053d50105a17c86b4" name="ad7812c0b34cefe9053d50105a17c86b4"></a>
@@ -160,6 +186,8 @@ Data Fields</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Defines the allocation mode. </p>
 
 </div>
 </div>

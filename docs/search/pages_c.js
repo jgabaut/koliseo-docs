@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['koliseo_0',['koliseo',['../index.html',1,'']]],
-  ['koliseo_20c_20file_20after_20being_20moved_20to_20their_20own_20files_20read_20below_20for_20more_20info_20_3aconstruction_3a_1',[':construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:',['../index.html#autotoc_md9',1,'']]]
+  ['platforms_0',['Supported platforms &lt;a class=&quot;anchor&quot; id=&quot;support&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md24',1,'']]],
+  ['prerequisites_1',['Prerequisites &lt;a class=&quot;anchor&quot; id=&quot;prerequisites&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md7',1,'']]],
+  ['push_20error_20buffer_2',['Thread-local push error buffer &lt;a class=&quot;anchor&quot; id=&quot;extra_push_errbuf&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md12',1,'']]]
 ];

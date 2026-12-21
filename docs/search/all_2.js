@@ -1,5 +1,9 @@
 var searchData=
 [
-  ['_3aconstruction_3a_0',[':construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:',['../index.html#autotoc_md9',1,'']]],
-  ['_3aconstruction_3a_20disclaimer_3a_20after_20version_200_205_20the_20region_20and_20gulp_20features_20are_20no_20longer_20bundled_20in_20the_20main_20koliseo_20c_20file_20after_20being_20moved_20to_20their_20own_20files_20read_20below_20for_20more_20info_20_3aconstruction_3a_1',[':construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:',['../index.html#autotoc_md9',1,'']]]
+  ['base_5falign_0',['base_align',['../structKoliseo.html#a5e0be72cdcc9ff94e99d3bc291826040',1,'Koliseo']]],
+  ['basic_20example_1',['Basic example &lt;a class=&quot;anchor&quot; id=&quot;basic_example&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md4',1,'']]],
+  ['begin_5foffset_2',['begin_offset',['../structKLS__Region.html#a409e3a0a7e0c47f2a593c6f108a3eef1',1,'KLS_Region']]],
+  ['block_5fwhile_5fhas_5ftemp_3',['block_while_has_temp',['../structKLS__Conf.html#ab4ebe0650d2c1999120b8a44c7905f82',1,'KLS_Conf']]],
+  ['buffer_4',['Thread-local push error buffer &lt;a class=&quot;anchor&quot; id=&quot;extra_push_errbuf&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md12',1,'']]],
+  ['building_5',['Building &lt;a class=&quot;anchor&quot; id=&quot;building&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md9',1,'']]]
 ];

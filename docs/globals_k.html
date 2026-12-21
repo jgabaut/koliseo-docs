@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">koliseo<span id="projectnumber">&#160;0.7.1</span>
+   <div id="projectname">koliseo<span id="projectnumber">&#160;0.8.0</span>
    </div>
   </td>
  </tr>
@@ -116,6 +116,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>kls__advance()&#160;:&#160;<a class="el" href="koliseo_8c.html#a474f85352749b0edaa7e180872786010">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a474f85352749b0edaa7e180872786010">koliseo.h</a></li>
 <li>kls__check_available()&#160;:&#160;<a class="el" href="koliseo_8c.html#a8c14eb75281e858dde3cc3208d23ff2e">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a8c14eb75281e858dde3cc3208d23ff2e">koliseo.h</a></li>
 <li>kls__check_available_nogrow()&#160;:&#160;<a class="el" href="koliseo_8c.html#af6b1adb10430014ad1ffe8ddb1c9fc6d">koliseo.c</a>, <a class="el" href="koliseo_8h.html#af6b1adb10430014ad1ffe8ddb1c9fc6d">koliseo.h</a></li>
+<li>kls__check_repush()&#160;:&#160;<a class="el" href="koliseo_8c.html#aee4c901a8173caf8cedcbde04e1097db">koliseo.c</a></li>
+<li>kls__conjure()&#160;:&#160;<a class="el" href="kls__region_8c.html#a99a7750669061b29841bed6a35f5dae5">kls_region.c</a>, <a class="el" href="kls__region_8h.html#af69305c39107a7e339ecd2c7d75f96f7">kls_region.h</a></li>
+<li>kls__deduce_align()&#160;:&#160;<a class="el" href="koliseo_8c.html#a3cac469e0f2f5ee85c2dde4ae8c74dfc">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a3cac469e0f2f5ee85c2dde4ae8c74dfc">koliseo.h</a></li>
 <li>kls__handle_push_result()&#160;:&#160;<a class="el" href="koliseo_8c.html#ac91e7950953601a13c71edb804ec0ad5">koliseo.c</a>, <a class="el" href="koliseo_8h.html#ac91e7950953601a13c71edb804ec0ad5">koliseo.h</a></li>
 <li>KLS__STRCPY&#160;:&#160;<a class="el" href="koliseo_8h.html#a854a16091db3c1f8fe7c9ab678dc4741">koliseo.h</a></li>
 <li>kls__temp_advance()&#160;:&#160;<a class="el" href="koliseo_8c.html#af5fe2bf91aca7a7ad2af2ec4eb7fbde6">koliseo.c</a>, <a class="el" href="koliseo_8h.html#ac91df4bcb6052851ea5fdc3556755d92">koliseo.h</a></li>
@@ -126,7 +129,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>KLS_ALLOC_MODE_MEM&#160;:&#160;<a class="el" href="koliseo_8h.html#ab0dda4c87babdc1cf8c8ae7b39bce436aee18bdef602fd1dd8690fd846d108902">koliseo.h</a></li>
 <li>KLS_Alloc_Strat&#160;:&#160;<a class="el" href="koliseo_8h.html#aa1e6a121816119d5089a6a6852c75815">koliseo.h</a></li>
 <li>kls_alloc_strat_buf()&#160;:&#160;<a class="el" href="koliseo_8c.html#a6ded94a438555795ade553ed843e936f">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a6ded94a438555795ade553ed843e936f">koliseo.h</a></li>
+<li>kls_alloc_strat_buf_ex()&#160;:&#160;<a class="el" href="koliseo_8c.html#a69686d377ba5df927bce395e150a85d2">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a69686d377ba5df927bce395e150a85d2">koliseo.h</a></li>
 <li>kls_alloc_strat_func()&#160;:&#160;<a class="el" href="koliseo_8c.html#a5650ab5cb50febfcf888069471540fa9">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a5650ab5cb50febfcf888069471540fa9">koliseo.h</a></li>
+<li>kls_alloc_strat_func_ex()&#160;:&#160;<a class="el" href="koliseo_8c.html#a6d722d716f7725e3f231bc852ba22a92">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a6d722d716f7725e3f231bc852ba22a92">koliseo.h</a></li>
 <li>KLS_Alloc_Strat_Mode&#160;:&#160;<a class="el" href="koliseo_8h.html#ab0dda4c87babdc1cf8c8ae7b39bce436">koliseo.h</a></li>
 <li>KLS_Arg&#160;:&#160;<a class="el" href="koliseo_8h.html#a9c69e1b8d6a5ee1ef3c616628da08999">koliseo.h</a></li>
 <li>KLS_ASAN_POISON&#160;:&#160;<a class="el" href="koliseo_8c.html#a975f74db62a78e96d2b06ffd04e37ff4">koliseo.c</a></li>
@@ -148,28 +153,34 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>KLS_AUTOREGION_REGLIST_TEMP_SIZE_DEFAULT&#160;:&#160;<a class="el" href="kls__region_8h.html#aa1a748c50d3c71f2a276d78053f2a8a1">kls_region.h</a></li>
 <li>kls_avg_regionSize()&#160;:&#160;<a class="el" href="kls__region_8c.html#aa653a27ea40938dbbeb7936cf26c089b">kls_region.c</a>, <a class="el" href="kls__region_8h.html#ae1fc67f99c762af6cbf6927ac2957397">kls_region.h</a></li>
 <li>kls_clear()&#160;:&#160;<a class="el" href="koliseo_8c.html#ad3750766c73ba427c419dbcdebddf3ae">koliseo.c</a>, <a class="el" href="koliseo_8h.html#ad3750766c73ba427c419dbcdebddf3ae">koliseo.h</a></li>
+<li>KLS_CLIT&#160;:&#160;<a class="el" href="koliseo_8h.html#a7dc421f263c216179f6b4082ee5902c3">koliseo.h</a></li>
 <li>KLS_Conf&#160;:&#160;<a class="el" href="koliseo_8h.html#adea41df5978a7b15e9629100aba9c208">koliseo.h</a></li>
 <li>KLS_Conf_Arg&#160;:&#160;<a class="el" href="koliseo_8h.html#a57ba75dfaff1ad8d99f513667c2b3bbc">koliseo.h</a></li>
 <li>KLS_Conf_Fmt&#160;:&#160;<a class="el" href="koliseo_8h.html#ac6fc50ca341928ac03a20a5f507a1ae7">koliseo.h</a></li>
-<li>kls_conf_init()&#160;:&#160;<a class="el" href="koliseo_8c.html#af93ca58fb54b9bb2aeecfef6cc71a385">koliseo.c</a>, <a class="el" href="koliseo_8h.html#af93ca58fb54b9bb2aeecfef6cc71a385">koliseo.h</a></li>
-<li>kls_conf_init_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#a7d6ec05a3f30b2873cb18f3805d81278">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a7d6ec05a3f30b2873cb18f3805d81278">koliseo.h</a></li>
-<li>kls_contains_pointer()&#160;:&#160;<a class="el" href="koliseo_8c.html#a63b0c61151701d3b7e69ec5642b2fafd">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a63b0c61151701d3b7e69ec5642b2fafd">koliseo.h</a></li>
+<li>kls_conf_init()&#160;:&#160;<a class="el" href="koliseo_8c.html#adac59fe9e3eb438fe61a9d7299a84711">koliseo.c</a>, <a class="el" href="koliseo_8h.html#adac59fe9e3eb438fe61a9d7299a84711">koliseo.h</a></li>
+<li>kls_conf_init_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#a05f4bff4c20592532ca05e3cf42f5751">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a05f4bff4c20592532ca05e3cf42f5751">koliseo.h</a></li>
+<li>KLS_CONJURE&#160;:&#160;<a class="el" href="kls__region_8h.html#ab185d2c6ed1b38be2bf94f4628fb8afd">kls_region.h</a></li>
+<li>kls_conjure()&#160;:&#160;<a class="el" href="kls__region_8c.html#a859e07d1a418def48a5a198461465803">kls_region.c</a>, <a class="el" href="kls__region_8h.html#a8b8243cca45aae8e07180bb2fe542bbb">kls_region.h</a></li>
+<li>kls_contains_pointer()&#160;:&#160;<a class="el" href="koliseo_8c.html#ae57e913652c3dcf55688e5576b645f0d">koliseo.c</a>, <a class="el" href="koliseo_8h.html#ae57e913652c3dcf55688e5576b645f0d">koliseo.h</a></li>
 <li>kls_dbg_features()&#160;:&#160;<a class="el" href="koliseo_8c.html#a366d819f41bc7fded6e931bc0c5405ca">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a366d819f41bc7fded6e931bc0c5405ca">koliseo.h</a></li>
 <li>KLS_DEFAULT_ALIGNMENT&#160;:&#160;<a class="el" href="koliseo_8h.html#ac0dfcd81dd3af75dbe6b5dc05ea99029">koliseo.h</a></li>
+<li>KLS_DEFAULT_ALLOC_ALIGNMENT&#160;:&#160;<a class="el" href="koliseo_8h.html#af0cdc6161c92a11569e245f2dbc9975e">koliseo.h</a></li>
+<li>KLS_DEFAULT_ALLOC_OWNING&#160;:&#160;<a class="el" href="koliseo_8h.html#aa3a2e3301496a6af72aa8b7538050447">koliseo.h</a></li>
 <li>KLS_DEFAULT_ALLOC_STRAT&#160;:&#160;<a class="el" href="koliseo_8h.html#aef7ff92e5e1d02dc5d40a435a57a4cb8">koliseo.h</a></li>
 <li>KLS_DEFAULT_ALLOCF&#160;:&#160;<a class="el" href="koliseo_8h.html#a63590f41ee2bebe490f0ae1d0afa9108">koliseo.h</a></li>
 <li>KLS_DEFAULT_CONF&#160;:&#160;<a class="el" href="koliseo_8c.html#ac393b3f5c144d78f0b63a71a6f8d14a4">koliseo.c</a>, <a class="el" href="koliseo_8h.html#ac393b3f5c144d78f0b63a71a6f8d14a4">koliseo.h</a></li>
-<li>KLS_DEFAULT_ERR_HANDLERS&#160;:&#160;<a class="el" href="koliseo_8h.html#af83ae3498836d7cd45e03d6d38efa764">koliseo.h</a></li>
+<li>KLS_DEFAULT_ERR_HANDLER&#160;:&#160;<a class="el" href="koliseo_8h.html#a17aec3895731089f04e5eed000e8a035">koliseo.h</a></li>
 <li>KLS_DEFAULT_EXTENSION_DATA&#160;:&#160;<a class="el" href="koliseo_8h.html#a981c78d3304fb3bb6f7628651c12b617">koliseo.h</a></li>
 <li>KLS_DEFAULT_FREEF&#160;:&#160;<a class="el" href="koliseo_8h.html#a593bb74abb4331d8afec62f417ee68b8">koliseo.h</a></li>
 <li>KLS_DEFAULT_HOOKS&#160;:&#160;<a class="el" href="kls__region_8h.html#a079eb2ec80f3bfd49d063642905b2e20">kls_region.h</a>, <a class="el" href="koliseo_8h.html#a079eb2ec80f3bfd49d063642905b2e20">koliseo.h</a></li>
 <li>KLS_DEFAULT_PUSH_ERRBUF&#160;:&#160;<a class="el" href="koliseo_8h.html#a834bec3fd60e20e0806fb0f3c9d245e9">koliseo.h</a></li>
 <li>KLS_DEFAULT_SIZE&#160;:&#160;<a class="el" href="koliseo_8h.html#a8884f0e03be042b23baf65a9f75d3e6e">koliseo.h</a></li>
-<li>KLS_Err_Handlers&#160;:&#160;<a class="el" href="koliseo_8h.html#a78c8166792c5b8b5b04a4e5bca6fda17">koliseo.h</a></li>
+<li>KLS_Fmt&#160;:&#160;<a class="el" href="koliseo_8h.html#ac6bad6dc62717347366cfe06a0ca7f38">koliseo.h</a></li>
 <li>kls_formatSize()&#160;:&#160;<a class="el" href="koliseo_8c.html#a1a82190cde75f580dabc55b11a5e30d8">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a1a82190cde75f580dabc55b11a5e30d8">koliseo.h</a></li>
 <li>kls_free()&#160;:&#160;<a class="el" href="koliseo_8c.html#a1af19e756d7ca83e995eb3bc07921aea">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a1af19e756d7ca83e995eb3bc07921aea">koliseo.h</a></li>
 <li>kls_free_func&#160;:&#160;<a class="el" href="koliseo_8h.html#a02a615938deb89587683c953efa82073">koliseo.h</a></li>
 <li>kls_get_available()&#160;:&#160;<a class="el" href="koliseo_8c.html#abd10a452fcf9d9b52d98189cc5e909cf">koliseo.c</a>, <a class="el" href="koliseo_8h.html#abd10a452fcf9d9b52d98189cc5e909cf">koliseo.h</a></li>
+<li>kls_get_base_align()&#160;:&#160;<a class="el" href="koliseo_8c.html#aa01a88bb73620bd366f1338d37527bba">koliseo.c</a>, <a class="el" href="koliseo_8h.html#aa01a88bb73620bd366f1338d37527bba">koliseo.h</a></li>
 <li>kls_get_maxRegions_KLS_BASIC()&#160;:&#160;<a class="el" href="kls__region_8c.html#a1b09427cd37560eadb290ef898d3ea9e">kls_region.c</a>, <a class="el" href="kls__region_8h.html#a1b09427cd37560eadb290ef898d3ea9e">kls_region.h</a></li>
 <li>kls_get_pos()&#160;:&#160;<a class="el" href="koliseo_8c.html#a48a4126159847cfed6aa6f00f1d0bfd7">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a48a4126159847cfed6aa6f00f1d0bfd7">koliseo.h</a></li>
 <li>kls_get_size()&#160;:&#160;<a class="el" href="koliseo_8c.html#a44eb16398f71a96230c919090df2c9ba">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a44eb16398f71a96230c919090df2c9ba">koliseo.h</a></li>
@@ -203,20 +214,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>kls_new_conf_ext()&#160;:&#160;<a class="el" href="koliseo_8c.html#afdb0f52a77cbd703867ff5d242f40190">koliseo.c</a>, <a class="el" href="koliseo_8h.html#afdb0f52a77cbd703867ff5d242f40190">koliseo.h</a></li>
 <li>kls_new_dbg()&#160;:&#160;<a class="el" href="koliseo_8c.html#aa5d48e2f5fc5787cf604bf2d59f44b71">koliseo.c</a>, <a class="el" href="koliseo_8h.html#aa5d48e2f5fc5787cf604bf2d59f44b71">koliseo.h</a></li>
 <li>kls_new_dbg_alloc()&#160;:&#160;<a class="el" href="koliseo_8c.html#a6a0496c5c9e4b35ee47ce1009306fcd0">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a6a0496c5c9e4b35ee47ce1009306fcd0">koliseo.h</a></li>
-<li>kls_new_dbg_alloc_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#a079972cde312b2e264bcb5b24996a043">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a079972cde312b2e264bcb5b24996a043">koliseo.h</a></li>
-<li>kls_new_dbg_alloc_handled_ext()&#160;:&#160;<a class="el" href="koliseo_8c.html#a43e560c744c550821d3e77559f31a9f1">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a43e560c744c550821d3e77559f31a9f1">koliseo.h</a></li>
+<li>kls_new_dbg_alloc_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#a06464c7b69a9eb9859fdb3081b96ad4c">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a06464c7b69a9eb9859fdb3081b96ad4c">koliseo.h</a></li>
+<li>kls_new_dbg_alloc_handled_ext()&#160;:&#160;<a class="el" href="koliseo_8c.html#a96b27c77eb5ba45326d73126a7985374">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a96b27c77eb5ba45326d73126a7985374">koliseo.h</a></li>
 <li>kls_new_dbg_ext()&#160;:&#160;<a class="el" href="koliseo_8c.html#a72c3bb3dbfcecc44f3db7872d5efb7ad">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a72c3bb3dbfcecc44f3db7872d5efb7ad">koliseo.h</a></li>
-<li>kls_new_dbg_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#adf171307a95e1e0d0209f14d4e916347">koliseo.c</a>, <a class="el" href="koliseo_8h.html#adf171307a95e1e0d0209f14d4e916347">koliseo.h</a></li>
+<li>kls_new_dbg_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#a038dd6be23339fd0cb86906587aa8086">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a038dd6be23339fd0cb86906587aa8086">koliseo.h</a></li>
 <li>kls_new_traced()&#160;:&#160;<a class="el" href="koliseo_8c.html#a05f7ee7bb456ac08f49971fcb7f4521a">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a05f7ee7bb456ac08f49971fcb7f4521a">koliseo.h</a></li>
 <li>kls_new_traced_alloc()&#160;:&#160;<a class="el" href="koliseo_8c.html#a4bf7329210ebfe2e93605fdfdb1796ad">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a4bf7329210ebfe2e93605fdfdb1796ad">koliseo.h</a></li>
-<li>kls_new_traced_alloc_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#abfb91867667d9a5d302d001fe0dfd90a">koliseo.c</a>, <a class="el" href="koliseo_8h.html#abfb91867667d9a5d302d001fe0dfd90a">koliseo.h</a></li>
-<li>kls_new_traced_alloc_handled_ext()&#160;:&#160;<a class="el" href="koliseo_8c.html#aae8b1cd428df1673a5a6b46e48bbfe57">koliseo.c</a>, <a class="el" href="koliseo_8h.html#aae8b1cd428df1673a5a6b46e48bbfe57">koliseo.h</a></li>
+<li>kls_new_traced_alloc_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#af6c635c2e3079d419b7cda5bb847c315">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a270278ff17c9aca87532e3520df64c15">koliseo.h</a></li>
+<li>kls_new_traced_alloc_handled_ext()&#160;:&#160;<a class="el" href="koliseo_8c.html#ab16ac7ecbb0da1896c153bf722589a04">koliseo.c</a>, <a class="el" href="koliseo_8h.html#ab16ac7ecbb0da1896c153bf722589a04">koliseo.h</a></li>
 <li>kls_new_traced_ext()&#160;:&#160;<a class="el" href="koliseo_8c.html#af94cad84028c7ee23b812a77f8c756d5">koliseo.c</a>, <a class="el" href="koliseo_8h.html#af94cad84028c7ee23b812a77f8c756d5">koliseo.h</a></li>
-<li>kls_new_traced_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#ab61c217ae786c83239bf2bd62abb786e">koliseo.c</a>, <a class="el" href="koliseo_8h.html#ab61c217ae786c83239bf2bd62abb786e">koliseo.h</a></li>
+<li>kls_new_traced_handled()&#160;:&#160;<a class="el" href="koliseo_8c.html#acfda89c02f38fbb76bbe6e539dde323d">koliseo.c</a>, <a class="el" href="koliseo_8h.html#acfda89c02f38fbb76bbe6e539dde323d">koliseo.h</a></li>
 <li>KLS_None&#160;:&#160;<a class="el" href="kls__region_8h.html#aac5013719d2f05aa932ccf924db41e89ac6ded6efcde763f38aab6e48ffd168cd">kls_region.h</a></li>
-<li>KLS_OOM_default_handler__()&#160;:&#160;<a class="el" href="koliseo_8c.html#aefc10928ac67644e6748753c7107b3f5">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a1470629fa443a2e06b9d7cd47be7e98d">koliseo.h</a></li>
-<li>KLS_OOM_Handler&#160;:&#160;<a class="el" href="koliseo_8h.html#a25f11ad851555e8f7c871a31b194e4e2">koliseo.h</a></li>
-<li>KLS_OPTIONAL_PANIC&#160;:&#160;<a class="el" href="koliseo_8h.html#aa1cc71f4be26214a9383d484475dc101">koliseo.h</a></li>
+<li>KLS_PANIC&#160;:&#160;<a class="el" href="koliseo_8h.html#adcc95990d18803da12d8311d950609d7">koliseo.h</a></li>
 <li>KLS_PATCH&#160;:&#160;<a class="el" href="koliseo_8h.html#a94251b77d2508a62fe545dec1c370b00">koliseo.h</a></li>
 <li>KLS_POP&#160;:&#160;<a class="el" href="koliseo_8h.html#acd6979daa29cdd3a109ba60d68921ec9">koliseo.h</a></li>
 <li>kls_pop()&#160;:&#160;<a class="el" href="koliseo_8c.html#ab7beccb4693b87eb36ee98d2067e8267">koliseo.c</a>, <a class="el" href="koliseo_8h.html#ab7beccb4693b87eb36ee98d2067e8267">koliseo.h</a></li>
@@ -225,8 +234,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>KLS_POP_STR&#160;:&#160;<a class="el" href="koliseo_8h.html#aeab257bfc7e641b542795c631e71b9d7">koliseo.h</a></li>
 <li>KLS_POP_STR_T&#160;:&#160;<a class="el" href="koliseo_8h.html#a301808b910b2ed5d13d7b1b9d1065544">koliseo.h</a></li>
 <li>KLS_POP_T&#160;:&#160;<a class="el" href="koliseo_8h.html#aca1c0a6cb95d11bd653e605431892a0f">koliseo.h</a></li>
-<li>KLS_PTRDIFF_MAX_default_handler__()&#160;:&#160;<a class="el" href="koliseo_8c.html#abd110b186f68f52a15384cd4b10b0adc">koliseo.c</a>, <a class="el" href="koliseo_8h.html#abd110b186f68f52a15384cd4b10b0adc">koliseo.h</a></li>
-<li>KLS_PTRDIFF_MAX_Handler&#160;:&#160;<a class="el" href="koliseo_8h.html#ae655d14e3cd101e0c655ae1f28a80b14">koliseo.h</a></li>
 <li>KLS_PUSH&#160;:&#160;<a class="el" href="koliseo_8h.html#a7d7ef25499c96648f9a594e1b8b560d5">koliseo.h</a></li>
 <li>kls_push()&#160;:&#160;<a class="el" href="koliseo_8c.html#a8449dffe3bccd15c4c7c448051d38034">koliseo.c</a></li>
 <li>KLS_PUSH_ALIGN_LT1&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaeae2bf1d7625d35a8639bbbbe061808a8b">koliseo.h</a></li>
@@ -246,7 +253,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>KLS_Push_Err_default_handler__()&#160;:&#160;<a class="el" href="koliseo_8c.html#a15b8af8ee2f208c39ab69daea4617f89">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a15b8af8ee2f208c39ab69daea4617f89">koliseo.h</a></li>
 <li>KLS_Push_Err_Handler&#160;:&#160;<a class="el" href="koliseo_8h.html#a6b6f5e112e562ff602fa142f5ae5008b">koliseo.h</a></li>
 <li>KLS_Push_Error&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccae">koliseo.h</a></li>
-<li>kls_push_error_strings&#160;:&#160;<a class="el" href="koliseo_8c.html#a5791b9edee0f858bc43d0f92546af2a7">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a5791b9edee0f858bc43d0f92546af2a7">koliseo.h</a></li>
 <li>kls_push_error_to_string()&#160;:&#160;<a class="el" href="koliseo_8c.html#a554c922eccf614758db2520b714b4e9a">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a554c922eccf614758db2520b714b4e9a">koliseo.h</a></li>
 <li>KLS_PUSH_ERROR_TOTAL_ERRORS&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaeafef6a249433f6616efd0e135705d4895">koliseo.h</a></li>
 <li>KLS_PUSH_EX&#160;:&#160;<a class="el" href="koliseo_8h.html#a4aa364caf1bcfbef44f815dff7e6f826">koliseo.h</a></li>
@@ -257,6 +263,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>KLS_PUSH_NULL&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaeaecd03a93e90ce04c0fa2cc40a471c577">koliseo.h</a></li>
 <li>KLS_PUSH_OK&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaeaf849799bb2f51656aca89a73ab436eb6">koliseo.h</a></li>
 <li>KLS_PUSH_OOM&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaea3e70ddacc27162e1e19cadfe105bc5f9">koliseo.h</a></li>
+<li>KLS_PUSH_OVERALIGNED&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaeae615a3288e6021a8361675accbeed581">koliseo.h</a></li>
 <li>KLS_PUSH_PTRDIFF_MAX&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaea7daedd2f3ebbd9a61aac21c5fb827a36">koliseo.h</a></li>
 <li>KLS_Push_Result&#160;:&#160;<a class="el" href="koliseo_8h.html#ae67860d6b4e9a2b901a5479341bc2b18">koliseo.h</a></li>
 <li>KLS_PUSH_SIZE_LT1&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaeabea287b76bcc8b0c0eff2c4f7e021f78">koliseo.h</a></li>
@@ -306,10 +313,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>KLS_REGLIST_ALLOC_KLS_BASIC&#160;:&#160;<a class="el" href="kls__region_8h.html#a79c0b39a7a2d9a530f9f08208c5de36ea00a7217ed6f684cb551c548be7c17fe9">kls_region.h</a></li>
 <li>KLS_REGLIST_ALLOC_LIBC&#160;:&#160;<a class="el" href="kls__region_8h.html#a79c0b39a7a2d9a530f9f08208c5de36eace6ee98a368686900815368cb1094273">kls_region.h</a></li>
 <li>kls_reglist_backend_string()&#160;:&#160;<a class="el" href="kls__region_8c.html#aea38a511968453180dcc1b7922734081">kls_region.c</a>, <a class="el" href="kls__region_8h.html#aea38a511968453180dcc1b7922734081">kls_region.h</a></li>
-<li>kls_reglist_backend_strings&#160;:&#160;<a class="el" href="kls__region_8c.html#ac3c071581c775dec1d2bcb290b5567d7">kls_region.c</a>, <a class="el" href="kls__region_8h.html#ac3c071581c775dec1d2bcb290b5567d7">kls_region.h</a></li>
 <li>KLS_REGLIST_TOTAL_BACKENDS&#160;:&#160;<a class="el" href="kls__region_8h.html#a79c0b39a7a2d9a530f9f08208c5de36ea095acb1de68d2a2dab1c89a9b8de7c38">kls_region.h</a></li>
 <li>KLS_REPUSH&#160;:&#160;<a class="el" href="koliseo_8h.html#a8eedc27e9c3e7e43a8d8484924407814">koliseo.h</a></li>
 <li>kls_repush()&#160;:&#160;<a class="el" href="koliseo_8c.html#a883d9adab5f7ee8beaaf0fd0f47b1d3d">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a883d9adab5f7ee8beaaf0fd0f47b1d3d">koliseo.h</a></li>
+<li>KLS_REPUSH_FOREIGN_POINTER&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaea6f620651f017a2af3ceb2624ae1cb101">koliseo.h</a></li>
+<li>KLS_REPUSH_NEGATIVE_NEW_COUNT&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaea4c640468e6e97373cfd173a7fd70952a">koliseo.h</a></li>
+<li>KLS_REPUSH_NEGATIVE_OLD_COUNT&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaea1dceead597e9ce15759fa07ae41dac22">koliseo.h</a></li>
+<li>KLS_REPUSH_SHRINK&#160;:&#160;<a class="el" href="koliseo_8h.html#ac20af99725d098782ef15ed168c6ccaeafc1a7bccd33d6fee69f56257bbb95a5d">koliseo.h</a></li>
 <li>KLS_REPUSH_T&#160;:&#160;<a class="el" href="koliseo_8h.html#ac6d8584d11da7f6b97e4d4aaec61b5da">koliseo.h</a></li>
 <li>KLS_REPUSH_T_WITH_ERR&#160;:&#160;<a class="el" href="koliseo_8h.html#a1a09994ec90556a7ab22e0201c7dbbed">koliseo.h</a></li>
 <li>KLS_REPUSH_WITH_ERR&#160;:&#160;<a class="el" href="koliseo_8h.html#ab88386418e751301e034cdbb178a4050">koliseo.h</a></li>
@@ -355,6 +365,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>kls_strdup()&#160;:&#160;<a class="el" href="koliseo_8c.html#a0d8f4ac2878c91195d978816702745a7">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a0d8f4ac2878c91195d978816702745a7">koliseo.h</a></li>
 <li>kls_strdup_arr()&#160;:&#160;<a class="el" href="koliseo_8c.html#a3793b52bdc9cbb531589bfde3ef79417">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a3793b52bdc9cbb531589bfde3ef79417">koliseo.h</a></li>
 <li>KLS_STRDUP_T&#160;:&#160;<a class="el" href="koliseo_8h.html#af09df69d7f4ccb8cc10ebb0a1fd83bc0">koliseo.h</a></li>
+<li>KLS_STRINGIFY&#160;:&#160;<a class="el" href="koliseo_8h.html#a35ee4aa6097d82c03cf9b573f4ea829e">koliseo.h</a></li>
+<li>KLS_STRINGIFY_2&#160;:&#160;<a class="el" href="koliseo_8h.html#a97247bf315ca1827e6fd700c27256150">koliseo.h</a></li>
 <li>kls_t_strdup()&#160;:&#160;<a class="el" href="koliseo_8c.html#a1815212657b3f565350a22f1d688ad48">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a1815212657b3f565350a22f1d688ad48">koliseo.h</a></li>
 <li>kls_t_strdup_arr()&#160;:&#160;<a class="el" href="koliseo_8c.html#a808a13ec7b75f9ebfda2a15547139639">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a808a13ec7b75f9ebfda2a15547139639">koliseo.h</a></li>
 <li>kls_temp_end()&#160;:&#160;<a class="el" href="koliseo_8c.html#afe27137bc190c62aa9aad77e14ec0edb">koliseo.c</a>, <a class="el" href="koliseo_8h.html#afe27137bc190c62aa9aad77e14ec0edb">koliseo.h</a></li>
@@ -374,9 +386,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_k.html
 <li>kls_usageShare()&#160;:&#160;<a class="el" href="kls__region_8c.html#ada4540ede2edda81d2b1ef56acb92319">kls_region.c</a>, <a class="el" href="kls__region_8h.html#ad42d1e8b2e8707e48b7451d7da1b1353">kls_region.h</a></li>
 <li>KLS_USE_DEFAULT_PUSH_ERRBUF&#160;:&#160;<a class="el" href="koliseo_8h.html#a0e1e154c0283e7a2dde5040db0e77d22">koliseo.h</a></li>
 <li>kls_vsprintf()&#160;:&#160;<a class="el" href="koliseo_8c.html#a30ad3b8b9e5303d02af5df80a59cd859">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a30ad3b8b9e5303d02af5df80a59cd859">koliseo.h</a></li>
-<li>KLS_ZEROCOUNT_default_handler__()&#160;:&#160;<a class="el" href="koliseo_8c.html#ac7012c8f14d43c3ca4de2c09a4ca37ea">koliseo.c</a>, <a class="el" href="koliseo_8h.html#a86f211fbaf77b0d96047dae1cbcb687f">koliseo.h</a></li>
-<li>KLS_ZEROCOUNT_Handler&#160;:&#160;<a class="el" href="koliseo_8h.html#a524a5affdd7a3eacec65599f7b03aec7">koliseo.h</a></li>
-<li>KLSFmt&#160;:&#160;<a class="el" href="koliseo_8h.html#a87b98fdaa7b72347ee2e7c90cc14c69c">koliseo.h</a></li>
 <li>Koliseo&#160;:&#160;<a class="el" href="koliseo_8h.html#aef13855504d4a368547715dc38e2f040">koliseo.h</a></li>
 <li>KOLISEO_H_&#160;:&#160;<a class="el" href="koliseo_8h.html#a3349df808d3bb25258e8fafcde74a463">koliseo.h</a></li>
 <li>Koliseo_Temp&#160;:&#160;<a class="el" href="koliseo_8h.html#a2aaae73179475290686055db92fdc0af">koliseo.h</a></li>

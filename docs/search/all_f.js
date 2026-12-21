@@ -1,9 +1,14 @@
 var searchData=
 [
-  ['main_20koliseo_20c_20file_20after_20being_20moved_20to_20their_20own_20files_20read_20below_20for_20more_20info_20_3aconstruction_3a_0',[':construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:',['../index.html#autotoc_md9',1,'']]],
-  ['max_5fregions_5fkls_5falloc_5fbasic_1',['max_regions_kls_alloc_basic',['../structKLS__Autoregion__Extension__Data.html#a6e3af8add791778319db0541c56c1877',1,'KLS_Autoregion_Extension_Data']]],
-  ['mem_2',['mem',['../structKLS__Alloc__Strat.html#afb60340f0136d6d57ffdd5138079a28c',1,'KLS_Alloc_Strat']]],
-  ['mode_3',['mode',['../structKLS__Alloc__Strat.html#ad7812c0b34cefe9053d50105a17c86b4',1,'KLS_Alloc_Strat']]],
-  ['more_20info_20_3aconstruction_3a_4',[':construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:',['../index.html#autotoc_md9',1,'']]],
-  ['moved_20to_20their_20own_20files_20read_20below_20for_20more_20info_20_3aconstruction_3a_5',[':construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:',['../index.html#autotoc_md9',1,'']]]
+  ['p_0',['p',['../structKLS__Push__Result.html#aff201bcb6ed5ac2b9fd64782d84cf6bb',1,'KLS_Push_Result']]],
+  ['padding_1',['padding',['../structKLS__Region.html#a9241799b6d5628dbec959750ab387611',1,'KLS_Region']]],
+  ['platforms_2',['Supported platforms &lt;a class=&quot;anchor&quot; id=&quot;support&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md24',1,'']]],
+  ['prerequisites_3',['Prerequisites &lt;a class=&quot;anchor&quot; id=&quot;prerequisites&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md7',1,'']]],
+  ['prev_5foffset_4',['prev_offset',['../structKoliseo.html#a377494ae503e003889b007600ab191ae',1,'Koliseo::prev_offset'],['../structKoliseo__Temp.html#a6949364745f10e27554841a156fa0292',1,'Koliseo_Temp::prev_offset']]],
+  ['print_5fdbg_5fkls_5',['print_dbg_kls',['../koliseo_8c.html#a3b09ff36eeed12b9e4d5ddfc3d810d71',1,'print_dbg_kls(const Koliseo *kls):&#160;koliseo.c'],['../koliseo_8h.html#a3b09ff36eeed12b9e4d5ddfc3d810d71',1,'print_dbg_kls(const Koliseo *kls):&#160;koliseo.c']]],
+  ['print_5fdbg_5ftemp_5fkls_6',['print_dbg_temp_kls',['../koliseo_8c.html#a1457edb67789ee4dcb6be6e191b77592',1,'print_dbg_temp_kls(const Koliseo_Temp *t_kls):&#160;koliseo.c'],['../koliseo_8h.html#a1457edb67789ee4dcb6be6e191b77592',1,'print_dbg_temp_kls(const Koliseo_Temp *t_kls):&#160;koliseo.c']]],
+  ['print_5fkls_5f2file_7',['print_kls_2file',['../koliseo_8c.html#ad6c1afa0e4a30031133b77ee30d3e408',1,'print_kls_2file(FILE *fp, const Koliseo *kls):&#160;koliseo.c'],['../koliseo_8h.html#ad6c1afa0e4a30031133b77ee30d3e408',1,'print_kls_2file(FILE *fp, const Koliseo *kls):&#160;koliseo.c']]],
+  ['print_5ftemp_5fkls_5f2file_8',['print_temp_kls_2file',['../koliseo_8c.html#a168e1f76b352233614100ce57bb06dbe',1,'print_temp_kls_2file(FILE *fp, const Koliseo_Temp *t_kls):&#160;koliseo.c'],['../koliseo_8h.html#a168e1f76b352233614100ce57bb06dbe',1,'print_temp_kls_2file(FILE *fp, const Koliseo_Temp *t_kls):&#160;koliseo.c']]],
+  ['push_20error_20buffer_9',['Thread-local push error buffer &lt;a class=&quot;anchor&quot; id=&quot;extra_push_errbuf&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md12',1,'']]],
+  ['push_5ferr_5fhandler_10',['push_err_handler',['../structKLS__Conf.html#a3cf79ea21b891f4a636f6cc35514e7be',1,'KLS_Conf']]]
 ];

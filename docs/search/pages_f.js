@@ -1,4 +1,10 @@
 var searchData=
 [
-  ['no_20longer_20bundled_20in_20the_20main_20koliseo_20c_20file_20after_20being_20moved_20to_20their_20own_20files_20read_20below_20for_20more_20info_20_3aconstruction_3a_0',[':construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:',['../index.html#autotoc_md9',1,'']]]
+  ['table_20of_20contents_0',['Table of Contents',['../index.html#autotoc_md2',1,'']]],
+  ['templates_1',['Templates &lt;a class=&quot;anchor&quot; id=&quot;templates&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md18',1,'']]],
+  ['thing_2',['What is this thing? &lt;a class=&quot;anchor&quot; id=&quot;witt&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md3',1,'']]],
+  ['this_20thing_3',['What is this thing? &lt;a class=&quot;anchor&quot; id=&quot;witt&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md3',1,'']]],
+  ['thread_20local_20push_20error_20buffer_4',['Thread-local push error buffer &lt;a class=&quot;anchor&quot; id=&quot;extra_push_errbuf&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md12',1,'']]],
+  ['to_20enable_20extra_20features_5',['How to enable extra features&lt;a class=&quot;anchor&quot; id=&quot;extra_howto&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md20',1,'']]],
+  ['todo_6',['Todo &lt;a class=&quot;anchor&quot; id=&quot;todo&quot;&gt;&lt;/a&gt;',['../index.html#autotoc_md26',1,'']]]
 ];

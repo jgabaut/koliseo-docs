@@ -29,26 +29,29 @@ var NAVTREE =
     [ "Table of Contents", "index.html#autotoc_md2", null ],
     [ "What is this thing? <a class=\"anchor\" id=\"witt\"></a>", "index.html#autotoc_md3", null ],
     [ "Basic example <a class=\"anchor\" id=\"basic_example\"></a>", "index.html#autotoc_md4", null ],
-    [ "Prerequisites <a class=\"anchor\" id=\"prerequisites\"></a>", "index.html#autotoc_md5", null ],
-    [ "Configuration <a class=\"anchor\" id=\"config\"></a>", "index.html#autotoc_md6", null ],
-    [ "Building <a class=\"anchor\" id=\"building\"></a>", "index.html#autotoc_md7", null ],
-    [ "Extra features <a class=\"anchor\" id=\"extra_features\"></a>", "index.html#autotoc_md8", [
-      [ ":construction: Disclaimer: after version 0.5, the Region and Gulp features are no longer bundled in the main koliseo.c file, after being moved to their own files. Read below for more info. :construction:", "index.html#autotoc_md9", null ],
-      [ "Core debug <a class=\"anchor\" id=\"extra_debug\"></a>", "index.html#autotoc_md10", null ],
-      [ "Thread-local push error buffer <a class=\"anchor\" id=\"extra_push_errbuf\"></a>", "index.html#autotoc_md11", null ],
-      [ "Locate <a class=\"anchor\" id=\"extra_locate\"></a>", "index.html#autotoc_md12", null ],
-      [ "Gulp <a class=\"anchor\" id=\"extra_gulp\"></a>", "index.html#autotoc_md13", null ],
-      [ "Region <a class=\"anchor\" id=\"extra_region\"></a>", "index.html#autotoc_md14", null ],
-      [ "Templates <a class=\"anchor\" id=\"templates\"></a>", "index.html#autotoc_md15", null ],
-      [ "Experimental <a class=\"anchor\" id=\"extra_exper\"></a>", "index.html#autotoc_md16", null ],
-      [ "How to enable extra features<a class=\"anchor\" id=\"extra_howto\"></a>", "index.html#autotoc_md17", null ]
+    [ "Signed sizes <a class=\"anchor\" id=\"signed_sizes\"></a>", "index.html#autotoc_md5", null ],
+    [ "Alignment <a class=\"anchor\" id=\"alignment\"></a>", "index.html#autotoc_md6", null ],
+    [ "Prerequisites <a class=\"anchor\" id=\"prerequisites\"></a>", "index.html#autotoc_md7", null ],
+    [ "Configuration <a class=\"anchor\" id=\"config\"></a>", "index.html#autotoc_md8", null ],
+    [ "Building <a class=\"anchor\" id=\"building\"></a>", "index.html#autotoc_md9", null ],
+    [ "Extra features <a class=\"anchor\" id=\"extra_features\"></a>", "index.html#autotoc_md10", [
+      [ "Core debug <a class=\"anchor\" id=\"extra_debug\"></a>", "index.html#autotoc_md11", null ],
+      [ "Thread-local push error buffer <a class=\"anchor\" id=\"extra_push_errbuf\"></a>", "index.html#autotoc_md12", null ],
+      [ "Optional abort <a class=\"anchor\" id=\"extra_paranoid\"></a>", "index.html#autotoc_md13", null ],
+      [ "Optional address alignment <a class=\"anchor\" id=\"extra_addr_align\"></a>", "index.html#autotoc_md14", null ],
+      [ "Locate <a class=\"anchor\" id=\"extra_locate\"></a>", "index.html#autotoc_md15", null ],
+      [ "Gulp <a class=\"anchor\" id=\"extra_gulp\"></a>", "index.html#autotoc_md16", null ],
+      [ "Region <a class=\"anchor\" id=\"extra_region\"></a>", "index.html#autotoc_md17", null ],
+      [ "Templates <a class=\"anchor\" id=\"templates\"></a>", "index.html#autotoc_md18", null ],
+      [ "Experimental <a class=\"anchor\" id=\"extra_exper\"></a>", "index.html#autotoc_md19", null ],
+      [ "How to enable extra features<a class=\"anchor\" id=\"extra_howto\"></a>", "index.html#autotoc_md20", null ]
     ] ],
-    [ "Error handling <a class=\"anchor\" id=\"errors\"></a>", "index.html#autotoc_md18", null ],
-    [ "Extensions <a class=\"anchor\" id=\"extensions\"></a>", "index.html#autotoc_md19", null ],
-    [ "Documentation <a class=\"anchor\" id=\"docs\"></a>", "index.html#autotoc_md20", null ],
-    [ "Supported platforms <a class=\"anchor\" id=\"support\"></a>", "index.html#autotoc_md21", null ],
-    [ "Credits <a class=\"anchor\" id=\"credits\"></a>", "index.html#autotoc_md22", null ],
-    [ "Todo <a class=\"anchor\" id=\"todo\"></a>", "index.html#autotoc_md23", null ],
+    [ "Error handling <a class=\"anchor\" id=\"errors\"></a>", "index.html#autotoc_md21", null ],
+    [ "Extensions <a class=\"anchor\" id=\"extensions\"></a>", "index.html#autotoc_md22", null ],
+    [ "Documentation <a class=\"anchor\" id=\"docs\"></a>", "index.html#autotoc_md23", null ],
+    [ "Supported platforms <a class=\"anchor\" id=\"support\"></a>", "index.html#autotoc_md24", null ],
+    [ "Credits <a class=\"anchor\" id=\"credits\"></a>", "index.html#autotoc_md25", null ],
+    [ "Todo <a class=\"anchor\" id=\"todo\"></a>", "index.html#autotoc_md26", null ],
     [ "Data Structures", "annotated.html", [
       [ "Data Structures", "annotated.html", "annotated_dup" ],
       [ "Data Structure Index", "classes.html", null ],
@@ -75,8 +78,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"koliseo_8c.html#a44eb16398f71a96230c919090df2c9ba",
-"structKLS__Alloc__Strat.html#aeaccdb29f140ebc369235b1a89da83a1"
+"koliseo_8c.html#a366d819f41bc7fded6e931bc0c5405ca",
+"koliseo_8h.html#afe8f12674e407aad221452c8a4e67e01"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -1,8 +1,8 @@
 var structKoliseo =
 [
     [ "alloc_strat", "structKoliseo.html#a15c23fe7821b8735a046652f677dea62", null ],
+    [ "base_align", "structKoliseo.html#a5e0be72cdcc9ff94e99d3bc291826040", null ],
     [ "conf", "structKoliseo.html#a3faee4ade8fd28c06f21c4085cb863d1", null ],
-    [ "data", "structKoliseo.html#a9305aa2709a89ed48d1bbf19575b9dfa", null ],
     [ "extension_data", "structKoliseo.html#aae05f1af4460f31b9e0c74febbde8dd6", null ],
     [ "has_temp", "structKoliseo.html#ac2a3c0820522e876d3af4737d72bfbbf", null ],
     [ "hooks", "structKoliseo.html#a8db95f9afe200953adb67bb5f313c6fa", null ],
